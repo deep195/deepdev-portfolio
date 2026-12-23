@@ -385,49 +385,49 @@ export const projects: Project[] = [
     id: "google-journeys",
     index: "05",
     title: "Google Journeys",
-    subtitle: "Group travel concept for Google Maps",
+    subtitle: "Group driving concept for Google Maps",
     org: "Personal · Solo PM + designer",
-    year: "2024",
-    role: "Concept, research, prototype",
-    tags: ["0→1", "Concept", "Figma", "Research"],
+    year: "2025",
+    role: "Concept, design, prototype",
+    tags: ["0→1", "Concept", "Prototype", "Maps"],
     headline:
-      "Maps is brilliant at getting one person somewhere. Coordinating six people still takes three apps and a group chat argument.",
+      "Maps is brilliant at getting one person somewhere. Getting four cars to the same place still runs on \"where are you?\" messages.",
     metrics: [
-      { value: "200K+", label: "impressions in 3 days" },
+      { value: "200K+", label: "views in 3 days" },
       { value: "780+", label: "likes" },
-      { value: "Top 100", label: "teardown decks" },
+      { value: "9", label: "moments in the demo" },
     ],
     caseStudy: [
       {
         step: "Problem",
         text:
-          "Group road trips fall apart in the coordination layer: who's driving, where to meet, whose ETA is real, and where everyone wants to eat.",
+          "When friends drive separately to one place, the plan falls apart on the road: repeated calls, shared locations in a chat, and nobody sure when everyone will be there.",
       },
       {
         step: "Discovery",
         text:
-          "Surveyed 30 travelers. 78% called group trip planning frustrating and used three or more apps to do it. The insight: the unmet need is coordination and group decision-making, not navigation.",
+          "Maps already has the pieces. Lists help a group choose a place, trip sharing sends one driver's arrival time, and location sharing shows where people are. The gap is one shared trip that joins them.",
       },
       {
         step: "Define",
         text:
-          "A group travel mode inside Maps: shared route with live ETAs, polling on stops, driver/navigator roles, and in-trip chat that never leaves the map.",
+          "A \"Go together\" option beside Start. Each person gets a leaving time and chooses what to share, and the group sees one arrival time. Sharing ends when you arrive.",
       },
       {
         step: "Deliver",
         text:
-          "Twelve-screen Figma prototype and a written walkthrough of the reasoning, posted publicly with the trade-offs spelled out rather than hidden.",
+          "First a quick Lovable prototype, then a full clickable version on a real map. It covers the hard moments too: a friend loses signal, hits traffic, or stops sharing. People and traffic are simulated.",
       },
       {
         step: "Measure",
         text:
-          "200K+ impressions and 780+ likes in three days, 45+ substantive comments, and a spot in The Product Folks' Top 100 Product Teardown Decks.",
+          "The original concept post reached 200K+ views and 780+ likes in three days. If it shipped, I would track how many journeys still have two or more people sharing at arrival.",
       },
     ],
     differently:
-      "Prototype the failure states first: dead battery, no signal, someone leaves the group, because that's where coordination products actually earn trust.",
-    liveUrl: "https://google-journey.lovable.app/",
-    thumbnail: shot("https://google-journey.lovable.app/", 6),
+      "Test the invite screen with real groups first. The riskiest guess is that people will share their location with a group, not only with one close person.",
+    liveUrl: "https://journeys-concept.vercel.app/",
+    thumbnail: "/google-journeys.png",
   },
   {
     id: "saathi-credit",
