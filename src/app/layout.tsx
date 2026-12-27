@@ -28,13 +28,13 @@ const mono = DM_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Deepdev Vyas · Fintech & AI Product Manager",
+  title: "Deepdev Vyas · Product Manager, Operations & AI",
   description:
-    "A stop-motion career in four acts: student, engineer, consultant, product manager. Fintech and AI products that ship, including a live settlement reconciliation console.",
+    "Product manager in Bangalore. Led 17 client projects to completion at BeGig in seven months, after three years delivering enterprise web products at Adobe. Case studies, live prototypes and a working evals demo.",
   openGraph: {
-    title: "Deepdev Vyas · Fintech & AI Product Manager",
+    title: "Deepdev Vyas · Product Manager, Operations & AI",
     description:
-      "A stop-motion career in four acts. Student → Engineer → Consultant → PM. Fintech rails, AI guardrails, and a working reconciliation console.",
+      "Five systems into one for a travel agency, 4 to 150+ counties for a property firm, and AI guardrails that are measured, not claimed.",
     type: "website",
   },
 };

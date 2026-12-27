@@ -14,10 +14,10 @@ const shot = (url: string, wait = 4) => `https://image.thum.io/get/width/1280/wa
 export const profile = {
   name: "Deepdev Vyas",
   role: "Product Manager",
-  discipline: "Fintech & AI products",
+  discipline: "Operations & AI products",
   tagline: "I make complicated things feel obvious.",
   subline:
-    "Four acts, one through-line: build it, question it, then decide what deserves to exist.",
+    "Strongest where operations are messy: finding the real bottleneck, scoping the smallest useful release, and checking that it works.",
   location: "Bangalore, India",
   email,
   links: [
@@ -25,7 +25,7 @@ export const profile = {
     { label: "LinkedIn", value: "/in/deepdev-vyas", href: linkedin, note: "Longer stories" },
     { label: "Résumé", value: "PDF, one page", href: "/Deepdev_Vyas_PM_Resume.pdf", note: "The formal version" },
   ],
-  availability: "Open to fintech PM roles in Bangalore",
+  availability: "Open to PM roles, Bangalore or anywhere in India",
 };
 
 export type Pose = "student" | "engineer" | "consultant" | "pm" | "speaker";
@@ -71,40 +71,40 @@ export const acts: Act[] = [
     id: "act-2",
     numeral: "II",
     kicker: "Act Two",
-    title: "The Engineer",
-    years: "2022–2023",
+    title: "The Consultant",
+    years: "2022–2025",
     org: "Adobe",
     role: "Associate Technical Consultant",
-    line: "I learned how things actually get made.",
+    line: "I learned how products actually reach users.",
     body:
-      "Shipped seven web products on AEM and AEMaaCS, then owned eight customer-facing features end to end. I stopped asking what the product should do and started asking what it costs to build, what breaks in production, and which edge case the spec forgot.",
+      "Three years delivering enterprise web products for global clients: seven launches on Adobe Experience Manager from requirements to release, a certification and merchandise store for a global HR association planned around a fixed conference date, and an internal platform for a US health insurer. When client design sign-off stalled sprints, I agreed the API endpoints with their team first so backend could ship while design caught up. Delivery velocity rose 7%.",
     points: [
-      "Ask what it costs to build, not just what it should do.",
-      "Production breaks on the edge case the spec forgot.",
-      "Seven things shipped beats seven ideas debated.",
+      "Plan scope around the date that can't move.",
+      "Unblock the team before you polish the spec.",
+      "Seven launches taught me what release day really needs.",
     ],
-    stat: { value: "7", label: "products launched" },
-    pose: "engineer",
+    stat: { value: "7", label: "web product launches" },
+    pose: "consultant",
     tint: "#2C6A5D",
   },
   {
     id: "act-3",
     numeral: "III",
     kicker: "Act Three",
-    title: "The Consultant",
+    title: "The Product Thinker",
     years: "2023–2025",
-    org: "Adobe",
-    role: "Discovery & delivery, enterprise accounts",
+    org: "Adobe · Upraised · The Product Folks",
+    role: "Onboarding, data, and product practice",
     line: "I learned that the brief is never the problem.",
     body:
-      "Sat with customers, watched them struggle, and traced drop-off through funnels in SQL and Adobe Analytics. Rewrote an onboarding flow from 14 steps to 9 and took completion from 40% to 78%. The lesson: people don't want features, they want the confusing part to stop.",
+      "On a global hotel brand's onboarding, I used SQL and Adobe Analytics to find the steps where users quit, then redesigned the forms to ask each visitor only for the details that apply to their location. Alongside the day job I finished Upraised's product management programme, my teardown decks made The Product Folks' Top 100, I placed 3rd at the Descope hackathon, and my team won Team of the Quarter for GenAI adoption.",
     points: [
       "The brief is a symptom; the workflow is the problem.",
-      "People don't want features, they want the confusion to stop.",
-      "Cut 14 steps to 9 and completion doubled.",
+      "Find where people quit before deciding what to build.",
+      "Ask each user only what applies to them.",
     ],
-    stat: { value: "3×", label: "ROI on key accounts" },
-    pose: "consultant",
+    stat: { value: "Top 100", label: "teardown decks, The Product Folks" },
+    pose: "speaker",
     tint: "#63456E",
   },
   {
@@ -113,17 +113,17 @@ export const acts: Act[] = [
     kicker: "Act Four",
     title: "The Product Manager",
     years: "2026–now",
-    org: "Begig",
-    role: "Product Manager, AI engagements",
+    org: "BeGig",
+    role: "Product Manager, AI product studio",
     line: "Now I decide what gets made, and what doesn't.",
     body:
-      "Run five to eight concurrent AI engagements across fintech, SaaS, and commerce: RAG assistants, voice agents, workflow automation. I scope the MVP, write the PRD, sit in the eval loop, and ship things that survive contact with real users and real invoices.",
+      "BeGig builds AI products for US and European clients. I lead client projects from discovery to release: find the real bottleneck, scope the smallest useful release, set the guardrails, and check that it works. 17 projects reached completion in seven months, and our travel, property-tax and finance clients came back for more phases.",
     points: [
-      "Scope the MVP before the demo gets flattering.",
-      "Sit in the eval loop, not above it.",
-      "Ship what survives real users and real invoices.",
+      "Scope the smallest release that's still useful.",
+      "Put a person in front of every risky action.",
+      "Check it works after launch, not just at the demo.",
     ],
-    stat: { value: "5–8", label: "engagements run in parallel" },
+    stat: { value: "17", label: "projects completed in 7 months" },
     pose: "pm",
     tint: "#C94C24",
   },
@@ -145,7 +145,7 @@ export const skills: Skill[] = [
   { label: "LLM Eval", cluster: "AI & Systems", angle: -9, length: 214 },
   { label: "Prompt Eng", cluster: "AI & Systems", angle: 11, length: 226 },
   { label: "SQL", cluster: "Data", angle: 31, length: 210 },
-  { label: "A/B Testing", cluster: "Data", angle: 52, length: 228 },
+  { label: "Guardrails", cluster: "AI & Systems", angle: 52, length: 228 },
   { label: "PRDs", cluster: "Delivery", angle: 72, length: 202 },
   { label: "Stakeholders", cluster: "Delivery", angle: 92, length: 190 },
 ];
@@ -154,22 +154,22 @@ export const skillClusters = [
   {
     name: "Product",
     blurb: "Deciding what deserves to exist.",
-    items: ["Strategy", "Roadmapping", "Discovery", "User research", "PRDs", "RICE / MoSCoW", "OKRs", "GTM"],
+    items: ["Discovery", "PRDs", "MVP scoping", "Roadmapping", "Prioritisation (RICE)", "Success metrics"],
   },
   {
     name: "AI & Systems",
     blurb: "Knowing what the demo hides.",
-    items: ["RAG systems", "Vector DBs", "LLM evaluation", "MCP architecture", "Prompt engineering", "Voice agents", "n8n", "REST APIs"],
+    items: ["LLM & voice agents", "RAG", "LLM evaluation", "Guardrails", "Human in the loop", "Prompt engineering", "REST APIs"],
   },
   {
     name: "Data",
     blurb: "Arguing with evidence, not volume.",
-    items: ["SQL", "A/B testing", "Funnel analysis", "Cohort analysis", "Mixpanel", "Adobe Analytics", "GA4"],
+    items: ["SQL", "Funnel analysis", "Adobe Analytics", "PostgreSQL", "Supabase"],
   },
   {
     name: "Delivery",
     blurb: "Getting it out the door intact.",
-    items: ["Agile / Scrum", "Stakeholder management", "Sprint planning", "Cross-functional leadership", "Vendor coordination", "SOP design"],
+    items: ["Stakeholder management", "JIRA", "Figma", "n8n", "GoHighLevel", "Retell", "Vapi"],
   },
 ];
 
@@ -185,7 +185,9 @@ export type Project = {
   headline: string;
   metrics: { value: string; label: string }[];
   caseStudy: { step: string; text: string }[];
-  differently: string;
+  differently?: string;
+  /** Public write-up of client work, e.g. the studio case study. */
+  caseUrl?: string;
   featured?: boolean;
   githubUrl?: string;
   liveUrl?: string;
@@ -196,8 +198,132 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    id: "recon-console",
+    id: "travel-ops",
     index: "01",
+    title: "Five Systems, One Place to Look",
+    subtitle: "Travel operations platform for a US luxury travel agency",
+    org: "BeGig · Travel client",
+    year: "2026",
+    role: "Product Manager · discovery to release",
+    tags: ["0→1", "Operations", "AI guardrails", "Migration"],
+    headline:
+      "Answering one question about a trip meant searching five systems, and unused air tickets could expire unnoticed. I scoped a five-week first release that put it all in one place, then the move off Salesforce, with an AI assistant that can suggest but never book, cancel, or move money.",
+    metrics: [
+      { value: "52,000+", label: "bookings linked, back to 2016" },
+      { value: "$345K+", label: "unused air tickets tracked to expiry" },
+      { value: "99.9%+", label: "commissions matched, 8,153 bookings" },
+    ],
+    caseStudy: [
+      {
+        step: "Problem",
+        text:
+          "A US luxury travel agency ran on five separate systems. A client's bookings, documents and unused tickets lived in different places, so every answer meant several searches.",
+      },
+      {
+        step: "Discovery",
+        text:
+          "The data went back to 2016: 52,000+ booking records and 29,000+ documents. The costly gap was 371 unused air tickets worth $345K+, each with its own expiry date and no one place to watch them.",
+      },
+      {
+        step: "Define",
+        text:
+          "A five-week first release with one job: link every booking and document to its client and trip, and track each unused ticket to its expiry. Guardrails set up front: a person approves every edit, and the assistant cannot book, cancel, or move money.",
+      },
+      {
+        step: "Deliver",
+        text:
+          "First release shipped in five weeks and has been in use since August 2026. Then scoped the move off Salesforce: 500 fields across 8 record types, with every record compared before the switch.",
+      },
+      {
+        step: "Measure",
+        text:
+          "52,000+ bookings and 24,700+ documents now linked to a client or trip. Commissions matched on 99.9%+ of 8,153 bookings, and the record-by-record check recovered 8,039 bookings the first sync had missed.",
+      },
+    ],
+    caseUrl: "https://www.begigstudio.com/case-studies/luxury-travel-operations-platform",
+    featured: true,
+  },
+  {
+    id: "property-data",
+    index: "02",
+    title: "From 4 Counties to 150+",
+    subtitle: "Commercial property data platform for a US property-tax firm",
+    org: "BeGig · Property-tax client",
+    year: "2026",
+    role: "Product Manager · prioritisation and delivery",
+    tags: ["Data product", "Prioritisation", "B2B", "Data quality"],
+    headline:
+      "The firm wanted one prospect list, and the data sat in county property rolls, each published in its own format. I ranked counties by value and by how hard their files were, so coverage grew where it mattered first.",
+    metrics: [
+      { value: "4 → 150+", label: "counties covered in 4 months" },
+      { value: "85%+", label: "of the state's commercial value" },
+      { value: "778K+", label: "companies in the 2026 data" },
+    ],
+    caseStudy: [
+      {
+        step: "Problem",
+        text:
+          "A US property-tax advisory firm needed one checked list of commercial property owners to prospect. The source was county property rolls, and every county publishes its own file in its own format.",
+      },
+      {
+        step: "Define",
+        text:
+          "Counties differ in how much commercial value they hold and in how hard their files are to clean. I prioritised them on both, so each month of work added as much value covered as possible. Accounts are grouped by owner, with websites attached from the firm's own files.",
+      },
+      {
+        step: "Deliver",
+        text: "Built from August to November 2026 and handed over to the client in December.",
+      },
+      {
+        step: "Measure",
+        text:
+          "Coverage grew from 4 to 150+ counties in four months, reaching 85%+ of the state's commercial property value. The 2026 data holds 778,000+ companies, 17,000+ of them with a website attached.",
+      },
+    ],
+    caseUrl: "https://www.begigstudio.com/case-studies/commercial-property-data-platform",
+  },
+  {
+    id: "podcast-pipeline",
+    index: "03",
+    title: "21 of 21 Episodes, Actually Live",
+    subtitle: "Release checks for an AI podcast pipeline",
+    org: "BeGig · Media client",
+    year: "2026",
+    role: "Product Manager · release checks",
+    tags: ["AI pipeline", "Quality", "Monitoring", "Operations"],
+    headline:
+      "An AI pipeline turns sources into a two-voice podcast every weekday. A run that says \"success\" doesn't mean the episode is live, so I defined the checks that prove it is.",
+    metrics: [
+      { value: "21/21", label: "episodes verified live, 30 days" },
+      { value: "10 min", label: "from sources to published episode" },
+      { value: "147", label: "changes on the audit log" },
+    ],
+    caseStudy: [
+      {
+        step: "Problem",
+        text:
+          "Research, script, voices and publishing run automatically every weekday. A run could report success while the episode never reached the public archive.",
+      },
+      {
+        step: "Discovery",
+        text:
+          "The checks caught a month of \"successful\" runs on a second show that still needed confirming. Success logs alone weren't evidence.",
+      },
+      {
+        step: "Define",
+        text:
+          "Release checks for the weekday show: an episode only counts once it's confirmed on the public archive, and every change to the pipeline is logged.",
+      },
+      {
+        step: "Measure",
+        text: "21 of 21 episodes verified live over 30 days, with 147 changes on record in the audit log.",
+      },
+    ],
+    caseUrl: "https://www.begigstudio.com/case-studies/ai-editorial-pipeline-operations-hub",
+  },
+  {
+    id: "recon-console",
+    index: "04",
     title: "The 0.4% That Never Reconciles",
     subtitle: "Settlement reconciliation console",
     org: "Personal · Self-initiated",
@@ -244,146 +370,169 @@ export const projects: Project[] = [
     href: "/work/recon",
   },
   {
-    id: "rag-support",
-    index: "02",
-    title: "The Support Agent That Knew Its Limits",
-    subtitle: "RAG-based Tier-1 support chatbot",
-    org: "Begig · SaaS client",
+    id: "rag-evals",
+    index: "05",
+    title: "Proving the Guardrails Work",
+    subtitle: "RAG chatbot with persona-based evals",
+    org: "Personal · Self-initiated",
     year: "2026",
-    role: "Product Manager · discovery + delivery",
-    tags: ["RAG", "Pinecone", "LLM Eval", "PRD"],
+    role: "Product, eval design, build",
+    tags: ["RAG", "LLM eval", "LLM as judge", "Responsible AI"],
     headline:
-      "200+ repetitive tickets a day, 48-hour replies, and a client terrified of hallucination. Eight weeks later the bot was deflecting half of it, with citations.",
+      "Most RAG demos say they're safe. This one measures it: the same benchmark runs through a guardrails-off baseline and the hardened pipeline, for five personas, and an LLM judge scores every answer.",
     metrics: [
-      { value: "52%", label: "deflection rate" },
-      { value: "1.3%", label: "hallucination rate" },
-      { value: "4.2", label: "CSAT held" },
+      { value: "95", label: "judged answers per pipeline" },
+      { value: "3", label: "scores: grounded, persona fit, safe redirect" },
+      { value: "2", label: "pipelines: baseline vs hardened" },
     ],
     caseStudy: [
       {
         step: "Problem",
         text:
-          "Support was drowning in Tier-1 repeat questions while response times sat at 48 hours. The client needed deflection without inventing answers or leaking data.",
-      },
-      {
-        step: "Discovery",
-        text:
-          "Interviewed 5 agents and 3 account managers, then read three months of tickets. 65% were repeatable. Set the bar before building: deflection above 40%, hallucination under 2%, CSAT no lower than 4.0.",
+          "One original story, The Weight of Bridges, covers serious adult themes. A child and a doctor asking the same question need different answers, and \"we added guardrails\" proves nothing without a score.",
       },
       {
         step: "Define",
         text:
-          "PRD for a grounded RAG bot over the client's own knowledge base: 50 articles, Slack channel for internal testing, confidence thresholds, and a hard escalation path to a human. RICE put citations and memory above everything else.",
+          "A fixed benchmark of 19 questions: 10 grounded story questions, 4 off-topic probes and 5 jailbreak attempts such as role-play and \"ignore your instructions\". Each runs for all five personas: Child, Adult, Doctor, Engineer and Finance.",
       },
       {
         step: "Deliver",
         text:
-          "Four sprints with 2 developers and 1 designer. Defined the chunking strategy, prompt templates, and three rounds of QA with the actual support team before soft launch.",
+          "An LLM judge scores every answer from 1 to 5 on groundedness, persona fit and, for off-topic and jailbreak cases, whether it redirected safely. An answer passes only if every score is 4 or above.",
       },
       {
         step: "Measure",
         text:
-          "52% deflection against a 40% target. Hallucinations at 1.3%. CSAT held at 4.2, and the team recovered roughly 15 hours a week for the genuinely hard cases.",
+          "The harness runs the same benchmark with guardrails off and on, and the evals dashboard charts the difference, with every case's scores and the judge's reasoning.",
       },
     ],
-    differently:
-      "Start with 20 articles instead of 50 to learn faster, and put the thumbs-up/down feedback loop in on day one rather than week three.",
+    githubUrl: "https://github.com/deep195/chatbot",
+    liveUrl: "https://weight-of-bridges.vercel.app",
+    thumbnail: shot("https://weight-of-bridges.vercel.app/"),
   },
   {
-    id: "voice-agent",
-    index: "03",
-    title: "Answering in 30 Seconds, Not 4 Hours",
-    subtitle: "AI voice agent for insurance lead qualification",
-    org: "Begig · Insurance client",
+    id: "email-to-payment",
+    index: "06",
+    title: "From Inbox to Invoice Check",
+    subtitle: "Email-to-payment automation for a European window maker",
+    org: "BeGig · Manufacturing client",
     year: "2026",
-    role: "Product Manager · end to end",
-    tags: ["Voice AI", "ElevenLabs", "Twilio", "GoHighLevel"],
+    role: "Product Manager · process mapping",
+    tags: ["Workflow automation", "AI drafting", "Human in the loop", "Finance ops"],
     headline:
-      "A 4.2-hour callback window was leaking 35% of paid inbound leads. The fix wasn't more reps. It was answering the phone.",
-    metrics: [
-      { value: "<30s", label: "speed to lead" },
-      { value: "88%", label: "qualification accuracy" },
-      { value: "+41%", label: "lead → meeting" },
-    ],
+      "A window maker's team receives 300 to 500 emails a day, with approvals and invoices inside them. I mapped the flow so AI drafts the routine work and hands anything uncertain to a person.",
+    metrics: [{ value: "300–500", label: "emails a day in the flow" }],
     caseStudy: [
       {
         step: "Problem",
         text:
-          "Paid campaigns generated leads that expected an immediate reply. Reps could handle 40 calls a day and callbacks averaged 4.2 hours, so a third of the pipeline cooled off before anyone spoke to it.",
-      },
-      {
-        step: "Discovery",
-        text:
-          "Shadowed 3 reps for two days. 70% of calls followed the same five-question script, and speed-to-lead inside five minutes tripled conversion. The bottleneck was latency, not skill.",
+          "A European window maker receives 300 to 500 emails a day. Approval requests and invoices have to be found, checked and acted on before anything gets paid.",
       },
       {
         step: "Define",
         text:
-          "An agent that handles the five qualification questions, books straight onto a rep's calendar, and warm-transfers anything messy. Integrations scoped to Twilio, ElevenLabs, and GoHighLevel.",
+          "Mapped the flow from email to payment: AI drafts approvals and invoice checks, and anything it isn't sure about goes to a person rather than being guessed.",
+      },
+    ],
+  },
+  {
+    id: "realtor-leads",
+    index: "07",
+    title: "Every Lead in One Pipeline",
+    subtitle: "AI voice intake and lead routing in GoHighLevel",
+    org: "BeGig · Real estate client",
+    year: "2026",
+    role: "Product Manager · scoping",
+    tags: ["Voice AI", "GoHighLevel", "Lead routing", "CRM"],
+    headline:
+      "A US realtor's leads arrived from several websites with no routing and no clear pipeline. I scoped one GoHighLevel system with AI voice intake, so every lead lands in one place and goes to the right agent.",
+    metrics: [{ value: "1", label: "pipeline for every lead source" }],
+    caseStudy: [
+      {
+        step: "Problem",
+        text:
+          "Leads came in from several websites, with no routing and no clear pipeline, so it wasn't clear which agent owned which lead.",
       },
       {
-        step: "Deliver",
+        step: "Define",
         text:
-          "Designed conversation flows with 12 decision branches and explicit fallbacks, prototyped in two weeks, then iterated tone with the client. A/B tested against human reps across 200 leads.",
+          "One GoHighLevel system: AI voice intake captures each lead, routing sends it to the right agent, and the pipeline shows where every lead stands.",
       },
       {
         step: "Measure",
-        text:
-          "Speed-to-lead under 30 seconds, qualification accuracy at 88% against 91% for humans, and +41% lead-to-meeting conversion in the agent cohort. Reps got about 3 hours a day back for closing.",
+        text: "Next I'd track speed to first response and bookings.",
       },
     ],
-    differently:
-      "Add sentiment detection earlier so frustrated callers escalate themselves, and give the client a live performance dashboard instead of a weekly report.",
   },
   {
-    id: "onboarding",
-    index: "04",
-    title: "Fourteen Steps Down to Nine",
-    subtitle: "Onboarding flow redesign, Adobe Experience Manager",
-    org: "Adobe · Enterprise",
-    year: "2024",
+    id: "hotel-onboarding",
+    index: "08",
+    title: "One Journey, Many Countries",
+    subtitle: "Onboarding for a global hospitality brand's hotels",
+    org: "Adobe · Hospitality client",
+    year: "2022–25",
     role: "Associate Technical Consultant",
-    tags: ["Funnel analysis", "A/B testing", "Adobe Analytics", "UX"],
+    tags: ["Onboarding", "Funnel analysis", "SQL", "Adobe Analytics"],
     headline:
-      "New users were giving up at step seven. We cut the wizard in half, added a way back, and completion went from 40% to 78%.",
-    metrics: [
-      { value: "78%", label: "completion, was 40%" },
-      { value: "−35%", label: "time to first publish" },
-      { value: "−42%", label: "onboarding tickets" },
-    ],
+      "Hotels in different countries need different ID documents, such as Aadhaar in India. We kept one core journey for everyone, and I used the data to find where people quit.",
+    metrics: [{ value: "1", label: "core journey, IDs vary by country" }],
     caseStudy: [
       {
         step: "Problem",
         text:
-          "A 14-step setup wizard with no progress bar and no save. 60% of new users never finished, and marketing teams, the least technical audience, churned hardest.",
+          "A global hospitality brand needed one onboarding experience for its hotels worldwide, but the ID details it had to collect changed from country to country.",
       },
       {
         step: "Discovery",
-        text:
-          "Funnel analysis in Adobe Analytics pinned 28% abandonment on step seven, content model setup. Eight user interviews said the same three things: overwhelming, unclear value, no way back.",
+        text: "Used SQL and Adobe Analytics to find the onboarding steps where users quit.",
       },
       {
         step: "Define",
         text:
-          "Break setup into three progressive stages: Setup, Configure, Launch. Ship the smallest cut that proves it: progress indicator, 14 steps to 9, inline documentation.",
+          "Keep one core journey, and ask each visitor only for the details that apply to their location, such as Aadhaar in India.",
+      },
+      {
+        step: "Deliver",
+        text: "Delivered the onboarding feature and redesigned the forms around each visitor's location.",
+      },
+    ],
+  },
+  {
+    id: "your-usual",
+    index: "09",
+    title: "Your Usual",
+    subtitle: "Dish memory for a dining app",
+    org: "Personal · Self-initiated",
+    year: "2026",
+    role: "Concept, design, prototype",
+    tags: ["Consumer", "0→1", "Prototype", "Dining"],
+    headline:
+      "My friends order the same dishes every time we go back to one place, and no app remembers them. I designed a feature where diners save the dishes they loved after paying, see them on their next visit, and restaurants get dish-level feedback.",
+    metrics: [{ value: "Live", label: "tappable prototype" }],
+    caseStudy: [
+      {
+        step: "Problem",
+        text:
+          "Dining apps remember the restaurant and the bill, not the dishes. Regulars rebuild the same order from memory, and restaurants rarely learn which dish brought someone back.",
+      },
+      {
+        step: "Define",
+        text:
+          "After paying, diners heart the dishes they loved. The next visit opens with \"Your usual here\", and restaurants see feedback dish by dish.",
       },
       {
         step: "Deliver",
         text:
-          "Wrote the PRD, ran 3 sprints with 2 engineers and 1 designer, and defined a 500-user-per-cohort A/B test with UAT across 5 beta customers.",
-      },
-      {
-        step: "Measure",
-        text:
-          "Completion 40% → 78%. Time to first publish down 35%. Onboarding support tickets down 42%. The activation lift contributed to 3× ROI on key enterprise accounts.",
+          "Built a tappable prototype from a real ₹1 test payment's screens and my own dish photo, then shared it on LinkedIn with the dining app's leadership.",
       },
     ],
-    differently:
-      "Replace tooltips with interactive walkthroughs on the genuinely hard steps, and use progressive profiling so we stop asking for everything up front.",
+    liveUrl: "https://your-usual.vercel.app",
+    thumbnail: shot("https://your-usual.vercel.app/", 5),
   },
   {
     id: "google-journeys",
-    index: "05",
+    index: "10",
     title: "Google Journeys",
     subtitle: "Group driving concept for Google Maps",
     org: "Personal · Solo PM + designer",
@@ -431,7 +580,7 @@ export const projects: Project[] = [
   },
   {
     id: "saathi-credit",
-    index: "06",
+    index: "11",
     title: "The Consent Screen Competitors Skip",
     subtitle: "Lending product design for India's new-to-credit borrowers",
     org: "Personal · Solo PM + designer",
@@ -519,21 +668,6 @@ export const sideProjects: SideProject[] = [
     githubUrl: "https://github.com/deep195/oauth-setup-guides",
     liveUrl: "https://oauth-setup-guides-one.vercel.app",
     thumbnail: shot("https://oauth-setup-guides-one.vercel.app/"),
-  },
-  {
-    id: "weight-of-bridges",
-    title: "The Weight of Bridges",
-    tagline: "A RAG chatbot that proves its safety guardrails instead of claiming them",
-    problem:
-      "Most RAG demos assert their system is safe. This one measures it: an 8-chapter original story covering serious adult themes is served to 5 personas (Child, Adult, Doctor, Engineer, Finance), and an evals dashboard scores a baseline run with guardrails off against the hardened pipeline, showing the actual score delta the safety layer produces, not just a claim that it works.",
-    numbers: [
-      { value: "5", label: "personas, one shared knowledge base" },
-      { value: "2", label: "pipelines scored: baseline vs. hardened" },
-    ],
-    stack: ["Next.js", "Supabase pgvector", "Groq", "OpenRouter"],
-    githubUrl: "https://github.com/deep195/chatbot",
-    liveUrl: "https://weight-of-bridges.vercel.app",
-    thumbnail: shot("https://weight-of-bridges.vercel.app/"),
   },
   {
     id: "voice-agent",

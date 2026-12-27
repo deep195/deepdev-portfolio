@@ -83,7 +83,7 @@ export default function Contact() {
               <div className="my-5 space-y-3">
                 {[
                   ["Role", "Product Manager"],
-                  ["Focus", "Fintech & AI products"],
+                  ["Focus", "Operations & AI products"],
                   ["Based", profile.location],
                   ["Status", profile.availability],
                 ].map(([k, v]) => (

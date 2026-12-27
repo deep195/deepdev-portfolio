@@ -3,7 +3,7 @@
 import Rise from "./Rise";
 import { profile } from "@/data/portfolio";
 
-const ticker = ["Student", "Engineer", "Consultant", "Product Manager"];
+const ticker = ["Student", "Consultant", "Product Thinker", "Product Manager"];
 
 export default function Hero() {
   return (
@@ -47,8 +47,8 @@ export default function Hero() {
 
           <Rise inView={false} delay={0.34}>
             <p className="mt-6 max-w-lg font-display text-[clamp(1.35rem,2.4vw,1.75rem)] leading-snug">
-              Former engineer, former consultant:
-              <span className="accent"> still a student.</span> {profile.tagline}
+              Adobe, then BeGig:
+              <span className="accent"> 17 projects led to completion in seven months.</span> {profile.tagline}
             </p>
           </Rise>
 
@@ -77,9 +77,9 @@ export default function Hero() {
           <Rise inView={false} delay={0.58}>
             <dl className="mt-10 grid max-w-lg grid-cols-3 gap-px border-t border-ink/15 pt-5">
               {[
-                { k: "Years", v: "3+" },
-                { k: "Features shipped", v: "15" },
-                { k: "AI products", v: "6" },
+                { k: "Years delivering", v: "~4" },
+                { k: "Projects completed", v: "17" },
+                { k: "Clients back for more", v: "3" },
               ].map((s) => (
                 <div key={s.k} className="pr-3">
                   <dt className="mono-label min-h-[2.4em] text-[9px] leading-tight text-ink-soft">{s.k}</dt>

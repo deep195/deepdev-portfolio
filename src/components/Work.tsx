@@ -209,6 +209,7 @@ function ProjectCard({ project, i }: { project: Project; i: number }) {
                   </div>
                 ))}
 
+                {project.differently && (
                 <div className="sm:col-span-2">
                   <div className="dashed-ink mb-3" />
                   <h4 className="mono-label flex items-center gap-2 text-[9.5px] text-ink">
@@ -219,6 +220,15 @@ function ProjectCard({ project, i }: { project: Project; i: number }) {
                     {project.differently}
                   </p>
                 </div>
+                )}
+
+                {project.caseUrl && (
+                  <div className="sm:col-span-2">
+                    <a href={project.caseUrl} target="_blank" rel="noreferrer" className="btn-ghost">
+                      Read the full client case study →
+                    </a>
+                  </div>
+                )}
 
                 {project.href && (
                   <div className="sm:col-span-2">
@@ -366,9 +376,9 @@ export default function Work() {
           <div>
             <span className="mono-label text-flame">Selected work</span>
             <h2 className="mt-3 max-w-2xl font-display text-[clamp(2.2rem,5.4vw,4rem)] leading-[0.92]">
-              {projects.length} things I made,
+              {projects.length} problems I took on,
               <br />
-              <span className="accent text-ink-soft">and what they cost.</span>
+              <span className="accent text-ink-soft">and what they proved.</span>
             </h2>
           </div>
           <div className="flex items-end gap-4">
