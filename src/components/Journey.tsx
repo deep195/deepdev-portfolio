@@ -5,12 +5,28 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/
 import { acts, type Pose } from "@/data/portfolio";
 
 const POSE_IMAGE: Record<Pose, string> = {
-  student: "/deepdev-student.svg",
-  engineer: "/deepdev-engineer.svg",
-  consultant: "/deepdev-consultant.svg",
-  pm: "/deepdev-pm.svg",
-  speaker: "/deepdev-speaker.svg",
+  student: "/deepdev-student.webp",
+  engineer: "/deepdev-engineer.webp",
+  consultant: "/deepdev-consultant.webp",
+  pm: "/deepdev-pm.webp",
 };
+
+/* Halo and floor shadow, drawn in the artwork's own 539×724 space so they
+   line up with the transparent character cut-outs. */
+function Halo() {
+  return (
+    <svg className="absolute inset-0 h-full w-full" viewBox="0 0 539 724" fill="none" aria-hidden="true">
+      <ellipse cx="276" cy="685" rx="155" ry="14" fill="#17150F" opacity="0.14" />
+      <circle cx="272" cy="176" r="101" fill="#F9D48F" opacity="0.45" />
+      <circle cx="272" cy="176" r="124" stroke="#F0A92B" strokeWidth="4" strokeDasharray="0.1 14.9" strokeLinecap="round" />
+      <g fill="#F9BE45" stroke="#EE9F1E" strokeWidth="2.5">
+        <path d="M272 32 L284 50 L272 68 L260 50 Z" />
+        <path d="M130 207 L144 198 L158 207 L144 216 Z" />
+        <path d="M382 207 L396 198 L410 207 L396 216 Z" />
+      </g>
+    </svg>
+  );
+}
 
 /* ── set dressing, one arrangement per act ────────────────────── */
 
@@ -52,7 +68,7 @@ function SetDressing({ act }: { act: number }) {
   if (act === 1) {
     return (
       <>
-        <div className="absolute left-4 top-8 w-[190px] -rotate-1 rounded-xl border border-ink/25 bg-ink p-2.5 shadow-hard-sm sm:left-8">
+        <div className="absolute left-3 top-3 w-[138px] -rotate-1 rounded-xl border border-ink/25 bg-ink p-2.5 shadow-hard-sm sm:left-8 sm:top-8 sm:w-[190px]">
           <div className="mb-1.5 flex gap-1">
             <span className="h-1.5 w-1.5 rounded-full bg-paper/40" />
             <span className="h-1.5 w-1.5 rounded-full bg-paper/40" />
@@ -94,7 +110,7 @@ function SetDressing({ act }: { act: number }) {
             />
           ))}
         </div>
-        <span className="absolute bottom-[86px] right-4 rotate-[-4deg] rounded-lg border border-ink bg-paper px-2 py-1 font-mono text-[9px] tracking-wider sm:right-10">
+        <span className="absolute bottom-[60px] right-4 rotate-[-4deg] rounded-lg border border-ink bg-paper px-2 py-1 font-mono text-[9px] tracking-wider sm:right-10">
           40% → 78%
         </span>
       </>
@@ -260,25 +276,22 @@ export default function Journey() {
                   }}
                 />
 
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={POSE_IMAGE[current.pose]}
-                  alt={`Deepdev Vyas, illustrated, as ${current.title}`}
-                  className="absolute bottom-[17%] left-1/2 h-[62%] -translate-x-1/2 object-contain lg:h-[64%]"
-                  style={{
-                    WebkitMaskImage: "radial-gradient(58% 62% at 50% 44%, #000 58%, transparent 90%)",
-                    maskImage: "radial-gradient(58% 62% at 50% 44%, #000 58%, transparent 90%)",
-                    WebkitMaskRepeat: "no-repeat",
-                    maskRepeat: "no-repeat",
-                  }}
-                />
+                <div className="absolute bottom-[17%] left-1/2 aspect-[539/724] h-[62%] -translate-x-1/2 lg:h-[64%]">
+                  <Halo />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={POSE_IMAGE[current.pose]}
+                    alt={`Deepdev Vyas, illustrated, as ${current.title}`}
+                    className="absolute inset-0 h-full w-full object-contain"
+                  />
+                </div>
 
                 {/* caption strip */}
                 <div className="absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-ink/25 bg-paper/80 px-3 py-1.5 backdrop-blur-[2px]">
                   <span className="mono-label text-[9px] text-ink-soft">
                     {current.kicker} · {current.org}
                   </span>
-                  <span className="mono-label text-[9px] text-ink-soft">{current.years}</span>
+                  <span className="mono-label shrink-0 whitespace-nowrap pl-3 text-[9px] text-ink-soft">{current.years}</span>
                 </div>
               </div>
             </div>

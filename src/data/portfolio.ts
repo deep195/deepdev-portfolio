@@ -28,7 +28,7 @@ export const profile = {
   availability: "Open to PM roles, Bangalore or anywhere in India",
 };
 
-export type Pose = "student" | "engineer" | "consultant" | "pm" | "speaker";
+export type Pose = "student" | "engineer" | "consultant" | "pm";
 
 export type Act = {
   id: string;
@@ -104,7 +104,7 @@ export const acts: Act[] = [
       "Ask each user only what applies to them.",
     ],
     stat: { value: "Top 100", label: "teardown decks, The Product Folks" },
-    pose: "speaker",
+    pose: "engineer",
     tint: "#63456E",
   },
   {
