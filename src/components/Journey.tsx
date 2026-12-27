@@ -68,7 +68,7 @@ function SetDressing({ act }: { act: number }) {
   if (act === 1) {
     return (
       <>
-        <div className="absolute left-3 top-3 w-[138px] -rotate-1 rounded-xl border border-ink/25 bg-ink p-2.5 shadow-hard-sm sm:left-8 sm:top-8 sm:w-[190px]">
+        <div className="absolute left-3 top-3 w-[138px] -rotate-1 rounded-xl border border-ink/25 bg-ink p-2.5 shadow-hard-sm sm:left-8 sm:top-8 sm:w-[190px] lg:w-[138px] xl:w-[190px]">
           <div className="mb-1.5 flex gap-1">
             <span className="h-1.5 w-1.5 rounded-full bg-paper/40" />
             <span className="h-1.5 w-1.5 rounded-full bg-paper/40" />
@@ -244,7 +244,7 @@ export default function Journey() {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.28 }}
-                    className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 select-none font-display text-[38vw] leading-none tracking-tighter text-ink/[0.075] sm:text-[26vw] lg:text-[19vw]"
+                    className="pointer-events-none absolute bottom-[24%] left-4 select-none font-display text-[22vw] leading-[0.8] tracking-tighter text-ink/[0.12] sm:left-8 sm:text-[16vw] lg:text-[12vw]"
                   >
                     {current.numeral}
                   </motion.span>
@@ -276,7 +276,7 @@ export default function Journey() {
                   }}
                 />
 
-                <div className="absolute bottom-[17%] left-1/2 aspect-[539/724] h-[62%] -translate-x-1/2 lg:h-[64%]">
+                <div className="absolute bottom-[17%] left-1/2 aspect-[539/724] h-[62%] -translate-x-1/2 lg:h-[78%]">
                   <Halo />
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img

@@ -144,7 +144,7 @@ function ProjectCard({ project, i }: { project: Project; i: number }) {
 
           {/* metrics */}
           <div
-            className={`flex shrink-0 gap-4 ${
+            className={`flex shrink-0 flex-wrap gap-x-3 gap-y-4 sm:gap-x-4 lg:flex-nowrap ${
               project.featured
                 ? "flex-row border-t border-ink/15 pt-4 lg:w-[15rem] lg:flex-col lg:justify-center lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0"
                 : "border-t border-ink/15 pt-4"
@@ -153,7 +153,7 @@ function ProjectCard({ project, i }: { project: Project; i: number }) {
             {project.metrics.map((m, k) => (
               <div key={m.label} className={project.featured ? "flex-1" : "flex-1"}>
                 <div
-                  className={`font-display leading-none ${project.featured ? "text-3xl lg:text-4xl" : "text-2xl"}`}
+                  className={`font-display leading-none ${project.featured ? "text-[1.35rem] sm:text-3xl lg:text-4xl" : "text-2xl"}`}
                   style={{ color: k === 0 ? accent : undefined }}
                 >
                   {m.value}
@@ -392,7 +392,7 @@ export default function Work() {
           </div>
         </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
           {projects.map((p, i) => (
             <ProjectCard key={p.id} project={p} i={i} />
           ))}
@@ -412,7 +412,7 @@ export default function Work() {
             </p>
           </div>
 
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {sideProjects.map((p, i) => (
               <SideProjectCard key={p.id} project={p} i={i} />
             ))}
