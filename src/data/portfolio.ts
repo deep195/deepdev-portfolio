@@ -640,6 +640,48 @@ export type SideProject = {
 
 export const sideProjects: SideProject[] = [
   {
+    id: "cook-of-the-house",
+    title: "Cook of the House",
+    tagline: "A Swiggy Instamart feature concept for the household cook",
+    problem:
+      "Built for homes where the cook knows what the kitchen needs and the householder places the order. A feature concept, not an official release: both people get the same Instamart-style shop. The householder shops as usual and has a Kitchen tab for the cook. The cook gets a big voice button, seven languages, and the householder's limits. Two phones can share one kitchen through an invite link. Catalogue and prices are samples, and no real order or payment is made.",
+    numbers: [
+      { value: "7", label: "languages for the cook" },
+      { value: "2", label: "phones sharing one kitchen" },
+    ],
+    stack: ["React Native (Expo)", "Neon Postgres", "Voice input", "Vercel"],
+    liveUrl: "https://cook-of-the-house.vercel.app",
+    thumbnail: shot("https://cook-of-the-house.vercel.app/", 8),
+  },
+  {
+    id: "gwalior-sawari",
+    title: "Gwalior Sawari",
+    tagline: "Request a tempo, auto or e-rickshaw in Gwalior without sharing your number",
+    problem:
+      "Booking a ride usually means handing over your name and phone number. Riders pick a pickup and a destination from 21 city stops, ride now or later, and drivers see only the passenger count. It has a one-tap call to 112 that works without internet, a place to note the vehicle's number plate, incident reporting, and a driver login. Hindi first, with English.",
+    numbers: [
+      { value: "21", label: "stops across Gwalior" },
+      { value: "112", label: "one-tap emergency call, works offline" },
+    ],
+    stack: ["Next.js", "TypeScript", "Maps", "Hindi + English"],
+    liveUrl: "https://gwalior-sawari.vercel.app",
+    thumbnail: shot("https://gwalior-sawari.vercel.app/", 6),
+  },
+  {
+    id: "chukta",
+    title: "Chukta",
+    tagline: "Split trip costs with friends as you pay",
+    problem:
+      "Keeping track of who paid for what on a group trip gets messy. Add what you spent, scan a payment screenshot, and see who pays whom. Friends join the trip through a shared link and pick their name to get in.",
+    numbers: [
+      { value: "1 link", label: "to join the trip group" },
+      { value: "Scan", label: "a payment screenshot to log it" },
+    ],
+    stack: ["Web app", "Vercel"],
+    liveUrl: "https://chukta-trips.vercel.app",
+    thumbnail: shot("https://chukta-trips.vercel.app/", 6),
+  },
+  {
     id: "skillaxy",
     title: "Skillaxy",
     tagline: "A skill-transferability engine, not an LLM guessing your next career",
