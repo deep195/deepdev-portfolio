@@ -39,7 +39,7 @@ export default function TopBar() {
             </span>
             <span className="hidden leading-tight sm:block">
               <span className="block font-display text-[15px] font-semibold tracking-tight">{profile.name}</span>
-              <span className="mono-label block text-[9px] text-ink-soft">{profile.role}</span>
+              <span className="mono-label block text-[10px] text-ink-soft">{profile.role}</span>
             </span>
           </a>
 
@@ -48,10 +48,10 @@ export default function TopBar() {
               <a
                 key={item.href}
                 href={item.href}
-                className="group relative font-mono text-[11px] uppercase tracking-[0.16em] text-ink-soft transition-colors hover:text-ink"
+                className="group relative py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-soft transition-colors hover:text-ink"
               >
                 {item.label}
-                <span className="absolute -bottom-1.5 left-0 h-[2px] w-0 rounded-full bg-flame transition-all duration-200 group-hover:w-full" />
+                <span className="absolute bottom-0 left-0 h-[2px] w-0 rounded-full bg-flame transition-all duration-200 group-hover:w-full" />
               </a>
             ))}
           </nav>

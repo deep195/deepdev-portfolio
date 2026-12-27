@@ -60,6 +60,7 @@ export default function ManyHands() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/deepdev-many-hands.webp"
+                  loading="lazy"
                   alt="Deepdev Vyas illustrated with ten arms, each holding a tool for a different product discipline: strategy, discovery, RICE, RAG, LLM eval, prompt engineering, SQL, A/B testing, PRDs, and stakeholders."
                   className="absolute inset-0 h-full w-full object-contain"
                 />
@@ -93,7 +94,7 @@ export default function ManyHands() {
                 })}
               </div>
 
-              <p className="mt-2 text-center font-mono text-[9px] uppercase tracking-[0.2em] text-ink-soft">
+              <p className="mt-2 text-center font-mono text-[10px] uppercase tracking-[0.2em] text-ink-soft">
                 Fig. 02 · ten hands, one product brain
               </p>
             </div>
@@ -126,14 +127,14 @@ export default function ManyHands() {
                         <span className="h-2.5 w-2.5 rounded-full" style={{ background: color }} />
                         <h3 className="font-display text-base leading-none">{cluster.name}</h3>
                       </div>
-                      <span className="mono-label text-[8px] text-ink-soft">0{i + 1}</span>
+                      <span className="mono-label text-[10px] text-ink-soft">0{i + 1}</span>
                     </div>
                     <p className="relative mt-1.5 text-[11px] italic text-ink-soft">{cluster.blurb}</p>
                     <ul className="relative mt-2.5 flex flex-wrap gap-1">
                       {cluster.items.map((item) => (
                         <li
                           key={item}
-                          className="rounded-full border border-ink/15 bg-paper-2/60 px-2 py-0.5 font-mono text-[9px] tracking-wide text-ink-soft"
+                          className="rounded-full border border-ink/15 bg-paper-2/60 px-2 py-0.5 font-mono text-[10px] tracking-wide text-ink-soft"
                         >
                           {item}
                         </li>
@@ -161,7 +162,7 @@ export default function ManyHands() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
         >
-          <span className="mono-label text-[9px] text-ink-soft">And the soft ones</span>
+          <span className="mono-label text-[10px] text-ink-soft">And the soft ones</span>
           <span className="h-px flex-1 bg-ink/10" />
           <span className="accent max-w-lg text-right text-base text-ink-soft">
             writing the doc nobody asked for, saying no early, and reading the room before the room

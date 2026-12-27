@@ -212,6 +212,16 @@ export default function Journey() {
         </p>
       </div>
 
+      {/* The stage shows one act at a time; this keeps the full story readable
+          for screen readers and crawlers. */}
+      <ol className="sr-only">
+        {acts.map((a) => (
+          <li key={a.id}>
+            {a.title}, {a.years}. {a.role}, {a.org}. {a.body}
+          </li>
+        ))}
+      </ol>
+
       <div ref={ref} className="relative h-[380vh]">
         <div className="sticky top-16 h-[calc(100svh-4rem)] overflow-hidden">
           <div className="wrap grid h-full content-center grid-rows-[auto_auto] gap-4 pb-4 pt-2 lg:grid-cols-[1.15fr_0.85fr] lg:grid-rows-1 lg:content-normal lg:gap-10 lg:py-8">
@@ -336,7 +346,6 @@ export default function Journey() {
                       </li>
                     ))}
                   </ul>
-                  <p className="sr-only">{current.body}</p>
 
                   <div className="mt-5 flex items-center gap-4 border-t border-ink/15 pt-4">
                     <span className="font-display text-3xl leading-none text-flame">{current.stat.value}</span>

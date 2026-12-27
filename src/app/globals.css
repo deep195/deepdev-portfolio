@@ -6,7 +6,7 @@
   --color-paper-3: #ded3bd;
   --color-ink: #17150f;
   --color-ink-soft: #4a453a;
-  --color-flame: #c94c24;
+  --color-flame: #b8431e;
   --color-ochre: #c08a2e;
   --color-teal: #2c6a5d;
   --color-plum: #63456e;
@@ -65,6 +65,14 @@
     outline: 3px solid var(--color-flame);
     outline-offset: 3px;
   }
+}
+
+/* Hero entrance. Moves only, never hides, so the first paint already has the text. */
+@keyframes rise-in {
+  from { transform: translateY(var(--rise-y, 22px)); }
+}
+.rise-in {
+  animation: rise-in 420ms steps(4, end) backwards;
 }
 
 @layer components {

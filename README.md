@@ -42,7 +42,9 @@ No environment variables, no API keys, no database — everything is static.
 | Recon console UI | `src/components/recon/ReconConsole.tsx` |
 | Recon case-study page | `src/app/work/recon/page.tsx` |
 | Colours, type, paper texture, grain | `src/app/globals.css` (`@theme`) |
-| Character frames & hero stage | `public/deepdev-*.svg`, `public/deepdev-hero-stage.webp` |
+| Character frames & hero stage | `public/deepdev-*.webp`, `public/deepdev-hero-stage.webp` |
+| Quick answers (FAQ, also feeds structured data and `/llms.txt`) | `src/data/portfolio.ts` → `faqs` |
+| Site address used by canonical links, sitemap and share cards | `src/lib/site.ts` |
 | Section order | `src/app/page.tsx` |
 
 Everything on the page reads from the data file — add a project by appending one
@@ -77,8 +79,8 @@ data changes.
 ## The character
 
 The paper-cut character is now exported as illustration frames rather than drawn
-in code: `public/deepdev-student.svg`, `-engineer`, `-consultant`, `-pm` and
-`-speaker` for the four acts, plus `deepdev-hero-stage.webp` for the hero and
+in code: transparent `public/deepdev-student.webp`, `-consultant`, `-engineer` and
+`-pm` for the four acts, plus `deepdev-hero-stage.webp` for the hero and
 `deepdev-many-hands.webp` for the skills section. `Journey.tsx` swaps the frame
 on each act cut; because the files share the same palette and proportions, the
 acts read as one person.

@@ -82,7 +82,7 @@ export default function Hero() {
                 { k: "Clients back for more", v: "3" },
               ].map((s) => (
                 <div key={s.k} className="pr-3">
-                  <dt className="mono-label min-h-[2.4em] text-[9px] leading-tight text-ink-soft">{s.k}</dt>
+                  <dt className="mono-label min-h-[2.4em] text-[10px] leading-tight text-ink-soft">{s.k}</dt>
                   <dd className="mt-1 font-display text-2xl leading-none">{s.v}</dd>
                 </div>
               ))}
@@ -96,6 +96,7 @@ export default function Hero() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/deepdev-hero-stage.webp"
+              fetchPriority="high"
               alt="Deepdev Vyas, illustrated, speaking into a microphone, surrounded by labels for the tools he works with: RAG, LLMs, Voice Agents, n8n, Automation, Integrations, Stakeholders, MVPs, Delivery, Discovery, Strategy, and PRD. Captioned Fig. 01, The PM, mid-sentence, with a 'Now - Begig' tag."
               className="h-auto w-full drop-shadow-[0_18px_40px_-16px_rgba(23,21,15,0.35)]"
             />

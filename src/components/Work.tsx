@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import Rise from "./Rise";
 import {
   archive,
@@ -14,6 +14,8 @@ import {
   type SideProject,
 } from "@/data/portfolio";
 
+/** Slightly deeper versions of the accents, so small coloured text stays readable. */
+const textAccent: Record<string, string> = { "#C94C24": "#B8431E", "#C08A2E": "#8A6018" };
 const accents = ["#C94C24", "#2C6A5D", "#63456E", "#C08A2E"];
 
 function GithubIcon() {
@@ -40,21 +42,20 @@ function ProjectCard({ project, i }: { project: Project; i: number }) {
   return (
     <Rise delay={(i % 2) * 0.08} y={26} className={project.featured ? "md:col-span-2" : ""}>
       <article
-        className={`paper-card group flex h-full flex-col overflow-hidden transition-transform duration-150 hover:-translate-y-[2px] ${
-          project.featured ? "" : ""
-        }`}
+        id={project.id}
+        className="paper-card group flex h-full scroll-mt-20 flex-col overflow-hidden transition-transform duration-150 hover:-translate-y-[2px]"
         style={{ boxShadow: `0 5px 0 0 ${accent}` }}
       >
         {/* slate */}
         <div className="flex items-center justify-between gap-3 border-b border-ink/20 px-4 py-2">
           <div className="flex items-center gap-2.5">
             <span
-              className="grid h-6 w-8 place-items-center rounded-lg font-mono text-[9px] font-bold text-paper"
+              className="grid h-6 w-8 place-items-center rounded-lg font-mono text-[10px] font-bold text-paper"
               style={{ background: accent }}
             >
               {project.index}
             </span>
-            <span className="mono-label text-[9px] text-ink-soft">{project.org}</span>
+            <span className="mono-label text-[10px] text-ink-soft">{project.org}</span>
           </div>
           <div className="flex items-center gap-3">
             {project.githubUrl && (
@@ -82,12 +83,12 @@ function ProjectCard({ project, i }: { project: Project; i: number }) {
             {project.href && (
               <Link
                 href={project.href}
-                className="mono-label hidden items-center gap-1 text-[9px] text-flame transition-opacity hover:opacity-70 sm:flex"
+                className="mono-label hidden items-center gap-1 text-[10px] text-flame transition-opacity hover:opacity-70 sm:flex"
               >
                 Live console <ExternalIcon />
               </Link>
             )}
-            <span className="mono-label text-[9px] text-ink-soft">{project.year}</span>
+            <span className="mono-label text-[10px] text-ink-soft">{project.year}</span>
           </div>
         </div>
 
@@ -107,7 +108,7 @@ function ProjectCard({ project, i }: { project: Project; i: number }) {
               className="h-full w-full object-cover object-top transition-transform duration-500 group-hover/thumb:scale-[1.04]"
             />
             <div className="absolute inset-0 flex items-end justify-end bg-ink/0 p-3 opacity-0 transition-all duration-200 group-hover/thumb:bg-ink/15 group-hover/thumb:opacity-100">
-              <span className="flex items-center gap-1.5 rounded-full border border-ink bg-paper px-2.5 py-1 font-mono text-[9px] uppercase tracking-wide text-ink shadow-hard-sm">
+              <span className="flex items-center gap-1.5 rounded-full border border-ink bg-paper px-2.5 py-1 font-mono text-[10px] uppercase tracking-wide text-ink shadow-hard-sm">
                 Visit <ExternalIcon />
               </span>
             </div>
@@ -116,7 +117,7 @@ function ProjectCard({ project, i }: { project: Project; i: number }) {
 
         <div className={`flex flex-1 flex-col gap-5 p-5 sm:p-6 ${project.featured ? "lg:flex-row lg:gap-10" : ""}`}>
           <div className="flex-1">
-            <p className="mono-label text-[9px]" style={{ color: accent }}>
+            <p className="mono-label text-[10px]" style={{ color: textAccent[accent] ?? accent }}>
               {project.subtitle}
             </p>
             <h3
@@ -134,7 +135,7 @@ function ProjectCard({ project, i }: { project: Project; i: number }) {
               {project.tags.map((t) => (
                 <li
                   key={t}
-                  className="rounded-full border border-ink/20 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.08em] text-ink-soft"
+                  className="rounded-full border border-ink/20 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-soft"
                 >
                   {t}
                 </li>
@@ -158,7 +159,7 @@ function ProjectCard({ project, i }: { project: Project; i: number }) {
                 >
                   {m.value}
                 </div>
-                <div className="mono-label mt-1.5 text-[8.5px] leading-relaxed text-ink-soft">{m.label}</div>
+                <div className="mono-label mt-1.5 text-[10px] leading-relaxed text-ink-soft">{m.label}</div>
               </div>
             ))}
           </div>
@@ -168,9 +169,10 @@ function ProjectCard({ project, i }: { project: Project; i: number }) {
         <button
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
+          aria-controls={`${project.id}-case`}
           className="flex flex-col items-start gap-1.5 border-t border-ink/20 px-4 py-3 text-left transition-colors hover:bg-ink/[0.04] sm:flex-row sm:items-center sm:justify-between sm:px-6"
         >
-          <span className="mono-label flex items-center gap-2 text-[9.5px]">
+          <span className="mono-label flex items-center gap-2 text-[10px]">
             <svg
               width="10"
               height="10"
@@ -182,29 +184,29 @@ function ProjectCard({ project, i }: { project: Project; i: number }) {
             </svg>
             {open ? "Close the case study" : "Read the case study"}
           </span>
-          <span className="mono-label text-[9px] text-ink-soft">Role: {project.role}</span>
+          <span className="mono-label text-[10px] text-ink-soft">Role: {project.role}</span>
         </button>
 
-        <AnimatePresence initial={false}>
-          {open && (
-            <motion.div
-              key="body"
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
+        {/* always in the HTML so the full case study can be indexed; inert while closed */}
+        <motion.div
+              id={`${project.id}-case`}
+              data-case
+              inert={!open}
+              initial={false}
+              animate={open ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
               transition={{ duration: 0.32, ease: [0.2, 0.8, 0.2, 1] }}
-              className="overflow-hidden border-t border-ink/15 bg-paper-2/50"
+              className="overflow-hidden bg-paper-2/50"
             >
-              <div className="grid gap-x-8 gap-y-5 p-5 sm:grid-cols-2 sm:p-6">
+              <div className="border-t border-ink/15 grid gap-x-8 gap-y-5 p-5 sm:grid-cols-2 sm:p-6">
                 {project.caseStudy.map((step, idx) => (
                   <div key={step.step} className="relative pl-7">
                     <span
-                      className="absolute left-0 top-0 grid h-5 w-5 place-items-center rounded-full font-mono text-[9px] font-bold text-paper"
+                      className="absolute left-0 top-0 grid h-5 w-5 place-items-center rounded-full font-mono text-[10px] font-bold text-paper"
                       style={{ background: accent }}
                     >
                       {idx + 1}
                     </span>
-                    <h4 className="mono-label text-[9.5px] text-ink">{step.step}</h4>
+                    <h4 className="mono-label text-[10px] text-ink">{step.step}</h4>
                     <p className="mt-1.5 text-[12.5px] leading-relaxed text-ink-soft">{step.text}</p>
                   </div>
                 ))}
@@ -212,7 +214,7 @@ function ProjectCard({ project, i }: { project: Project; i: number }) {
                 {project.differently && (
                 <div className="sm:col-span-2">
                   <div className="dashed-ink mb-3" />
-                  <h4 className="mono-label flex items-center gap-2 text-[9.5px] text-ink">
+                  <h4 className="mono-label flex items-center gap-2 text-[10px] text-ink">
                     <span className="h-1.5 w-1.5 rounded-full" style={{ background: accent }} />
                     What I&apos;d do differently
                   </h4>
@@ -238,9 +240,7 @@ function ProjectCard({ project, i }: { project: Project; i: number }) {
                   </div>
                 )}
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        </motion.div>
       </article>
     </Rise>
   );
@@ -274,7 +274,8 @@ function SideProjectCard({ project, i }: { project: SideProject; i: number }) {
   return (
     <Rise delay={(i % 3) * 0.06} y={20}>
       <article
-        className="paper-card group flex h-full flex-col overflow-hidden transition-transform duration-150 hover:-translate-y-[2px]"
+        id={project.id}
+        className="paper-card group flex h-full scroll-mt-20 flex-col overflow-hidden transition-transform duration-150 hover:-translate-y-[2px]"
         style={{ boxShadow: `0 4px 0 0 ${accent}` }}
       >
         {/* thumbnail: a real screenshot of the live site, or a waveform for the offline tool */}
@@ -301,7 +302,7 @@ function SideProjectCard({ project, i }: { project: SideProject; i: number }) {
 
           {visitUrl && (
             <div className="absolute inset-0 flex items-end justify-end bg-ink/0 p-3 opacity-0 transition-all duration-200 group-hover:bg-ink/15 group-hover:opacity-100">
-              <span className="flex items-center gap-1.5 rounded-full border border-ink bg-paper px-2.5 py-1 font-mono text-[9px] uppercase tracking-wide text-ink shadow-hard-sm">
+              <span className="flex items-center gap-1.5 rounded-full border border-ink bg-paper px-2.5 py-1 font-mono text-[10px] uppercase tracking-wide text-ink shadow-hard-sm">
                 {project.liveUrl ? "Visit" : "Code"} <ExternalIcon />
               </span>
             </div>
@@ -337,7 +338,7 @@ function SideProjectCard({ project, i }: { project: SideProject; i: number }) {
             </div>
           </div>
 
-          <p className="mono-label text-[9px]" style={{ color: accent }}>
+          <p className="mono-label text-[10px]" style={{ color: textAccent[accent] ?? accent }}>
             {project.tagline}
           </p>
 
@@ -347,7 +348,7 @@ function SideProjectCard({ project, i }: { project: SideProject; i: number }) {
             {project.numbers.map((n) => (
               <div key={n.label}>
                 <div className="font-display text-xl leading-none">{n.value}</div>
-                <div className="mono-label mt-1 text-[8px] leading-relaxed text-ink-soft">{n.label}</div>
+                <div className="mono-label mt-1 text-[10px] leading-relaxed text-ink-soft">{n.label}</div>
               </div>
             ))}
           </div>
@@ -356,7 +357,7 @@ function SideProjectCard({ project, i }: { project: SideProject; i: number }) {
             {project.stack.map((t) => (
               <li
                 key={t}
-                className="rounded-full border border-ink/15 bg-paper-2/60 px-2 py-0.5 font-mono text-[8.5px] uppercase tracking-wide text-ink-soft"
+                className="rounded-full border border-ink/15 bg-paper-2/60 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-ink-soft"
               >
                 {t}
               </li>
@@ -404,11 +405,11 @@ export default function Work() {
             <div>
               <span className="mono-label text-flame">Also shipped, solo</span>
               <h3 className="mt-2 max-w-xl font-display text-[clamp(1.6rem,3.2vw,2.2rem)] leading-[0.95]">
-                Side builds, code public.
+                Side builds you can open.
               </h3>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-ink-soft">
-              No client brief, no deadline but my own. Repo and live demo linked on every card.
+              No client brief, no deadline but my own. A live demo or the code is linked on every card.
             </p>
           </div>
 
@@ -439,17 +440,17 @@ export default function Work() {
               <li key={t.name} className="flex flex-col gap-2 bg-paper p-4">
                 <div className="flex items-start justify-between gap-3">
                   <h4 className="font-display text-base leading-tight">{t.name}</h4>
-                  <span className="mono-label shrink-0 text-[8px] text-flame">{t.category}</span>
+                  <span className="mono-label shrink-0 text-[10px] text-flame">{t.category}</span>
                 </div>
                 <p className="text-[12px] leading-relaxed text-ink-soft">{t.problem}</p>
                 <div className="mt-auto flex items-center justify-between gap-3 pt-1">
-                  <span className="mono-label text-[8.5px] text-ink-soft">{t.timeToComplete}</span>
+                  <span className="mono-label text-[10px] text-ink-soft">{t.timeToComplete}</span>
                   {t.link && (
                     <a
                       href={t.link}
                       target="_blank"
                       rel="noreferrer"
-                      className="mono-label flex items-center gap-1 text-[8.5px] text-ink underline decoration-ink/30 underline-offset-2 transition-colors hover:decoration-ink"
+                      className="mono-label flex items-center gap-1 text-[10px] text-ink underline decoration-ink/30 underline-offset-2 transition-colors hover:decoration-ink"
                     >
                       View <ExternalIcon />
                     </a>
@@ -463,14 +464,14 @@ export default function Work() {
         {/* certifications */}
         <div className="mt-12 border-t border-ink/20 pt-6">
           <div className="flex items-center gap-3">
-            <span className="mono-label text-[9px] text-ink-soft">Certifications</span>
+            <span className="mono-label text-[10px] text-ink-soft">Certifications</span>
             <span className="h-px flex-1 bg-ink/10" />
           </div>
           <ul className="mt-4 flex flex-wrap gap-1.5">
             {certifications.map((c) => (
               <li
                 key={c}
-                className="rounded-full border border-ink/20 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.08em] text-ink-soft"
+                className="rounded-full border border-ink/20 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-soft"
               >
                 {c}
               </li>
@@ -481,7 +482,7 @@ export default function Work() {
         {/* archive */}
         <div className="mt-8 border-t border-ink/20 pt-6">
           <div className="flex items-center gap-3">
-            <span className="mono-label text-[9px] text-ink-soft">Also in the archive</span>
+            <span className="mono-label text-[10px] text-ink-soft">Also in the archive</span>
             <span className="h-px flex-1 bg-ink/10" />
           </div>
           <ul className="mt-4 grid gap-4 sm:grid-cols-3">
@@ -490,7 +491,7 @@ export default function Work() {
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ink/40 transition-colors group-hover:bg-flame" />
                 <div>
                   <p className="font-display text-[15px] leading-tight">{a.title}</p>
-                  <p className="mono-label mt-1 text-[8.5px] text-ink-soft">
+                  <p className="mono-label mt-1 text-[10px] text-ink-soft">
                     {a.detail} · {a.org}
                   </p>
                 </div>

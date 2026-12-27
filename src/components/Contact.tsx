@@ -25,7 +25,7 @@ export default function Contact() {
                 Let&apos;s write the
                 <span className="accent block text-[#F0A07A]">next act.</span>
               </h2>
-              <p className="mt-5 max-w-md text-[15px] leading-relaxed text-paper/60">
+              <p className="mt-5 max-w-md text-[15px] leading-relaxed text-paper/70">
                 I&apos;m looking for a product team working on India&apos;s money rails:
                 payments, lending, wealth, or the AI layered on top. Someone who has sat on all
                 three sides of the table. Send me the messy version of the problem.
@@ -61,10 +61,10 @@ export default function Contact() {
                     href={l.href}
                     className="group flex flex-col justify-between gap-6 bg-ink p-4 transition-colors hover:bg-paper hover:text-ink"
                   >
-                    <span className="mono-label text-[9px] opacity-60">{l.label}</span>
+                    <span className="mono-label text-[10px] opacity-75">{l.label}</span>
                     <span>
                       <span className="block font-display text-base leading-tight">{l.value}</span>
-                      <span className="mono-label mt-1 block text-[8px] opacity-50">{l.note}</span>
+                      <span className="mono-label mt-1 block text-[10px] opacity-75">{l.note}</span>
                     </span>
                   </a>
                 ))}
@@ -76,8 +76,8 @@ export default function Contact() {
           <Rise delay={0.12} className="hidden lg:block">
             <div className="relative mx-auto max-w-[300px] rotate-[-2deg] rounded-2xl border border-paper/25 p-4">
               <div className="flex items-center justify-between border-b border-paper/20 pb-2">
-                <span className="mono-label text-[9px] text-paper/50">End slate</span>
-                <span className="mono-label text-[9px] text-[#F0A07A]">Cut 04 / 04</span>
+                <span className="mono-label text-[10px] text-paper/65">End slate</span>
+                <span className="mono-label text-[10px] text-[#F0A07A]">Cut 04 / 04</span>
               </div>
 
               <div className="my-5 space-y-3">
@@ -88,14 +88,14 @@ export default function Contact() {
                   ["Status", profile.availability],
                 ].map(([k, v]) => (
                   <div key={k} className="flex items-baseline justify-between gap-4 border-b border-paper/10 pb-2">
-                    <span className="mono-label text-[8.5px] text-paper/40">{k}</span>
+                    <span className="mono-label text-[10px] text-paper/65">{k}</span>
                     <span className="text-right text-[12.5px] text-paper/85">{v}</span>
                   </div>
                 ))}
               </div>
 
               <div className="flex items-center justify-between gap-2">
-                <span className="mono-label text-[9px] text-paper/40">Director</span>
+                <span className="mono-label text-[10px] text-paper/65">Director</span>
                 <span className="accent text-xl text-paper">Deepdev</span>
               </div>
 
@@ -115,12 +115,12 @@ export default function Contact() {
         {/* footer */}
         <div className="mt-16 flex flex-col gap-4 border-t border-paper/15 pt-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <span className="mono-label text-[9px] text-paper/60">
+            <span className="mono-label text-[10px] text-paper/70">
               © {new Date().getFullYear()} {profile.name}
             </span>
           </div>
           <div className="flex items-center gap-5">
-            <a href="#top" className="mono-label flex items-center gap-2 text-[9px] text-paper/60 hover:text-paper">
+            <a href="#top" className="mono-label flex items-center gap-2 text-[10px] text-paper/70 hover:text-paper">
               Back to top
               <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden>
                 <path d="M5 9V1M1 5l4-4 4 4" stroke="currentColor" strokeWidth="1.4" />

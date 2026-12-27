@@ -7,6 +7,7 @@ const { summary } = buildRecon();
 const openPct = ((summary.openValue / summary.totalValue) * 100).toFixed(1);
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/work/recon" },
   title: "The 0.4% That Never Reconciles — Deepdev Vyas",
   description:
     "A working settlement reconciliation console: 12,600 orders, eight break types, 95 decisions. Product, design and build by Deepdev Vyas.",
@@ -15,6 +16,10 @@ export const metadata: Metadata = {
     description:
       "A settlement reconciliation console built from scratch — matching engine, break taxonomy, owner routing.",
     type: "article",
+    url: "/work/recon",
+    siteName: "Deepdev Vyas",
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }],
+    authors: ["Deepdev Vyas"],
   },
 };
 
@@ -130,11 +135,11 @@ export default function ReconCasePage() {
             </span>
             <span className="hidden leading-tight sm:block">
               <span className="block font-display text-[15px] font-semibold tracking-tight">Deepdev Vyas</span>
-              <span className="mono-label block text-[9px] text-ink-soft">Product Manager · Fintech</span>
+              <span className="mono-label block text-[10px] text-ink-soft">Product Manager · Fintech</span>
             </span>
           </Link>
           <div className="flex items-center gap-4">
-            <span className="mono-label hidden text-[9px] text-ink-soft sm:inline">Case 01 / 05</span>
+            <span className="mono-label hidden text-[10px] text-ink-soft sm:inline">Case 04 / 11</span>
             <Link href="/#work" className="btn-ghost">
               ← All work
             </Link>
@@ -158,7 +163,7 @@ export default function ReconCasePage() {
           <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-ink/15 pt-5 sm:grid-cols-4">
             {META.map(([k, v]) => (
               <div key={k}>
-                <dt className="mono-label text-[8.5px] text-ink-soft">{k}</dt>
+                <dt className="mono-label text-[10px] text-ink-soft">{k}</dt>
                 <dd className="mt-1 text-[12.5px] leading-snug">{v}</dd>
               </div>
             ))}
@@ -167,7 +172,7 @@ export default function ReconCasePage() {
 
         <section className="wrap pb-6">
           <ReconConsole />
-          <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[9px] uppercase tracking-[0.12em] text-ink-soft">
+          <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-soft">
             <span>↑ Live, not a screenshot</span>
             <span className="text-ink/25">/</span>
             <span>Filter, open a break, export the queue</span>
@@ -200,7 +205,7 @@ export default function ReconCasePage() {
                     </span>
                   </div>
                   <div>
-                    <div className="mono-label text-[8.5px] text-flame">{s.kicker}</div>
+                    <div className="mono-label text-[10px] text-flame">{s.kicker}</div>
                     <h3 className="mt-1.5 font-display text-[clamp(1.25rem,2vw,1.6rem)] leading-tight">
                       {s.title}
                     </h3>
@@ -229,7 +234,7 @@ export default function ReconCasePage() {
             <div className="mt-8 overflow-hidden rounded-2xl border border-ink/20">
               <div className="hidden grid-cols-[1.1fr_1fr_2fr] gap-4 border-b border-ink/15 bg-paper-2/50 px-4 py-2 sm:grid">
                 {["Decision", "The alternative", "Why not"].map((h) => (
-                  <span key={h} className="mono-label text-[8px] text-ink-soft">
+                  <span key={h} className="mono-label text-[10px] text-ink-soft">
                     {h}
                   </span>
                 ))}
@@ -264,8 +269,8 @@ export default function ReconCasePage() {
               {PASSES.map((p) => (
                 <div key={p.n} className="paper-card p-4" style={{ boxShadow: "0 4px 0 0 #C08A2E" }}>
                   <div className="flex items-baseline justify-between">
-                    <span className="mono-label text-[8.5px] text-ink-soft">Pass {p.n}</span>
-                    <span className="font-display text-2xl leading-none text-ink/15">{p.n}</span>
+                    <span className="mono-label text-[10px] text-ink-soft">Pass {p.n}</span>
+                    <span className="font-display text-2xl leading-none text-ink-soft" aria-hidden>{p.n}</span>
                   </div>
                   <h3 className="mt-2 font-display text-lg leading-tight">{p.title}</h3>
                   <p className="mt-2 text-[11.5px] leading-relaxed text-ink-soft">{p.body}</p>
@@ -362,7 +367,7 @@ export default function ReconCasePage() {
                   "A 30-day shadow run against a real file before anyone trusts the auto-close.",
                 ].map((item, i) => (
                   <li key={item} className="flex gap-3 border-b border-ink/10 pb-3 last:border-b-0">
-                    <span className="mono-label pt-0.5 text-[9px] text-ink-soft">0{i + 1}</span>
+                    <span className="mono-label pt-0.5 text-[10px] text-ink-soft">0{i + 1}</span>
                     <span className="text-[12.5px] leading-relaxed text-ink-soft">{item}</span>
                   </li>
                 ))}
@@ -388,10 +393,10 @@ export default function ReconCasePage() {
 
       <footer className="border-t border-ink/15 py-6">
         <div className="wrap flex flex-wrap items-center justify-between gap-3">
-          <span className="mono-label text-[8.5px] text-ink-soft">
+          <span className="mono-label text-[10px] text-ink-soft">
             Deepdev Vyas · Product Manager, fintech &amp; AI
           </span>
-          <span className="mono-label text-[8.5px] text-ink-soft">
+          <span className="mono-label text-[10px] text-ink-soft">
             As of {longDate(summary.asOf)}
           </span>
         </div>

@@ -28,6 +28,34 @@ export const profile = {
   availability: "Open to PM roles, Bangalore or anywhere in India",
 };
 
+/** Quick answers. Every fact here also appears elsewhere in this file: keep them in step. */
+export const faqs: { q: string; a: string }[] = [
+  {
+    q: "Who is Deepdev Vyas?",
+    a: "Deepdev Vyas is a product manager in Bangalore, India, working on operations and AI products at BeGig, an AI product studio with US and European clients. Before BeGig came three years at Adobe as an Associate Technical Consultant, delivering enterprise web products.",
+  },
+  {
+    q: "What has Deepdev Vyas delivered at BeGig?",
+    a: "17 client projects led to completion in seven months. They include a travel operations platform that links 52,000+ bookings in one place, and a commercial property data platform that grew from 4 to 150+ counties in four months.",
+  },
+  {
+    q: "What AI product experience does Deepdev have?",
+    a: "Deepdev has worked on RAG chatbots, LLM evaluation, voice agents and AI guardrails. One example is an assistant for a travel agency that can suggest but never book, cancel or move money. Another is an evals project that runs the same benchmark with guardrails off and on, and has an LLM judge score every answer.",
+  },
+  {
+    q: "What kind of problems is Deepdev strongest at?",
+    a: "Messy operations: finding the real bottleneck, scoping the smallest useful release, and checking that it works after launch.",
+  },
+  {
+    q: "What is Deepdev's education?",
+    a: "A B.Tech in Electrical and Electronics Engineering from VIT Vellore (2018 to 2022, CGPA 8.57 out of 10), followed by Upraised's product management programme.",
+  },
+  {
+    q: "Is Deepdev open to new roles?",
+    a: `Yes. Deepdev is open to product manager roles in Bangalore or anywhere in India. The fastest way to get in touch is email: ${email}.`,
+  },
+];
+
 export type Pose = "student" | "engineer" | "consultant" | "pm";
 
 export type Act = {
@@ -692,7 +720,6 @@ export const sideProjects: SideProject[] = [
       { value: "0", label: "LLM-invented skills left in the output" },
     ],
     stack: ["React", "TypeScript", "Supabase", "Python", "O*NET data"],
-    githubUrl: "https://github.com/deep195/galaxy",
     liveUrl: "https://galaxy-zeta-brown.vercel.app",
     thumbnail: shot("https://galaxy-zeta-brown.vercel.app/", 8),
   },

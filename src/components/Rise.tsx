@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 /** Stop-motion reveal: 3 held frames instead of a smooth glide. */
 export default function Rise({
@@ -35,11 +35,15 @@ export default function Rise({
 
   const Comp = (as === "li" ? motion.li : motion.div) as typeof motion.div;
 
+  // Above the fold: plain CSS, so it paints before any script has loaded.
   if (!inView) {
     return (
-      <Comp className={className} initial={{ opacity: 0, y }} animate={target} transition={transition}>
+      <div
+        className={`rise-in ${className ?? ""}`}
+        style={{ animationDelay: `${delay}s`, "--rise-y": `${y}px` } as CSSProperties}
+      >
         {children}
-      </Comp>
+      </div>
     );
   }
 
