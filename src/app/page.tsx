@@ -1,31 +1,33 @@
-import Awards from "@/components/Awards";
-import Career from "@/components/Career";
-import Contact, { Footer } from "@/components/Contact";
-import Faq from "@/components/Faq";
-import Hero from "@/components/Hero";
-import MoreWork, { Teardowns } from "@/components/MoreWork";
-import Skills from "@/components/Skills";
+import Awards from "@/components/home/Awards";
+import Career from "@/components/home/Career";
+import Contact, { Footer } from "@/components/home/Contact";
+import Header from "@/components/home/Header";
+import Hero from "@/components/home/Hero";
+import Introduction from "@/components/home/Introduction";
+import MoreWork from "@/components/home/MoreWork";
+import Motion from "@/components/home/Motion";
+import Results from "@/components/home/Results";
+import Work from "@/components/home/Work";
 import StructuredData from "@/components/StructuredData";
-import TopBar from "@/components/TopBar";
-import Work from "@/components/Work";
+import "./home.css";
 
 export default function Home() {
   return (
-    <>
+    <div className="home">
       <StructuredData />
-      <TopBar />
-      <main className="tiles px-[clamp(0.75rem,1.4vw,1.25rem)] pb-3">
+      <Header />
+      <main>
         <Hero />
+        <Introduction />
         <Work />
+        <Results />
         <Awards />
         <MoreWork />
         <Career />
-        <Teardowns />
-        <Skills />
-        <Faq />
         <Contact />
       </main>
       <Footer />
-    </>
+      <Motion />
+    </div>
   );
 }

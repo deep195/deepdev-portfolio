@@ -191,7 +191,7 @@ export default function ReconConsole() {
       {/* console bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 bg-ink px-4 py-2.5 text-paper">
         <div className="flex items-center gap-2.5">
-          <span className="grid h-5 w-5 place-items-center rounded-full bg-marigold text-ink text-[13px] font-semibold">R</span>
+          <span className="grid h-5 w-5 place-items-center rounded-full bg-green text-ink text-[13px] font-semibold">R</span>
           <span className="font-semibold text-[13px] text-paper/90">Recon / settlement ops</span>
           <span className="hidden rounded-full border border-paper/25 px-2 py-0.5 font-mono text-[13px] text-paper/65 sm:inline">
             synthetic data
@@ -221,7 +221,7 @@ export default function ReconConsole() {
         <Kpi
           label="Auto-matched"
           value={pct(summary.autoMatchRowsPct)}
-          note={`${summary.exact + summary.watch} of ${summary.rows.toLocaleString("en-IN")} lines, no human touch`}
+          note={`${(summary.exact + summary.watch).toLocaleString("en-IN")} of ${summary.rows.toLocaleString("en-IN")} lines, no human touch`}
           accent="#0f7a4f"
         />
         <Kpi

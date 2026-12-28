@@ -3,35 +3,34 @@ import type { Project } from "@/data/portfolio";
 import Details from "./Details";
 import Numbers from "./Numbers";
 
-export default function CaseStudy({ project }: { project: Project }) {
+export default function CaseStudy({ project, className }: { project: Project; className?: string }) {
   const external = [
-    { href: project.liveUrl, label: "Open the prototype" },
+    { href: project.liveUrl, label: "Try the prototype" },
     { href: project.githubUrl, label: "See the code" },
     { href: project.caseUrl, label: "Read the client case study on BeGig's site" },
   ];
+  const credit = `${project.role}. ${project.org}, ${project.year}.`.replaceAll(" · ", ", ");
 
   return (
-    <Details id={project.id} title={project.title}>
-      <p className="mt-2 text-ink-soft">
-        {project.role}. {project.org}, {project.year}.
-      </p>
-      <p className="mt-5 text-lg">{project.headline}</p>
+    <Details id={project.id} title={project.title} className={className}>
+      <p className="soft">{credit}</p>
+      <p className="lead-in">{project.headline}</p>
       <Numbers items={project.metrics} />
-      <dl className="mt-7 space-y-6">
+      <dl className="steps">
         {project.caseStudy.map((step) => (
           <div key={step.step}>
-            <dt className="font-semibold">{step.step}</dt>
-            <dd className="mt-1 text-ink-soft">{step.text}</dd>
+            <dt>{step.step}</dt>
+            <dd>{step.text}</dd>
           </div>
         ))}
         {project.differently && (
           <div>
-            <dt className="font-semibold">What I&apos;d do differently</dt>
-            <dd className="mt-1 text-ink-soft">{project.differently}</dd>
+            <dt>What I&apos;d do differently</dt>
+            <dd>{project.differently}</dd>
           </div>
         )}
       </dl>
-      <div className="mt-5 flex flex-wrap gap-x-7">
+      <p className="links">
         {project.href && (
           <Link href={project.href} className="link">
             Open the live demo
@@ -45,7 +44,7 @@ export default function CaseStudy({ project }: { project: Project }) {
               </a>
             ),
         )}
-      </div>
+      </p>
     </Details>
   );
 }
