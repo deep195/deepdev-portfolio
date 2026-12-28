@@ -2,38 +2,31 @@ import { awards, certifications } from "@/data/portfolio";
 
 export default function Awards() {
   return (
-    <section id="awards" className="scroll-mt-16">
-      <div className="bg-marigold py-12 lg:py-16">
-        <div className="wrap">
-          <h2 className="head head-lg">Awards</h2>
-          <ul className="mt-7">
-            {awards.map((a) => (
-              <li
-                key={a.title}
-                className="grid items-center gap-x-10 gap-y-3 border-t-4 border-ink py-5 lg:grid-cols-[1.45fr_1fr_auto]"
-              >
-                <h3 className="figure text-[clamp(4.4rem,8.2vw,7.4rem)]">{a.title}</h3>
-                <p>
-                  <strong className="block text-xl font-bold leading-snug lg:text-2xl">{a.name}</strong>
-                  {a.detail}
-                </p>
-                <a href={a.href} target="_blank" rel="noreferrer" className="btn w-fit lg:min-w-[13rem] lg:justify-center">
-                  {a.action}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-      <div className="py-10 lg:py-14">
-        <div className="wrap grid items-center gap-6 lg:grid-cols-[auto_1fr] lg:gap-16">
-          <h2 className="head head-lg">Certifications</h2>
-          <ul className="grid gap-x-12 gap-y-3 text-xl font-bold sm:grid-cols-2 lg:text-2xl">
-            {certifications.map((c) => (
-              <li key={c}>{c}</li>
-            ))}
-          </ul>
-        </div>
+    <section id="awards" aria-labelledby="awards-title" className="tiles">
+      <h2 id="awards-title" className="sr-only">
+        Awards
+      </h2>
+      <ul className="tiles lg:grid-cols-3">
+        {awards.map((a) => (
+          <li key={a.title} className="tile flex flex-col !bg-marigold lg:min-h-[19rem]">
+            <h3 className="figure text-[clamp(2.5rem,4.6vw,4rem)]">{a.title}</h3>
+            <p className="mb-6 mt-4">
+              <strong className="block font-semibold">{a.name}</strong>
+              {a.detail}
+            </p>
+            <a href={a.href} target="_blank" rel="noreferrer" className="btn mt-auto">
+              {a.action}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div className="tile">
+        <h2 className="head head-lg">Certifications</h2>
+        <ul className="mt-7 grid gap-x-7 gap-y-3 text-lg font-medium leading-snug sm:grid-cols-2 lg:grid-cols-4">
+          {certifications.map((c) => (
+            <li key={c}>{c}</li>
+          ))}
+        </ul>
       </div>
     </section>
   );

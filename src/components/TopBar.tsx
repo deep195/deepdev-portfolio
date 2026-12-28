@@ -37,27 +37,27 @@ export default function TopBar() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 bg-marigold">
-        <div className="wrap flex h-16 items-center gap-4 md:gap-7">
-          <a href="#top" className="mr-auto flex min-h-11 items-center gap-3 font-bold">
+      <header className="sticky top-0 z-50 bg-paper">
+        <div className="wrap flex h-14 items-center gap-4 text-sm md:gap-7">
+          <a href="#top" className="mr-auto flex min-h-11 items-center gap-2.5 font-semibold">
             <Mark />
             <span className="whitespace-nowrap max-[359px]:sr-only">{profile.name}</span>
           </a>
           <nav className="hidden items-center gap-7 md:flex" aria-label="Sections">
             {nav.map((item) => (
-              <a key={item.href} href={item.href} className="py-2.5 font-bold underline-offset-8 hover:underline">
+              <a key={item.href} href={item.href} className="py-3 underline-offset-4 hover:underline">
                 {item.label}
               </a>
             ))}
           </nav>
-          <a href={RESUME} className="btn !min-h-11">
+          <a href={RESUME} className="flex min-h-11 items-center underline-offset-4 hover:underline">
             Résumé
           </a>
           <button
             ref={menuButton}
             onClick={() => setOpen(true)}
             aria-expanded={open}
-            className="-mr-2 min-h-11 px-2 font-bold md:hidden"
+            className="-mr-2 min-h-11 px-2 md:hidden"
           >
             Menu
           </button>
@@ -70,16 +70,16 @@ export default function TopBar() {
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
-          className="fixed inset-0 z-[70] flex flex-col bg-ink text-white md:hidden"
+          className="fixed inset-0 z-[70] flex flex-col bg-paper md:hidden"
         >
-          <div className="wrap flex h-16 items-center justify-end">
-            <button onClick={() => setOpen(false)} className="-mr-2 min-h-11 px-2 font-bold">
+          <div className="wrap flex h-14 items-center justify-end text-sm">
+            <button onClick={() => setOpen(false)} className="-mr-2 min-h-11 px-2">
               Close
             </button>
           </div>
           <nav className="wrap flex flex-1 flex-col justify-center" aria-label="Sections">
             {nav.map((item) => (
-              <a key={item.href} href={item.href} onClick={() => setOpen(false)} className="figure py-3 text-7xl">
+              <a key={item.href} href={item.href} onClick={() => setOpen(false)} className="head py-3 text-[2.75rem]">
                 {item.label}
               </a>
             ))}

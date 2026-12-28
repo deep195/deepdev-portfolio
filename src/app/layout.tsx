@@ -1,20 +1,15 @@
 import type { Metadata } from "next";
-import { Big_Shoulders, Figtree } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
-import Providers from "@/components/Providers";
 import { SITE_URL } from "@/lib/site";
 
-const shoulders = Big_Shoulders({
+/** Not preloaded: Apple devices use their own system font and never need it. */
+const inter = Inter({
   subsets: ["latin", "latin-ext"],
-  weight: "900",
-  variable: "--font-shoulders",
+  axes: ["opsz"],
+  variable: "--font-inter",
   display: "swap",
-});
-
-const figtree = Figtree({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-figtree",
-  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -39,18 +34,18 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${shoulders.variable} ${figtree.variable}`}>
+    <html lang="en" className={inter.variable}>
       <body>
         <noscript>
-          <style>{`[style*="opacity:0"]{opacity:1!important;transform:none!important}[data-case]{height:auto!important}`}</style>
+          <style>{`dialog[data-case]{display:block;position:static;margin:1.25rem auto}[data-opens],[data-closes]{display:none!important}`}</style>
         </noscript>
         <a
           href="#top"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:bg-paper focus:px-4 focus:py-3 focus:font-bold focus:text-ink"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:bg-paper focus:px-4 focus:py-3 focus:font-semibold focus:text-ink"
         >
           Skip to content
         </a>
-        <Providers>{children}</Providers>
+        {children}
       </body>
     </html>
   );

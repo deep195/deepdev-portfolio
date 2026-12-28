@@ -53,7 +53,7 @@ function Kpi({
 }) {
   return (
     <div className="border-b border-ink/15 px-4 py-3 sm:border-b-0 sm:border-r sm:last:border-r-0">
-      <div className="font-bold text-[13px] text-ink-soft">{label}</div>
+      <div className="font-semibold text-[13px] text-ink-soft">{label}</div>
       <div
         className="mt-1.5 head text-[clamp(1.4rem,2.4vw,1.9rem)] leading-none"
         style={accent ? { color: accent } : undefined}
@@ -187,12 +187,12 @@ export default function ReconConsole() {
   }
 
   return (
-    <div className="rounded-lg border-2 border-ink bg-paper overflow-hidden">
+    <div className="rounded-2xl border border-ink/20 bg-paper overflow-hidden">
       {/* console bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 bg-ink px-4 py-2.5 text-paper">
         <div className="flex items-center gap-2.5">
-          <span className="grid h-5 w-5 place-items-center rounded-full bg-marigold text-ink text-[13px] font-bold">R</span>
-          <span className="font-bold text-[13px] text-paper/90">Recon / settlement ops</span>
+          <span className="grid h-5 w-5 place-items-center rounded-full bg-marigold text-ink text-[13px] font-semibold">R</span>
+          <span className="font-semibold text-[13px] text-paper/90">Recon / settlement ops</span>
           <span className="hidden rounded-full border border-paper/25 px-2 py-0.5 font-mono text-[13px] text-paper/65 sm:inline">
             synthetic data
           </span>
@@ -312,7 +312,7 @@ export default function ReconConsole() {
                   {["Order / merchant", "Reason", "Ledger", "Bank", "Gap", "Age"].map((h, i) => (
                     <th
                       key={h}
-                      className={`font-bold px-2 py-2 sm:px-3 text-[13px] font-medium text-ink-soft ${
+                      className={`font-semibold px-2 py-2 sm:px-3 text-[13px] font-medium text-ink-soft ${
                         i >= 2 && i <= 4 ? "text-right" : ""
                       } ${i === 2 || i === 3 ? "hidden sm:table-cell" : ""} ${
                         ["max-sm:w-[40%]", "max-sm:w-[26%]", "", "", "max-sm:w-[20%]", "max-sm:w-[14%]"][i]
@@ -352,7 +352,7 @@ export default function ReconConsole() {
                           <span className="text-[13px] leading-tight">{REASONS[r.reason].short}</span>
                         </span>
                         {r.duplicateCount > 1 && (
-                          <span className="font-bold mt-0.5 block text-[13px] text-ink-soft">
+                          <span className="font-semibold mt-0.5 block text-[13px] text-ink-soft">
                             {r.duplicateCount} lines in file
                           </span>
                         )}
@@ -413,7 +413,7 @@ export default function ReconConsole() {
             <div className="flex h-full flex-col">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <div className="font-bold text-[13px] text-ink-soft">Break detail</div>
+                  <div className="font-semibold text-[13px] text-ink-soft">Break detail</div>
                   <div className="mt-1 font-mono text-[12.5px] font-medium leading-tight">{active.orderId}</div>
                   <div className="mt-1 text-[13px] text-ink-soft">
                     {active.merchant?.name ?? "Unknown"} · {kindLabel(active.kind)}
@@ -429,7 +429,7 @@ export default function ReconConsole() {
 
               <div className="mt-3 grid grid-cols-2 gap-2">
                 <div className="rounded-xl border border-ink/15 bg-paper p-2.5">
-                  <div className="font-bold text-[13px] text-ink-soft">Our ledger</div>
+                  <div className="font-semibold text-[13px] text-ink-soft">Our ledger</div>
                   {active.ledger ? (
                     <>
                       <div className="mt-1 font-mono text-[13px] font-medium">{inr(active.ledger.net)}</div>
@@ -444,7 +444,7 @@ export default function ReconConsole() {
                   )}
                 </div>
                 <div className="rounded-xl border border-ink/15 bg-paper p-2.5">
-                  <div className="font-bold text-[13px] text-ink-soft">Bank file</div>
+                  <div className="font-semibold text-[13px] text-ink-soft">Bank file</div>
                   {active.settlement ? (
                     <>
                       <div className="mt-1 font-mono text-[13px] font-medium">{inr(active.settlement.net)}</div>
@@ -461,9 +461,9 @@ export default function ReconConsole() {
               </div>
 
               <div className="mt-2 flex items-baseline justify-between rounded-xl border border-ink/15 bg-paper px-2.5 py-2">
-                <span className="font-bold text-[13px] text-ink-soft">Difference</span>
+                <span className="font-semibold text-[13px] text-ink-soft">Difference</span>
                 <span
-                  className="font-bold text-lg leading-none"
+                  className="font-semibold text-lg leading-none"
                   style={{ color: active.status === "matched" ? "#0f7a4f" : "#c8330f" }}
                 >
                   {active.delta === 0 ? "₹0" : inrExact(Math.abs(active.delta))}
@@ -471,11 +471,11 @@ export default function ReconConsole() {
               </div>
 
               <div className="mt-3">
-                <div className="font-bold text-[13px] text-ink-soft">Why</div>
+                <div className="font-semibold text-[13px] text-ink-soft">Why</div>
                 <p className="mt-1 text-[16px] leading-relaxed text-ink">{REASONS[active.reason].why}</p>
               </div>
               <div className="mt-2.5">
-                <div className="font-bold text-[13px] text-ink-soft">Next</div>
+                <div className="font-semibold text-[13px] text-ink-soft">Next</div>
                 <p className="mt-1 text-[16px] leading-relaxed text-ink-soft">{REASONS[active.reason].action}</p>
               </div>
 
@@ -508,7 +508,7 @@ export default function ReconConsole() {
         <div className="grid gap-5 md:grid-cols-2">
           <div>
             <div className="flex items-baseline justify-between">
-              <span className="font-bold text-[13px] text-ink-soft">Where the money is stuck</span>
+              <span className="font-semibold text-[13px] text-ink-soft">Where the money is stuck</span>
               <span className="font-mono text-[13px] text-ink-soft">{inr(summary.openValue)}</span>
             </div>
             <div className="mt-2.5 space-y-2">
@@ -526,7 +526,7 @@ export default function ReconConsole() {
 
           <div>
             <div className="flex items-baseline justify-between">
-              <span className="font-bold text-[13px] text-ink-soft">Ageing (open breaks)</span>
+              <span className="font-semibold text-[13px] text-ink-soft">Ageing (open breaks)</span>
               <span className="font-mono text-[13px] text-ink-soft">{longDate(summary.asOf)}</span>
             </div>
             <div className="mt-2.5 space-y-2">
@@ -543,7 +543,7 @@ export default function ReconConsole() {
 
             <div className="mt-4">
               <div className="flex items-baseline justify-between">
-                <span className="font-bold text-[13px] text-ink-soft">Breaks raised per day</span>
+                <span className="font-semibold text-[13px] text-ink-soft">Breaks raised per day</span>
                 <span className="font-mono text-[13px] text-ink-soft">peak {maxDaily}</span>
               </div>
               <div className="mt-2 flex h-9 items-end gap-[3px]">

@@ -2,35 +2,33 @@ import { profile } from "@/data/portfolio";
 
 export default function Hero() {
   return (
-    <section id="top" className="overflow-hidden bg-marigold pt-16">
-      <div className="wrap relative flex min-h-[calc(100svh-4rem)] flex-col pb-10 lg:max-h-[60rem] lg:min-h-[40rem]">
-        <h1 className="figure pt-5 text-[clamp(4.5rem,25.5vw,9.5rem)] leading-[0.84] md:text-[min(18.4vw,31svh,19rem)]">
-          Deepdev
-          <br />
-          Vyas
-        </h1>
-        <div className="relative z-10 mt-10 max-w-xl md:mt-[min(4.6vw,4.5rem)]">
-          <p className="text-xl font-medium leading-snug md:text-2xl">
-            Product manager for operations and AI products. {profile.tagline}
-          </p>
-          <p className="mt-3 max-w-lg">At BeGig since March 2026, after three years at Adobe.</p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <a href="#work" className="btn">
-              See the work
-            </a>
-            <a href={`mailto:${profile.email}`} className="btn btn-line">
-              Email me
-            </a>
-          </div>
+    <section
+      id="top"
+      className="tile grid !pb-0 lg:min-h-[min(40rem,calc(100svh-5.5rem))] lg:grid-cols-[1.35fr_1fr] lg:items-end"
+    >
+      <div className="self-center lg:pb-10">
+        <h1 className="figure text-[clamp(3.25rem,7.4vw,6.5rem)]">{profile.name}</h1>
+        <p className="mt-5 max-w-[21em] text-[clamp(1.25rem,2vw,1.625rem)] leading-[1.28] tracking-[-0.018em]">
+          Product manager for operations and AI products. At BeGig since March 2026, after three years at Adobe.
+        </p>
+        <div className="mt-7 flex flex-wrap gap-3">
+          <a href="#work" className="btn">
+            See the work
+          </a>
+          <a href={`mailto:${profile.email}`} className="btn btn-line">
+            Email me
+          </a>
         </div>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/deepdev-pm.webp"
-          fetchPriority="high"
-          alt="Illustration of Deepdev Vyas holding a clipboard"
-          className="-mb-14 ml-auto mt-4 h-[21rem] w-auto md:absolute md:-bottom-3 md:right-8 md:mb-0 md:h-[min(74%,40rem)] lg:right-14"
-        />
       </div>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/deepdev-pm.webp"
+        fetchPriority="high"
+        width={539}
+        height={724}
+        alt="Illustration of Deepdev Vyas holding a clipboard"
+        className="mx-auto -mb-5 mt-5 h-[21rem] w-auto lg:mt-0 lg:h-[min(35rem,68svh)]"
+      />
     </section>
   );
 }
