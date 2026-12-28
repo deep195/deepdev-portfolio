@@ -83,7 +83,7 @@ export default function Hero() {
             <img
               src="/deepdev-hero-stage.webp"
               fetchPriority="high"
-              alt="Deepdev Vyas, illustrated, speaking into a microphone, surrounded by labels for the tools he works with: RAG, LLMs, Voice Agents, n8n, Automation, Integrations, Stakeholders, MVPs, Delivery, Discovery, Strategy, and PRD. A tag reads Open to work."
+              alt="Deepdev Vyas, illustrated, speaking into a microphone, surrounded by labels for the tools he works with: RAG, LLMs, Voice Agents, n8n, Automation, Integrations, Stakeholders, MVPs, Delivery, Discovery, Strategy, and PRD. A tag reads Now, BeGig."
               className="h-auto w-full drop-shadow-[0_18px_40px_-16px_rgba(23,21,15,0.35)]"
             />
           </div>

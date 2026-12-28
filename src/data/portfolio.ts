@@ -16,7 +16,7 @@ export const profile = {
   role: "Product Manager",
   discipline: "Operations & AI products",
   tagline: "I find the bottleneck in messy operations, ship the smallest release that fixes it, and check that it works.",
-  subline: "Product manager at BeGig from March to November 2026. Three years at Adobe before that.",
+  subline: "Product manager at BeGig since March 2026. Three years at Adobe before that.",
   location: "Bangalore, India",
   email,
   links: [
@@ -31,10 +31,10 @@ export const profile = {
 export const faqs: { q: string; a: string }[] = [
   {
     q: "Who is Deepdev Vyas?",
-    a: "Deepdev Vyas is a product manager in Bangalore, India, who works on operations and AI products. From March to November 2026 that was at BeGig, an AI product studio with US and European clients. Before BeGig came three years at Adobe as an Associate Technical Consultant, delivering enterprise web products.",
+    a: "Deepdev Vyas is a product manager in Bangalore, India, who works on operations and AI products at BeGig, an AI product studio with US and European clients. Before BeGig came three years at Adobe as an Associate Technical Consultant, delivering enterprise web products.",
   },
   {
-    q: "What did Deepdev Vyas deliver at BeGig?",
+    q: "What has Deepdev Vyas delivered at BeGig?",
     a: "Discovery, scope and guardrails for client work across 21 engagements and phases. That includes a travel operations platform that links 52,000+ bookings in one place, and a commercial property data platform that grew from 4 to 150+ counties in four months.",
   },
   {
@@ -124,11 +124,11 @@ export const acts: Act[] = [
   {
     id: "act-4",
     title: "Product Manager at BeGig",
-    years: "2026",
+    years: "2026 to now",
     org: "BeGig",
     role: "Product Manager, AI product studio",
     body:
-      "BeGig builds AI products for US and European clients. From March to November 2026 I led discovery, scope and guardrails across 21 client engagements and phases. Our travel, property-tax and finance clients came back for more phases.",
+      "BeGig builds AI products for US and European clients. Since March 2026 I have led discovery, scope and guardrails across 21 client engagements and phases. Our travel, property-tax and finance clients came back for more phases.",
     points: [
       "Led discovery and scope for US and European clients in travel, property and finance.",
       "Wrote the rules for an AI assistant that can suggest but never book, cancel or move money.",
@@ -779,7 +779,7 @@ export const teardowns: Teardown[] = [
     name: "TrendTreasure × Onboarding",
     category: "Teardown · featured",
     problem:
-      "A personalised onboarding flow for one retail platform serving three different audiences at once: logistics partners (B2B), shoppers (B2C), and store owners (B2B & B2C).",
+      "A personalised onboarding flow for one retail platform serving three different audiences at once: logistics partners (B2B), shoppers (B2C), and store owners (B2B & B2C). UX by Simran Vazirani.",
     timeToComplete: "2 weeks",
     link: "https://www.theproductfolks.com/teardown-winners/simran-vazirani-deepdev-vyas",
   },

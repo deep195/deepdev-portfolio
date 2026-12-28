@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Deepdev Vyas", url: SITE_URL }],
   title: "Deepdev Vyas · Product Manager, Operations & AI",
   description:
-    "Product manager in Bangalore. Led client AI products at BeGig across 21 engagements and phases, after three years delivering enterprise web products at Adobe. Case studies, live prototypes and a working evals demo.",
+    "Product manager in Bangalore. Leads client AI products at BeGig, across 21 engagements and phases, after three years delivering enterprise web products at Adobe. Case studies, live prototypes and a working evals demo.",
   openGraph: {
     title: "Deepdev Vyas · Product Manager, Operations & AI",
     description:
