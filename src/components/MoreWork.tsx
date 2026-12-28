@@ -14,7 +14,7 @@ const reviewShare = (summary.exceptions / summary.rows) * 100;
 
 function Recon() {
   return (
-    <article id={recon.id} className="scroll-mt-16 bg-mint py-12 lg:py-20">
+    <article id={recon.id} className="scroll-mt-16 bg-paper-2 py-12 lg:py-20">
       <div className="wrap">
         <CaseStudy project={recon}>
           <div className="grid items-end gap-8 lg:grid-cols-2 lg:gap-14">
@@ -34,9 +34,9 @@ function Recon() {
             aria-label={`A bar showing ${reviewShare.toFixed(2)}% of rows left for a person, and the rest matched automatically.`}
             className="mt-8 flex h-12 overflow-hidden rounded-lg bg-ink lg:h-16"
           >
-            <span className="ml-auto min-w-[3px] bg-coral" style={{ width: `${reviewShare}%` }} />
+            <span className="ml-auto min-w-[3px] bg-marigold" style={{ width: `${reviewShare}%` }} />
           </div>
-          <p className="mt-3 font-bold">Dark: matched automatically. Red: left for a person. Drawn to scale, synthetic data.</p>
+          <p className="mt-3 font-bold">Dark: matched automatically. Yellow: left for a person. Drawn to scale, synthetic data.</p>
         </CaseStudy>
       </div>
     </article>
@@ -65,7 +65,7 @@ function Row({ project }: { project: Project }) {
           </div>
           {metric && (
             <p>
-              <span className="figure block text-6xl text-cobalt">{metric.value}</span>
+              <span className="figure block text-6xl">{metric.value}</span>
               <span className="mt-1 block">{metric.label}</span>
             </p>
           )}

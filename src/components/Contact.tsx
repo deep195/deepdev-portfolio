@@ -5,7 +5,7 @@ const year = new Date().getFullYear();
 export default function Contact() {
   const [, linkedin, resume] = profile.links;
   return (
-    <section id="contact" className="scroll-mt-16 overflow-hidden bg-cobalt text-white">
+    <section id="contact" className="scroll-mt-16 overflow-hidden bg-marigold">
       <div className="wrap relative pb-6 pt-14 lg:pt-20">
         <h2 className="figure max-w-[8em] text-[clamp(4.6rem,11vw,10rem)]">Hiring a product manager?</h2>
         <div className="relative z-10 mt-8 max-w-xl">
@@ -17,7 +17,7 @@ export default function Contact() {
             {profile.email}
           </a>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href={resume.href} className="btn btn-white">
+            <a href={resume.href} className="btn">
               Download résumé (PDF)
             </a>
             <a href={linkedin.href} target="_blank" rel="noreferrer" className="btn btn-line">
@@ -32,7 +32,7 @@ export default function Contact() {
           loading="lazy"
           className="absolute bottom-16 right-14 hidden h-[34rem] w-auto lg:block"
         />
-        <footer className="relative mt-16 flex flex-wrap justify-between gap-4 border-t-2 border-white pt-4">
+        <footer className="relative mt-16 flex flex-wrap justify-between gap-4 border-t-2 border-ink pt-4">
           <span className="py-2.5">
             © {year} {profile.name}
           </span>

@@ -2,7 +2,7 @@ import { skillClusters } from "@/data/portfolio";
 
 export default function Skills() {
   return (
-    <section id="skills" className="scroll-mt-16 bg-peach py-14 lg:py-20">
+    <section id="skills" className="scroll-mt-16 py-14 lg:py-20">
       <div className="wrap grid items-center gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
