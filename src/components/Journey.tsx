@@ -55,7 +55,7 @@ function SetDressing({ act }: { act: number }) {
             />
           ))}
         </div>
-        <svg className="absolute right-6 top-16 h-16 w-24 opacity-30" viewBox="0 0 100 60" fill="none">
+        <svg className="absolute right-6 top-16 hidden h-16 w-24 opacity-30 sm:block" viewBox="0 0 100 60" fill="none">
           <path d="M4 40 H26 V16 H54 V46 H76 V24 H96" stroke="#17150F" strokeWidth="1.4" />
           <circle cx="26" cy="16" r="2.5" fill="#17150F" />
           <circle cx="54" cy="46" r="2.5" fill="#17150F" />
@@ -183,8 +183,8 @@ export default function Journey() {
         <div className="sticky top-16 h-[calc(100svh-4rem)] overflow-hidden">
           <div className="wrap grid h-full content-center grid-rows-[auto_auto] gap-4 pb-4 pt-2 lg:grid-cols-[1.15fr_0.85fr] lg:grid-rows-1 lg:content-normal lg:gap-10 lg:py-8">
             {/* ── stage ───────────────────────────── */}
-            <div className="relative h-[40svh] min-h-[180px] lg:h-full">
-              <div className="relative h-full min-h-[210px] overflow-hidden rounded-2xl border border-ink/25 bg-paper-2/70">
+            <div className="relative h-[26svh] min-h-[160px] lg:h-full">
+              <div className="relative h-full min-h-[160px] overflow-hidden rounded-2xl border border-ink/25 bg-paper-2/70">
                 {/* tint wash */}
                 <motion.div
                   className="absolute inset-0"
@@ -256,7 +256,8 @@ export default function Journey() {
                 {/* caption strip */}
                 <div className="absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-ink/25 bg-paper/80 px-3 py-1.5 backdrop-blur-[2px]">
                   <span className="mono-label text-[12px] text-ink-soft">
-                    {current.kicker} · {current.org}
+                    {current.kicker}
+                    <span className="hidden sm:inline"> · {current.org}</span>
                   </span>
                   <span className="mono-label shrink-0 whitespace-nowrap pl-3 text-[12px] text-ink-soft">{current.years}</span>
                 </div>
@@ -304,8 +305,8 @@ export default function Journey() {
                     ))}
                   </ul>
 
-                  <div className="mt-5 flex items-center gap-4 border-t border-ink/15 pt-4">
-                    <span className="font-display text-3xl leading-none text-flame">{current.stat.value}</span>
+                  <div className="mt-5 flex items-center gap-4 max-lg:[@media(max-height:760px)]:hidden border-t border-ink/15 pt-4">
+                    <span className="shrink-0 whitespace-nowrap font-display text-3xl leading-none text-flame">{current.stat.value}</span>
                     <span className="mono-label max-w-[14rem] text-[12px] leading-relaxed text-ink-soft">
                       {current.stat.label}
                     </span>
