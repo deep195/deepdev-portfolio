@@ -98,19 +98,19 @@ const TRADEOFFS = [
 
 const PASSES = [
   {
-    n: "01",
+    n: 1,
     title: "Exact",
     body: `Same order, same type, same net to the paise. ${summary.exact.toLocaleString(
       "en-IN",
     )} of ${summary.rows.toLocaleString("en-IN")} lines close here.`,
   },
   {
-    n: "02",
+    n: 2,
     title: "Tolerance",
     body: "Same order. A difference of ₹1 or less is rounding. Equal gross with a different fee is an MDR mismatch.",
   },
   {
-    n: "03",
+    n: 3,
     title: "Orphan",
     body: "One side only. Never presented, landed without a ledger, duplicated in the file, refund not netted, or a chargeback debit.",
   },
@@ -119,9 +119,9 @@ const PASSES = [
 export default function ReconCasePage() {
   return (
     <>
-      <header className="sticky top-0 z-50 bg-marigold">
-        <div className="wrap flex h-16 items-center justify-between gap-4">
-          <Link href="/" className="flex min-h-11 items-center gap-3 font-bold">
+      <header className="sticky top-0 z-50 bg-paper">
+        <div className="wrap flex h-14 items-center justify-between gap-4 text-sm">
+          <Link href="/" className="flex min-h-11 items-center gap-2.5 font-semibold">
             <Mark />
             <span>Deepdev Vyas</span>
           </Link>
@@ -133,7 +133,7 @@ export default function ReconCasePage() {
 
       <main id="top">
         <section className="wrap pt-10 pb-8 lg:pt-14">
-          <h1 className="figure text-[clamp(4.4rem,11vw,10rem)]">The 0.4% that never reconciles</h1>
+          <h1 className="figure max-w-[11em] text-[clamp(3rem,7.4vw,6.5rem)]">The 0.4% that never reconciles</h1>
           <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-ink-soft">
             A working console that matches payments to the bank file, labels each mismatch, assigns an owner
             and sorts by value.
@@ -142,7 +142,7 @@ export default function ReconCasePage() {
           <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-ink/15 pt-5 sm:grid-cols-4">
             {META.map(([k, v]) => (
               <div key={k}>
-                <dt className="font-bold text-[13px] text-ink-soft">{k}</dt>
+                <dt className="font-semibold text-[13px] text-ink-soft">{k}</dt>
                 <dd className="mt-1 text-[16px] leading-snug">{v}</dd>
               </div>
             ))}
@@ -159,7 +159,7 @@ export default function ReconCasePage() {
         <section className="border-t border-ink/15 py-14 lg:py-20">
           <div className="wrap grid gap-10 lg:grid-cols-[0.85fr_1.6fr]">
             <div className="self-start lg:sticky lg:top-24">
-              <h2 className="max-w-sm head text-[clamp(2rem,4vw,3.2rem)] leading-[0.94]">How I approached it</h2>
+              <h2 className="max-w-sm head text-[clamp(2rem,4vw,3.2rem)] leading-[1.08]">How I approached it</h2>
             </div>
 
             <div className="space-y-8">
@@ -167,7 +167,7 @@ export default function ReconCasePage() {
                 <article key={s.title} className="grid grid-cols-[2.2rem_1fr] gap-4">
                   <div className="pt-0.5">
                     <span className="grid h-7 w-7 place-items-center rounded-full border border-ink/25 font-mono text-[13px] text-ink-soft">
-                      {String(i + 1).padStart(2, "0")}
+                      {i + 1}
                     </span>
                   </div>
                   <div>
@@ -186,7 +186,7 @@ export default function ReconCasePage() {
           <div className="wrap">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <h2 className="max-w-2xl head text-[clamp(1.9rem,3.6vw,2.8rem)] leading-[0.95]">
+                <h2 className="max-w-2xl head text-[clamp(1.9rem,3.6vw,2.8rem)] leading-[1.08]">
                   Five decisions and why
                 </h2>
               </div>
@@ -195,7 +195,7 @@ export default function ReconCasePage() {
             <div className="mt-8 overflow-hidden rounded-lg border border-ink/20">
               <div className="hidden grid-cols-[1.1fr_1fr_2fr] gap-4 border-b border-ink/15 bg-paper-2 px-4 py-2 sm:grid">
                 {["Decision", "The alternative", "Why not"].map((h) => (
-                  <span key={h} className="font-bold text-[13px] text-ink-soft">
+                  <span key={h} className="font-semibold text-[13px] text-ink-soft">
                     {h}
                   </span>
                 ))}
@@ -205,7 +205,7 @@ export default function ReconCasePage() {
                   key={t.decision}
                   className="grid gap-1.5 border-b border-ink/10 px-4 py-3.5 last:border-b-0 sm:grid-cols-[1.1fr_1fr_2fr] sm:gap-4"
                 >
-                  <span className="font-bold text-[17px] leading-tight">{t.decision}</span>
+                  <span className="font-semibold text-[17px] leading-tight">{t.decision}</span>
                   <span className="font-mono text-[13px] text-ink-soft">{t.alternative}</span>
                   <span className="text-[16px] leading-relaxed text-ink-soft">{t.why}</span>
                 </div>
@@ -217,7 +217,7 @@ export default function ReconCasePage() {
         <section className="border-t border-ink/15 py-14">
           <div className="wrap grid gap-8 lg:grid-cols-[1fr_1.4fr]">
             <div>
-              <h2 className="head text-[clamp(1.9rem,3.6vw,2.8rem)] leading-[0.95]">
+              <h2 className="head text-[clamp(1.9rem,3.6vw,2.8rem)] leading-[1.08]">
                 How the matching works
               </h2>
               <p className="mt-3 max-w-md text-[17px] leading-relaxed text-ink-soft">
@@ -226,12 +226,9 @@ export default function ReconCasePage() {
             </div>
             <div className="grid gap-4 sm:grid-cols-3">
               {PASSES.map((p) => (
-                <div key={p.n} className="rounded-lg border-2 border-ink bg-paper p-4">
-                  <div className="flex items-baseline justify-between">
-                    <span className="font-bold text-[13px] text-ink-soft">Pass {p.n}</span>
-                    <span className="font-bold text-2xl leading-none text-ink-soft" aria-hidden>{p.n}</span>
-                  </div>
-                  <h3 className="mt-2 font-bold text-lg leading-tight">{p.title}</h3>
+                <div key={p.n} className="rounded-2xl bg-paper-2 p-6">
+                  <span className="font-semibold text-[13px] text-ink-soft">Pass {p.n}</span>
+                  <h3 className="mt-2 font-semibold text-lg leading-tight">{p.title}</h3>
                   <p className="mt-2 text-[16px] leading-relaxed text-ink-soft">{p.body}</p>
                 </div>
               ))}
@@ -241,7 +238,7 @@ export default function ReconCasePage() {
 
         <section className="border-t border-ink/15 py-14">
           <div className="wrap">
-            <h2 className="head text-[clamp(1.9rem,3.6vw,2.8rem)] leading-[0.95]">
+            <h2 className="head text-[clamp(1.9rem,3.6vw,2.8rem)] leading-[1.08]">
               What’s real and what isn’t
             </h2>
 
@@ -267,7 +264,7 @@ export default function ReconCasePage() {
                   ],
                 },
                 {
-                  tone: "#ff4f2e",
+                  tone: "#c8330f",
                   title: "Not built",
                   items: [
                     "Auth, roles and persistence",
@@ -279,11 +276,11 @@ export default function ReconCasePage() {
               ].map((box) => (
                 <div
                   key={box.title}
-                  className="rounded-lg border-2 border-ink bg-paper p-4"
+                  className="rounded-2xl bg-paper-2 p-6"
                 >
                   <div className="flex items-center gap-2">
                     <span className="h-2 w-2 rounded-full" style={{ background: box.tone }} />
-                    <h3 className="font-bold text-lg leading-none">{box.title}</h3>
+                    <h3 className="font-semibold text-lg leading-none">{box.title}</h3>
                   </div>
                   <ul className="mt-3 space-y-2">
                     {box.items.map((item) => (
@@ -303,7 +300,7 @@ export default function ReconCasePage() {
           <div className="wrap grid gap-8 lg:grid-cols-2">
             <div>
               <h2 className="head head-sm">What I’d do differently</h2>
-              <p className="mt-3 max-w-lg text-xl font-bold leading-snug">
+              <p className="mt-3 max-w-lg text-xl font-semibold leading-snug">
                 My first queue sorted by row count, so 130 harmless timing breaks came first and the ₹56,000 that
                 never arrived was buried. I’d sort by value from day one.
               </p>
@@ -324,7 +321,7 @@ export default function ReconCasePage() {
                   "A 30-day shadow run against a real file before anyone trusts the auto-close.",
                 ].map((item, i) => (
                   <li key={item} className="flex gap-3 border-b border-ink/10 pb-3 last:border-b-0">
-                    <span className="font-bold pt-0.5 text-[13px] text-ink-soft">0{i + 1}</span>
+                    <span className="font-semibold pt-0.5 text-[13px] text-ink-soft">{i + 1}</span>
                     <span className="text-[16px] leading-relaxed text-ink-soft">{item}</span>
                   </li>
                 ))}
@@ -349,10 +346,10 @@ export default function ReconCasePage() {
 
       <footer className="border-t border-ink/15 py-6">
         <div className="wrap flex flex-wrap items-center justify-between gap-3">
-          <span className="font-bold text-[13px] text-ink-soft">
+          <span className="font-semibold text-[13px] text-ink-soft">
             Deepdev Vyas · Product Manager, operations &amp; AI
           </span>
-          <span className="font-bold text-[13px] text-ink-soft">
+          <span className="font-semibold text-[13px] text-ink-soft">
             As of {longDate(summary.asOf)}
           </span>
         </div>

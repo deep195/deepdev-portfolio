@@ -1,74 +1,51 @@
-"use client";
-
-import { useState, type ReactNode } from "react";
 import Link from "next/link";
-import { motion } from "motion/react";
 import type { Project } from "@/data/portfolio";
+import Details from "./Details";
+import Numbers from "./Numbers";
 
-/** A button and the case study it opens. The text stays in the HTML so it can be indexed. */
-export default function CaseStudy({ project, children }: { project: Project; children: ReactNode }) {
-  const [open, setOpen] = useState(false);
-  const id = `${project.id}-case`;
-
-  const actions = (
-    <div className="mt-4 flex flex-wrap gap-x-7">
-      <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls={id} className="link">
-        {open ? "Close the case study" : "Read the case study"}
-      </button>
-      {project.href && (
-        <Link href={project.href} className="link">
-          Open the live demo
-        </Link>
-      )}
-      {project.liveUrl && (
-        <a href={project.liveUrl} target="_blank" rel="noreferrer" className="link">
-          Open the prototype
-        </a>
-      )}
-      {project.githubUrl && (
-        <a href={project.githubUrl} target="_blank" rel="noreferrer" className="link">
-          See the code
-        </a>
-      )}
-    </div>
-  );
+export default function CaseStudy({ project }: { project: Project }) {
+  const external = [
+    { href: project.liveUrl, label: "Open the prototype" },
+    { href: project.githubUrl, label: "See the code" },
+    { href: project.caseUrl, label: "Read the client case study on BeGig's site" },
+  ];
 
   return (
-    <>
-      {children}
-      {actions}
-      <motion.div
-        id={id}
-        data-case
-        inert={!open}
-        initial={false}
-        animate={open ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
-        transition={{ duration: 0.28 }}
-        className="overflow-hidden"
-      >
-        <div className="grid gap-x-12 gap-y-7 pt-8 md:grid-cols-2 lg:grid-cols-3">
-          {project.caseStudy.map((step) => (
-            <div key={step.step}>
-              <h4 className="text-xl font-bold">{step.step}</h4>
-              <p className="mt-1.5">{step.text}</p>
-            </div>
-          ))}
-          {project.differently && (
-            <div>
-              <h4 className="text-xl font-bold">What I&apos;d do differently</h4>
-              <p className="mt-1.5">{project.differently}</p>
-            </div>
-          )}
-        </div>
-        <p className="mt-7 font-bold">
-          {project.role}. {project.org}, {project.year}.
-        </p>
-        {project.caseUrl && (
-          <a href={project.caseUrl} target="_blank" rel="noreferrer" className="link mt-2">
-            Read the client case study on BeGig&apos;s site
-          </a>
+    <Details id={project.id} title={project.title}>
+      <p className="mt-2 text-ink-soft">
+        {project.role}. {project.org}, {project.year}.
+      </p>
+      <p className="mt-5 text-lg">{project.headline}</p>
+      <Numbers items={project.metrics} />
+      <dl className="mt-7 space-y-6">
+        {project.caseStudy.map((step) => (
+          <div key={step.step}>
+            <dt className="font-semibold">{step.step}</dt>
+            <dd className="mt-1 text-ink-soft">{step.text}</dd>
+          </div>
+        ))}
+        {project.differently && (
+          <div>
+            <dt className="font-semibold">What I&apos;d do differently</dt>
+            <dd className="mt-1 text-ink-soft">{project.differently}</dd>
+          </div>
         )}
-      </motion.div>
-    </>
+      </dl>
+      <div className="mt-5 flex flex-wrap gap-x-7">
+        {project.href && (
+          <Link href={project.href} className="link">
+            Open the live demo
+          </Link>
+        )}
+        {external.map(
+          ({ href, label }) =>
+            href && (
+              <a key={label} href={href} target="_blank" rel="noreferrer" className="link">
+                {label}
+              </a>
+            ),
+        )}
+      </div>
+    </Details>
   );
 }

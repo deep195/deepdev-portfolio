@@ -36,7 +36,8 @@ No environment variables, no API keys, no database. Everything is static.
 | Projects & case studies | `src/data/portfolio.ts` → `projects` |
 | Side builds, teardowns, certifications | `src/data/portfolio.ts` → `sideProjects`, `teardowns`, `certifications` |
 | Awards | `src/data/portfolio.ts` → `awards` |
-| Which projects lead, and how many show before "Show more" | `src/components/LeadWork.tsx` → `LEAD_IDS`, `src/components/MoreWork.tsx` → `LEAD_ROWS`, `LEAD_SIDE` |
+| Which projects get a picture tile, and their order | `src/components/Work.tsx` → `PICTURED` |
+| The pictures in those tiles | `src/components/work/Pictures.tsx` |
 | Recon data & matching engine | `src/lib/recon/` (`data.ts`, `engine.ts`) |
 | Recon console UI | `src/components/recon/ReconConsole.tsx` |
 | Recon case-study page | `src/app/work/recon/page.tsx` |
@@ -77,13 +78,17 @@ data changes.
 
 ## The look
 
-Full-width bands of colour, with each main result drawn: 150 squares for 150
-counties, 21 tiles for 21 episodes, and a bar drawn to scale for the
-reconciliation demo. Colours and type live in the `@theme` block of
-`src/app/globals.css`. Headings use Big Shoulders and text uses Figtree.
+Rounded light grey tiles on white, with marigold as the one accent. Each main
+project has a tile with a picture drawn from its own numbers, and "Read more"
+opens the full case study on top. Colours and type live in the `@theme` block of
+`src/app/globals.css`.
 
-The squares and tiles fill in once when they scroll into view. With
-`prefers-reduced-motion`, or without JavaScript, they are simply visible.
+Apple devices show their own San Francisco font through the system font stack.
+Everything else loads Inter. San Francisco itself must not be hosted here: its
+licence does not allow it.
+
+`public/recon-console.webp` is a screenshot of `/work/recon`. Retake it if the
+console's look or figures change.
 
 The character is a set of transparent images in `public/deepdev-*.webp`. To
 change one, replace the file and keep its name and proportions.

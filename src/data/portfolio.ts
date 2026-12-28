@@ -167,7 +167,6 @@ export type Project = {
   caseUrl?: string;
   githubUrl?: string;
   liveUrl?: string;
-  image?: { src: string; alt: string };
   /** Internal route, e.g. a live console built into this site. */
   href?: string;
 };
@@ -584,7 +583,6 @@ export const projects: Project[] = [
     differently:
       "Test the invite screen with real groups first. The riskiest guess is that people will share their location with a group, not only with one close person.",
     liveUrl: "https://journeys-concept.vercel.app/",
-    image: { src: "/google-journeys.png", alt: "Google Journeys concept: four cars on one map with a shared arrival time" },
   },
 ];
 
