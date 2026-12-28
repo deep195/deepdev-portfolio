@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Project } from "@/data/portfolio";
+import { projectPath, type Project } from "@/data/portfolio";
 import Details from "./Details";
 import Numbers from "./Numbers";
 
@@ -9,6 +9,7 @@ export default function CaseStudy({ project, className }: { project: Project; cl
     { href: project.githubUrl, label: "See the code" },
     { href: project.caseUrl, label: "Read the client case study on BeGig's site" },
   ];
+  const path = !project.href && projectPath(project);
   const credit = `${project.role}. ${project.org}, ${project.year}.`.replaceAll(" · ", ", ");
 
   return (
@@ -34,6 +35,11 @@ export default function CaseStudy({ project, className }: { project: Project; cl
         {project.href && (
           <Link href={project.href} className="link">
             Open the live demo
+          </Link>
+        )}
+        {path && (
+          <Link href={path} className="link">
+            Open this case study as a page
           </Link>
         )}
         {external.map(

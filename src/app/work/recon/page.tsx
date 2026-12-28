@@ -9,7 +9,7 @@ const openPct = ((summary.openValue / summary.totalValue) * 100).toFixed(1);
 
 export const metadata: Metadata = {
   alternates: { canonical: "/work/recon" },
-  title: "The 0.4% that never reconciles · Deepdev Vyas",
+  title: "Settlement reconciliation console, a payments case study · Deepdev Vyas",
   description:
     "A working settlement reconciliation console: 12,600 orders, eight break types, 95 decisions. Product, design and build by Deepdev Vyas.",
   openGraph: {

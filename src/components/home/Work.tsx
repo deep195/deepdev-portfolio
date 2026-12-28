@@ -6,7 +6,7 @@ import Icon from "./Icon";
 import { CAPTIONS, PICTURES, type PictureId } from "./Pictures";
 import Unbroken from "./Unbroken";
 
-type Featured = {
+export type Featured = {
   id: PictureId;
   /** Short name for the project list. */
   name: string;

@@ -1,4 +1,4 @@
-import { acts, faqs, profile, projects, sideProjects } from "@/data/portfolio";
+import { acts, faqs, profile, projectPath, projects, sideProjects } from "@/data/portfolio";
 import { SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -22,7 +22,7 @@ ${acts.map((a) => `- **${a.years}, ${a.org}** (${a.role}): ${a.body}`).join("\n"
 ${projects
   .map(
     (p) =>
-      `### [${p.title}](${SITE_URL}${p.href ?? `/#${p.id}`})\n\n${p.subtitle}. ${p.org}, ${p.year}. Role: ${p.role}.\n\n${p.headline}\n\n${p.metrics
+      `### [${p.title}](${SITE_URL}${projectPath(p) ?? `/#${p.id}`})\n\n${p.subtitle}. ${p.org}, ${p.year}. Role: ${p.role}.\n\n${p.headline}\n\n${p.metrics
         .map((m) => `- ${m.value} ${m.label}`)
         .join("\n")}`,
   )

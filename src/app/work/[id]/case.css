@@ -1,0 +1,83 @@
+/* A project's own page. Everything not set here comes from home.css. */
+@layer components {
+  .case {
+    .home-link {
+      margin-right: auto;
+    }
+    .home-link span {
+      display: inline;
+    }
+    #top .wide {
+      padding-block: clamp(40px, 6vw, 88px) clamp(56px, 8vw, 120px);
+    }
+    h1 {
+      font-size: clamp(38px, 5.4vw, 76px);
+      line-height: 1;
+      max-width: 15em;
+    }
+    .lead {
+      max-width: 36em;
+    }
+    .story {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: clamp(28px, 4.5vw, 72px);
+      padding-top: clamp(40px, 5vw, 72px);
+    }
+    /* Doubled to outrank the paper backgrounds, which set position too. */
+    .story .picture.picture {
+      position: sticky;
+      top: calc(var(--bar) + 28px);
+      align-self: start;
+      min-height: min(56vh, 520px);
+    }
+    .story .numbers {
+      margin-top: 0;
+    }
+    .story section {
+      padding-top: 22px;
+    }
+    .story h2 {
+      font-size: 25px;
+      margin-bottom: 8px;
+    }
+    .story section p {
+      font-size: 18px;
+      line-height: 1.5;
+    }
+    .story .links {
+      margin-top: 20px;
+    }
+    .others {
+      padding-top: clamp(64px, 8vw, 112px);
+    }
+    .others h2 {
+      font-size: clamp(28px, 3.4vw, 46px);
+      margin-bottom: 20px;
+    }
+    .others li {
+      border-top: 1px solid var(--color-paper-3);
+    }
+    .others a {
+      display: block;
+      padding: 16px 0;
+      font-size: 19px;
+      font-weight: 650;
+    }
+    .others a:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 5px;
+    }
+    @media (max-width: 820px) {
+      .story {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .story .picture.picture {
+        position: relative;
+        top: 0;
+        min-height: 0;
+      }
+    }
+  }
+}

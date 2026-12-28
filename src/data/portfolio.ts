@@ -43,6 +43,10 @@ export const faqs: { q: string; a: string }[] = [
     a: "Messy operations: finding the real bottleneck, scoping the smallest useful release, and checking that it works after launch.",
   },
   {
+    q: "Which industries has Deepdev worked in?",
+    a: "At BeGig: travel, property tax, media, manufacturing and real estate. At Adobe: hospitality, health insurance and a global HR association. Deepdev's own projects cover payment reconciliation and consumer lending in India.",
+  },
+  {
     q: "What is Deepdev's education?",
     a: "A B.Tech in Electrical and Electronics Engineering from VIT Vellore (2018 to 2022, CGPA 8.57 out of 10), followed by Upraised's product management programme.",
   },
@@ -169,11 +173,24 @@ export type Project = {
   liveUrl?: string;
   /** Internal route, e.g. a live console built into this site. */
   href?: string;
+  /** Gives the project its own page at /work/<id>. The title is also the page's heading; both show in search results. */
+  page?: { title: string; description: string };
 };
+
+/** The project's own address on this site, if it has one. */
+export const projectPath = (p: Project) => p.href ?? (p.page && `/work/${p.id}`);
+
+/** When the content last changed. Update it with real edits: the sitemap and structured data report it. */
+export const updated = "2026-12-29";
 
 export const projects: Project[] = [
   {
     id: "travel-ops",
+    page: {
+      title: "Travel operations platform for a US luxury travel agency",
+      description:
+        "Case study: how a US luxury travel agency got 52,000+ bookings into one place in a five-week first release, then moved off Salesforce, with an AI assistant that can't book or pay.",
+    },
     title: "Five systems, one place to look",
     subtitle: "Travel operations platform for a US luxury travel agency",
     org: "BeGig · Travel client",
@@ -218,6 +235,11 @@ export const projects: Project[] = [
   },
   {
     id: "property-data",
+    page: {
+      title: "Commercial property data platform for a US property-tax firm",
+      description:
+        "Case study: growing commercial property data from 4 to 150+ US counties in four months, by ranking counties on value and on how hard their files were to clean.",
+    },
     title: "From 4 counties to 150+",
     subtitle: "Commercial property data platform for a US property-tax firm",
     org: "BeGig · Property-tax client",
@@ -256,6 +278,11 @@ export const projects: Project[] = [
   },
   {
     id: "podcast-pipeline",
+    page: {
+      title: "Release checks for an AI podcast pipeline",
+      description:
+        "Case study: checks that prove an AI-made podcast episode is really live. 21 of 21 episodes confirmed over 30 days and 31 critical issues caught.",
+    },
     title: "21 of 21 episodes confirmed live",
     subtitle: "Release checks for an AI podcast pipeline",
     org: "BeGig · Media client",
@@ -340,6 +367,11 @@ export const projects: Project[] = [
   },
   {
     id: "rag-evals",
+    page: {
+      title: "RAG chatbot evals: testing guardrails with an LLM judge",
+      description:
+        "Case study: 19 questions, five personas and an LLM judge, run with a RAG chatbot's guardrails off and on. Includes off-topic questions and jailbreak attempts.",
+    },
     title: "Testing a chatbot's guardrails",
     subtitle: "RAG chatbot with persona-based evals",
     org: "Personal project",
@@ -380,6 +412,11 @@ export const projects: Project[] = [
   },
   {
     id: "saathi-credit",
+    page: {
+      title: "Loan application design for India's new-to-credit borrowers",
+      description:
+        "Case study: comparing seven Indian lenders, finding an undisclosed hard credit check, and designing a loan application that asks for consent first.",
+    },
     title: "A loan application that asks for consent first",
     subtitle: "Lending product design for India's new-to-credit borrowers",
     org: "Personal project",
@@ -540,6 +577,11 @@ export const projects: Project[] = [
   },
   {
     id: "google-journeys",
+    page: {
+      title: "Google Journeys: a group driving concept for Google Maps",
+      description:
+        "Case study: a concept for friends driving separately to one place, with one shared trip and arrival time. The original post reached 200K+ views in three days.",
+    },
     title: "Google Journeys",
     subtitle: "Group driving concept for Google Maps",
     org: "Personal project",
