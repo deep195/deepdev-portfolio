@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import type { Project } from "@/data/portfolio";
+import { textAccent } from "./accents";
 
 /** Always in the HTML so the full case study can be indexed; inert while closed. */
 export default function CaseStudy({ project, accent, open }: { project: Project; accent: string; open: boolean }) {
@@ -19,7 +20,7 @@ export default function CaseStudy({ project, accent, open }: { project: Project;
               <div key={step.step} className="relative pl-7">
                 <span
                   className="absolute left-0 top-0 grid h-5 w-5 place-items-center rounded-full font-mono text-[12px] font-bold text-paper"
-                  style={{ background: accent }}
+                  style={{ background: textAccent[accent] ?? accent }}
                 >
                   {idx + 1}
                 </span>
@@ -35,7 +36,7 @@ export default function CaseStudy({ project, accent, open }: { project: Project;
                 <span className="h-1.5 w-1.5 rounded-full" style={{ background: accent }} />
                 What I&apos;d do differently
               </h4>
-              <p className="accent mt-1.5 text-base leading-relaxed text-ink">
+              <p className="mt-1.5 text-base leading-relaxed text-ink">
                 {project.differently}
               </p>
             </div>
@@ -44,7 +45,7 @@ export default function CaseStudy({ project, accent, open }: { project: Project;
             {project.caseUrl && (
               <div className="sm:col-span-2">
                 <a href={project.caseUrl} target="_blank" rel="noreferrer" className="btn-ghost">
-                  Read the full client case study →
+                  Read the client case study
                 </a>
               </div>
             )}
@@ -52,7 +53,7 @@ export default function CaseStudy({ project, accent, open }: { project: Project;
             {project.href && (
               <div className="sm:col-span-2">
                 <Link href={project.href} className="btn-hard">
-                  Open the live console →
+                  Open the live demo
                 </Link>
               </div>
             )}

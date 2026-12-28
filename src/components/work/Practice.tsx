@@ -8,8 +8,7 @@ export default function Practice() {
       <div className="mt-16 border-t border-ink/20 pt-10">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <span className="mono-label text-flame">Product practice</span>
-            <h3 className="mt-2 max-w-xl font-display text-[clamp(1.6rem,3.2vw,2.2rem)] leading-[0.95]">
+            <h3 className="max-w-xl font-display text-[clamp(1.6rem,3.2vw,2.2rem)] leading-[0.95]">
               Product teardowns
             </h3>
           </div>

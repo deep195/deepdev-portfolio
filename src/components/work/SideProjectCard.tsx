@@ -2,6 +2,7 @@ import Rise from "@/components/Rise";
 import type { SideProject } from "@/data/portfolio";
 import { textAccent } from "./accents";
 import { ExternalIcon, GithubIcon } from "./icons";
+import Screenshot from "./Screenshot";
 
 const sideAccents = ["#2C6A5D", "#C94C24", "#63456E", "#C08A2E", "#2C6A5D", "#C94C24"];
 
@@ -41,18 +42,12 @@ export default function SideProjectCard({ project, i }: { project: SideProject; 
           target={visitUrl ? "_blank" : undefined}
           rel="noreferrer"
           aria-label={visitUrl ? `Open ${project.title}` : project.title}
-          className={`relative block aspect-[16/10] w-full overflow-hidden border-b border-ink/20 bg-ink ${
+          className={`relative block aspect-[16/10] w-full overflow-hidden border-b border-ink/20 bg-paper-2 ${
             visitUrl ? "cursor-pointer" : "cursor-default"
           }`}
         >
           {project.thumbnail ? (
-            /* eslint-disable-next-line @next/next/no-img-element */
-            <img
-              src={project.thumbnail}
-              alt={`${project.title}, live screenshot`}
-              loading="lazy"
-              className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.06]"
-            />
+            <Screenshot src={project.thumbnail} title={project.title} className="group-hover:scale-[1.06]" />
           ) : (
             <AudioFallback accent={accent} />
           )}
@@ -69,14 +64,14 @@ export default function SideProjectCard({ project, i }: { project: SideProject; 
         <div className="flex flex-1 flex-col gap-3 p-5">
           <div className="flex items-start justify-between gap-3">
             <h3 className="font-display text-xl leading-tight">{project.title}</h3>
-            <div className="flex shrink-0 items-center gap-2.5 pt-1">
+            <div className="flex shrink-0 items-center gap-1">
               {project.githubUrl && (
                 <a
                   href={project.githubUrl}
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`${project.title} on GitHub`}
-                  className="text-ink-soft transition-colors hover:text-ink"
+                  className="grid h-8 w-8 place-items-center text-ink-soft transition-colors hover:text-ink"
                 >
                   <GithubIcon />
                 </a>
@@ -87,7 +82,7 @@ export default function SideProjectCard({ project, i }: { project: SideProject; 
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`${project.title} live`}
-                  className="text-ink-soft transition-colors hover:text-ink"
+                  className="grid h-8 w-8 place-items-center text-ink-soft transition-colors hover:text-ink"
                 >
                   <ExternalIcon />
                 </a>

@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Deepdev Vyas · Product Manager, Operations & AI",
     description:
-      "Five systems into one for a travel agency, 4 to 150+ counties for a property firm, and AI guardrails that are measured, not claimed.",
+      "A travel platform linking 52,000+ bookings, property data grown from 4 to 150+ counties, and a chatbot evals demo.",
     type: "website",
     url: "/",
     siteName: "Deepdev Vyas",

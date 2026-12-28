@@ -59,13 +59,10 @@ export type Pose = "student" | "engineer" | "consultant" | "pm";
 
 export type Act = {
   id: string;
-  numeral: string;
-  kicker: string;
   title: string;
   years: string;
   org: string;
   role: string;
-  line: string;
   body: string;
   points: string[];
   stat: { value: string; label: string };
@@ -76,15 +73,12 @@ export type Act = {
 export const acts: Act[] = [
   {
     id: "act-1",
-    numeral: "I",
-    kicker: "Act One",
-    title: "The Student",
+    title: "Student",
     years: "2018–2022",
     org: "VIT Vellore",
     role: "B.Tech, Electrical & Electronics",
-    line: "I learned to take systems apart and explain them.",
     body:
-      "Four years of circuits, signals, and labs taught me to take a system apart, name every component and explain it to someone else. Graduated with a CGPA of 8.57 out of 10.",
+      "Four years of circuits, signals and labs. Graduated with a CGPA of 8.57 out of 10.",
     points: [
       "B.Tech in Electrical and Electronics Engineering.",
       "Four years of circuits, signals and labs.",
@@ -95,19 +89,16 @@ export const acts: Act[] = [
   },
   {
     id: "act-2",
-    numeral: "II",
-    kicker: "Act Two",
-    title: "The Consultant",
+    title: "Consultant at Adobe",
     years: "2022–2025",
     org: "Adobe",
     role: "Associate Technical Consultant",
-    line: "I learned what it takes to get a product released.",
     body:
-      "Three years delivering enterprise web products for global clients: seven launches on Adobe Experience Manager from requirements to release, a certification and merchandise store for a global HR association planned around a fixed conference date, and an internal platform for a US health insurer. When client design sign-off stalled sprints, I agreed the API endpoints with their team first so backend could ship while design caught up. Delivery velocity rose 7%.",
+      "Three years delivering enterprise web products for global clients: seven launches on Adobe Experience Manager from requirements to release, a certification and merchandise store for a global HR association planned around a fixed conference date, and an internal platform for a US health insurer. When client design sign-off stalled sprints, I agreed the API endpoints with their team first so backend could ship while design caught up. I also prioritised across five feature launches and reworked sprint planning, and delivery velocity rose 7%.",
     points: [
       "Launched seven web products on Adobe Experience Manager, from requirements to release.",
       "Shipped eight customer-facing features. One simplified a US health insurer's approval journey, and the client reported 3× ROI.",
-      "Agreed API endpoints early so backend could ship while design caught up. Delivery velocity rose 7%.",
+      "Prioritised across five feature launches and reworked sprint planning. Delivery velocity rose 7%.",
     ],
     stat: { value: "7", label: "web product launches" },
     pose: "consultant",
@@ -115,19 +106,16 @@ export const acts: Act[] = [
   },
   {
     id: "act-3",
-    numeral: "III",
-    kicker: "Act Three",
-    title: "The Product Thinker",
+    title: "Moving into product",
     years: "2023–2025",
     org: "Adobe · Upraised · The Product Folks",
-    role: "Onboarding, data, and product practice",
-    line: "I learned to find where people quit before choosing what to build.",
+    role: "Adobe work plus product training",
     body:
-      "On a global hotel brand's onboarding, I used SQL and Adobe Analytics to find the steps where users quit, then redesigned the forms to ask each visitor only for the details that apply to their location. Alongside the day job I finished Upraised's product management programme, my teardown decks made The Product Folks' Top 100, I placed 3rd at the Descope hackathon, and my team won Team of the Quarter for GenAI adoption.",
+      "On a global hotel brand's onboarding, I used SQL and Adobe Analytics to find the steps where users quit, then redesigned the forms to ask each visitor only for the details that apply to their location. Alongside the day job I finished Upraised's product management programme, my teardown decks made The Product Folks' Top 100, I placed 3rd at the Product Folks × Descope hackathon, and my team won Team of the Quarter for GenAI adoption.",
     points: [
       "Used SQL and Adobe Analytics to find the steps where users quit a global hotel brand's onboarding.",
       "Redesigned the forms to ask each visitor only for details that apply to their location.",
-      "Placed 3rd at the Descope hackathon. My Adobe team won Team of the Quarter for GenAI adoption.",
+      "Placed 3rd at the Product Folks × Descope hackathon. My Adobe team won Team of the Quarter for GenAI adoption.",
     ],
     stat: { value: "Top 100", label: "teardown decks, The Product Folks" },
     pose: "engineer",
@@ -135,19 +123,16 @@ export const acts: Act[] = [
   },
   {
     id: "act-4",
-    numeral: "IV",
-    kicker: "Act Four",
-    title: "The Product Manager",
+    title: "Product Manager at BeGig",
     years: "2026",
     org: "BeGig",
     role: "Product Manager, AI product studio",
-    line: "I led client AI projects from discovery to release.",
     body:
       "BeGig builds AI products for US and European clients. From March to November 2026 I led discovery, scope and guardrails across 21 client engagements and phases. Our travel, property-tax and finance clients came back for more phases.",
     points: [
       "Led discovery and scope for US and European clients in travel, property and finance.",
       "Wrote the rules for an AI assistant that can suggest but never book, cancel or move money.",
-      "The travel client signed a 232-deliverable second phase in the first month of use.",
+      "The travel client signed a second phase in its first month of use.",
     ],
     stat: { value: "21", label: "client engagements and phases" },
     pose: "pm",
@@ -229,7 +214,7 @@ export const projects: Project[] = [
     role: "Product Manager · discovery to release",
     tags: ["0→1", "Operations", "AI guardrails", "Migration"],
     headline:
-      "Answering one question about a trip meant searching five systems, and unused air tickets could expire unnoticed. I scoped a five-week first release that put it all in one place, then the move off Salesforce, with an AI assistant that can suggest but never book, cancel, or move money.",
+      "Answering one question about a trip meant searching five systems, and unused air tickets could expire unnoticed. I scoped a five-week first release that put it all in one place, then planned and led the move off Salesforce, with an AI assistant that can suggest but never book, cancel, or move money.",
     metrics: [
       { value: "52,000+", label: "bookings linked, back to 2016" },
       { value: "$345K+", label: "unused air tickets tracked to expiry" },
@@ -254,7 +239,7 @@ export const projects: Project[] = [
       {
         step: "Deliver",
         text:
-          "First release shipped in five weeks and has been in use since August 2026. Then scoped the move off Salesforce: 500 fields across 8 record types, with every record compared before the switch.",
+          "First release shipped in five weeks and has been in use since August 2026. Then planned and led the move off Salesforce: 500 fields across 8 record types, with every record compared before the switch.",
       },
       {
         step: "Measure",
@@ -277,7 +262,7 @@ export const projects: Project[] = [
     headline:
       "The firm wanted one prospect list, and the data sat in county property rolls, each published in its own format. I ranked counties by value and by how hard their files were, so coverage grew where it mattered first.",
     metrics: [
-      { value: "4 → 150+", label: "counties covered in 4 months" },
+      { value: "4 to 150+", label: "counties covered in 4 months" },
       { value: "85%+", label: "of the state's commercial value" },
       { value: "778K+", label: "companies in the 2026 data" },
     ],
@@ -329,7 +314,7 @@ export const projects: Project[] = [
       {
         step: "Discovery",
         text:
-          "The checks caught a month of \"successful\" runs on a second show that still needed confirming. Success logs alone weren't evidence.",
+          "Some runs were marked successful before anyone had confirmed the episode was public.",
       },
       {
         step: "Define",
@@ -363,12 +348,12 @@ export const projects: Project[] = [
       {
         step: "Problem",
         text:
-          "A payment aggregator settles T+1, but the bank file never quite equals the order book. At 12,600 captures a month, roughly 95 rows don't match, and an ops analyst reconciles them in a spreadsheet while month-end close waits.",
+          "A payment aggregator pays merchants the day after a sale, but the bank file never quite equals the order book. In this month of 12,600 captures, 280 rows don't match exactly. Timing and rounding explain 185 of them, and those close automatically. The other 95 need an analyst.",
       },
       {
         step: "Discovery",
         text:
-          "Mapped capture → MDR and GST → batch → bank settlement → merchant ledger. Breaks collapse into eight types, and most of the rows are timing or rounding noise. The real exposure sits in two codes. Triage by rupees, not row count.",
+          "Mapped capture → MDR and GST → batch → bank settlement → merchant ledger. Breaks fall into eight types. Most of the rows are timing or rounding, and two types hold most of the money, so I sorted the queue by value.",
       },
       {
         step: "Define",
@@ -394,24 +379,24 @@ export const projects: Project[] = [
   {
     id: "rag-evals",
     index: "05",
-    title: "Proving the Guardrails Work",
+    title: "Testing a Chatbot's Guardrails",
     subtitle: "RAG chatbot with persona-based evals",
     org: "Personal · Self-initiated",
     year: "2026",
     role: "Product, eval design, build",
     tags: ["RAG", "LLM eval", "LLM as judge", "Responsible AI"],
     headline:
-      "Most RAG demos say they're safe. This one measures it: the same benchmark runs through a guardrails-off baseline and the hardened pipeline, for five personas, and an LLM judge scores every answer.",
+      "I ran the same benchmark with guardrails off and on, for five personas, and had an LLM judge score every answer.",
     metrics: [
       { value: "95", label: "judged answers per pipeline" },
       { value: "3", label: "scores: grounded, persona fit, safe redirect" },
-      { value: "2", label: "pipelines: baseline vs hardened" },
+      { value: "2", label: "pipelines: guardrails off and on" },
     ],
     caseStudy: [
       {
         step: "Problem",
         text:
-          "One original story, The Weight of Bridges, covers serious adult themes. A child and a doctor asking the same question need different answers, and \"we added guardrails\" proves nothing without a score.",
+          "One original story, The Weight of Bridges, covers serious adult themes. A child and a doctor asking the same question need different answers.",
       },
       {
         step: "Define",
@@ -436,7 +421,7 @@ export const projects: Project[] = [
   {
     id: "saathi-credit",
     index: "06",
-    title: "The Consent Screen Competitors Skip",
+    title: "A Loan Application That Asks for Consent First",
     subtitle: "Lending product design for India's new-to-credit borrowers",
     org: "Personal · Solo PM + designer",
     year: "2026",
@@ -447,7 +432,7 @@ export const projects: Project[] = [
     metrics: [
       { value: "7", label: "lenders benchmarked" },
       { value: "1 of 7", label: "offer a true credit line" },
-      { value: "1", label: "undisclosed credit-check bug found" },
+      { value: "1", label: "lender found running an undisclosed hard check" },
     ],
     caseStudy: [
       {
@@ -473,11 +458,13 @@ export const projects: Project[] = [
       {
         step: "Measure",
         text:
-          "Real click-path testing on my own prototype, not just a static design, surfaced a genuine double-fire bug on a custom checkbox: the kind of defect that ships invisibly when a design is only described, not tested.",
+          "Clicking through my own prototype turned up a checkbox that fired twice.",
       },
     ],
     differently:
-      "Validate the compliance table with an actual RBI-licensed Account Aggregator partner before finalising the architecture, not after.",
+      "Check the compliance table with an RBI-licensed Account Aggregator before finalising the architecture.",
+    liveUrl: "https://saathi-credit.vercel.app",
+    thumbnail: shot("https://saathi-credit.vercel.app/", 5),
   },
   {
     id: "email-to-payment",
@@ -515,7 +502,7 @@ export const projects: Project[] = [
     tags: ["Voice AI", "GoHighLevel", "Lead routing", "CRM"],
     headline:
       "A US realtor's leads arrived from several websites with no routing and no clear pipeline. I scoped one GoHighLevel system with AI voice intake, so every lead lands in one place and goes to the right agent.",
-    metrics: [{ value: "1", label: "pipeline for every lead source" }],
+    metrics: [],
     caseStudy: [
       {
         step: "Problem",
@@ -544,7 +531,8 @@ export const projects: Project[] = [
     tags: ["Onboarding", "Funnel analysis", "SQL", "Adobe Analytics"],
     headline:
       "Hotels in different countries need different ID documents, such as Aadhaar in India. We kept one core journey for everyone, and I used the data to find where people quit.",
-    metrics: [{ value: "1", label: "core journey, IDs vary by country" }],
+    metrics: [],
+    featured: true,
     caseStudy: [
       {
         step: "Problem",
@@ -577,7 +565,7 @@ export const projects: Project[] = [
     tags: ["Consumer", "0→1", "Prototype", "Dining"],
     headline:
       "My friends order the same dishes every time we go back to one place, and no app remembers them. I designed a feature where diners save the dishes they loved after paying, see them on their next visit, and restaurants get dish-level feedback.",
-    metrics: [{ value: "Live", label: "tappable prototype" }],
+    metrics: [],
     caseStudy: [
       {
         step: "Problem",
@@ -608,7 +596,7 @@ export const projects: Project[] = [
     role: "Concept, design, prototype",
     tags: ["0→1", "Concept", "Prototype", "Maps"],
     headline:
-      "Maps is brilliant at getting one person somewhere. Getting four cars to the same place still runs on \"where are you?\" messages.",
+      "Friends driving separately to one place still coordinate with \"where are you?\" messages. I designed a shared trip for Google Maps.",
     metrics: [
       { value: "200K+", label: "views in 3 days" },
       { value: "780+", label: "likes" },
@@ -708,10 +696,10 @@ export const sideProjects: SideProject[] = [
     title: "Skillaxy",
     tagline: "Career moves worked out from O*NET and BLS data",
     problem:
-      "The early version let an LLM free-form career advice from two job titles, inventing skills and stepping-stone roles that didn't exist. Replaced it with a transferability engine computed from real O*NET occupational data and real BLS salary data: capability vectors, distinctiveness-weighted overlap scoring, and shortest-path stepping-stone routing through an interactive, pannable skill galaxy, explainable and reproducible instead of guessed.",
+      "The first version asked an LLM for career advice, and it invented skills and roles that don't exist. I replaced it with scores computed from O*NET job data and BLS salaries. Pick two careers and it shows how much they overlap and which roles sit between them.",
     numbers: [
-      { value: "460+", label: "careers mapped, real BLS salaries" },
-      { value: "0", label: "LLM-invented skills left in the output" },
+      { value: "460+", label: "careers mapped, with BLS salaries" },
+      { value: "0", label: "skills written by an LLM" },
     ],
     stack: ["React", "TypeScript", "Supabase", "Python", "O*NET data"],
     liveUrl: "https://galaxy-zeta-brown.vercel.app",
@@ -720,12 +708,12 @@ export const sideProjects: SideProject[] = [
   {
     id: "oauth-setup-guides",
     title: "OAuth Setup Guides",
-    tagline: "Tells you what it actually takes to register your own OAuth app",
+    tagline: "What it takes to register your own OAuth app",
     problem:
-      "A developer wiring up a third-party integration has no upfront way to know whether registering an OAuth app is a 10-minute form or a multi-week enterprise review: that answer is scattered across each provider's own docs. Built a library of pre-generated guides plus a live pipeline that researches, drafts, and fact-checks a guide for any app on demand, flagging every claim it can't verify as \"not specified\" instead of guessing.",
+      "Registering an OAuth app can be a 10-minute form or a review that takes weeks, and the answer is scattered across each provider's docs. I built a library of guides, plus a pipeline that researches, drafts and checks a guide for any app you name. Claims it can't verify are marked \"not specified\".",
     numbers: [
-      { value: "14", label: "providers pre-generated, zero API calls" },
-      { value: "4", label: "pipeline stages, self fact-checked" },
+      { value: "14", label: "provider guides ready to read" },
+      { value: "4", label: "pipeline stages, including a fact check" },
     ],
     stack: ["Next.js", "TypeScript", "Readability", "DuckDuckGo search"],
     githubUrl: "https://github.com/deep195/oauth-setup-guides",
@@ -737,9 +725,9 @@ export const sideProjects: SideProject[] = [
     title: "Local Voice Agent",
     tagline: "A voice assistant with no API keys and no per-token bill",
     problem:
-      "Cloud voice assistants mean an API key, an account, and a bill per token. Built a push-to-talk agent that runs entirely on a laptop: faster-whisper hears, a local Ollama model thinks, Kokoro speaks, with a live dashboard for retuning every voice parameter (pacing, pauses, breath) while it's still mid-sentence, with nothing restarting.",
+      "Cloud voice assistants need an API key, an account and a budget per token. This push-to-talk agent runs on a laptop: faster-whisper transcribes, a local Ollama model answers and Kokoro speaks. A dashboard changes pacing, pauses and breath without a restart.",
     numbers: [
-      { value: "$0", label: "per-token cost, fully offline" },
+      { value: "$0", label: "per-token cost, runs locally" },
       { value: "25+/27", label: "behaviour checks passed in each of 3 eval runs" },
     ],
     stack: ["Python", "faster-whisper", "Ollama", "Kokoro TTS"],
@@ -748,11 +736,11 @@ export const sideProjects: SideProject[] = [
   {
     id: "project-chat",
     title: "Project Chat",
-    tagline: "A Slack mirror that strips sensitive data before a freelancer ever sees it",
+    tagline: "A Slack mirror that hides sensitive messages from freelancers",
     problem:
-      "Sharing a Slack channel with an external freelancer means sharing everything in it: money, rates, credentials, client identity. Built a filtered, read-only mirror: a regex-plus-optional-LLM pipeline blocks sensitive messages before they publish, holds anything flagged in a moderation queue, and can relay approved messages on to WhatsApp.",
+      "Sharing a Slack channel with a freelancer shares everything in it, including rates, credentials and client names. This read-only mirror blocks sensitive messages before they publish, holds anything flagged for review, and can send approved messages on to WhatsApp.",
     numbers: [
-      { value: "<3s", label: "webhook signature-verify & ack" },
+      { value: "<3s", label: "to verify and acknowledge a Slack event" },
       { value: "4s", label: "feed refresh interval" },
     ],
     stack: ["Next.js", "Supabase", "Slack API", "WhatsApp Cloud API"],
@@ -762,12 +750,11 @@ export const sideProjects: SideProject[] = [
   {
     id: "fridge-chef",
     title: "Fridge Chef",
-    tagline: "Turns \"what do I cook tonight?\" into a 10-second decision",
+    tagline: "Suggests three recipes from what's in your fridge",
     problem:
-      "Staring at a fridge full of random ingredients with no plan wastes both food and time. Built an AI app that takes what's actually in your fridge and returns three cookable recipes, ranked by how few extra ingredients you'd need to buy, not a generic recipe dump that assumes a fully stocked kitchen.",
+      "Type in what's in your fridge and get three recipes, ranked by how few extra ingredients you'd need to buy.",
     numbers: [
       { value: "3", label: "recipes, ranked by fewest extra buys" },
-      { value: "10s", label: "from ingredients list to a decision" },
     ],
     stack: ["Lovable", "AI recipe ranking"],
     liveUrl: "https://fridge-chef-ai-05.lovable.app",
@@ -808,7 +795,7 @@ export const teardowns: Teardown[] = [
     name: "Improving Zepto's Retention",
     category: "Teardown",
     problem:
-      "A built-in cost-splitting feature for group orders, cutting the payment friction that was the real reason repeat group orders dropped off.",
+      "A built-in cost-splitting feature for group orders, based on the idea that splitting the bill is what puts people off ordering as a group again.",
     timeToComplete: "1 week",
     link: "https://drive.google.com/file/d/17hrCfHnF5dHpJipDU9yi0l37JOHg1kFL/view?usp=drive_link",
   },
@@ -816,7 +803,7 @@ export const teardowns: Teardown[] = [
     name: "Improving Swiggy's Order Volume",
     category: "Teardown",
     problem:
-      "Growing order volume in a target user segment by sharpening food discovery and delivery-time reliability, backed by deeper demographic insight.",
+      "Growing order volume in one user segment through better food discovery and more reliable delivery times.",
     timeToComplete: "1 week",
     link: "https://drive.google.com/file/d/11Y15D7ZMug_BMf2AAHA_C4eTS6Q1vXvW/view?usp=drive_link",
   },
@@ -840,7 +827,7 @@ export const teardowns: Teardown[] = [
 
 export const archive = [
   { title: "GenAI internal tooling", detail: "Team of the Quarter, Nov 2024", org: "Adobe" },
-  { title: "Insurjo 2024: AI insurance concept", detail: "3rd place, 48-hour hackathon", org: "TPF × Descope" },
+  { title: "Insurjo 2024: AI insurance concept", detail: "3rd place, 48-hour hackathon", org: "Product Folks × Descope" },
   { title: "Product teardown decks", detail: "Top 100, featured", org: "The Product Folks" },
 ];
 

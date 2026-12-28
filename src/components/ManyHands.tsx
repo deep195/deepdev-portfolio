@@ -23,7 +23,7 @@ const HOTSPOTS: { label: Skill["label"]; box: [number, number, number, number] }
   { label: "LLM Eval", box: [36, 1, 12, 21] },
   { label: "Prompt Eng", box: [53, 1, 12, 24] },
   { label: "SQL", box: [65, 10, 14, 20] },
-  { label: "A/B Testing", box: [72, 26, 23, 16] },
+  { label: "Guardrails", box: [72, 26, 23, 16] },
   { label: "PRDs", box: [72, 42, 23, 14] },
   { label: "Stakeholders", box: [72, 64, 23, 13] },
   { label: "Strategy", box: [6, 64, 21, 15] },
@@ -40,13 +40,12 @@ export default function ManyHands() {
       <div className="wrap relative">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <span className="mono-label text-flame">Skills</span>
-            <h2 className="mt-3 max-w-2xl font-display text-[clamp(2.2rem,5.4vw,4rem)] leading-[0.92]">
+            <h2 className="max-w-2xl font-display text-[clamp(2.2rem,5.4vw,4rem)] leading-[0.92]">
               What I work with
             </h2>
           </div>
           <p className="max-w-xs text-sm leading-relaxed text-ink-soft">
-            Product, AI, data and delivery skills I use on client projects.
+            Skills from BeGig, Adobe and my own projects.
           </p>
         </div>
 
@@ -59,7 +58,7 @@ export default function ManyHands() {
                 <img
                   src="/deepdev-many-hands.webp"
                   loading="lazy"
-                  alt="Deepdev Vyas illustrated with ten arms, each holding a tool for a different product discipline: strategy, discovery, RICE, RAG, LLM eval, prompt engineering, SQL, A/B testing, PRDs, and stakeholders."
+                  alt="Deepdev Vyas illustrated with ten arms, each holding a tool for a different product discipline: strategy, discovery, RICE, RAG, LLM eval, prompt engineering, SQL, guardrails, PRDs, and stakeholders."
                   className="absolute inset-0 h-full w-full object-contain"
                 />
 
@@ -122,7 +121,6 @@ export default function ManyHands() {
                         <span className="h-2.5 w-2.5 rounded-full" style={{ background: color }} />
                         <h3 className="font-display text-base leading-none">{cluster.name}</h3>
                       </div>
-                      <span className="mono-label text-[12px] text-ink-soft">0{i + 1}</span>
                     </div>
                     <ul className="relative mt-2.5 flex flex-wrap gap-1">
                       {cluster.items.map((item) => (

@@ -15,8 +15,7 @@ export default function Work() {
       <div className="wrap">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <span className="mono-label text-flame">Selected work</span>
-            <h2 className="mt-3 max-w-2xl font-display text-[clamp(2.2rem,5.4vw,4rem)] leading-[0.92]">
+            <h2 className="max-w-2xl font-display text-[clamp(2.2rem,5.4vw,4rem)] leading-[0.92]">
               Client work and products I built
             </h2>
           </div>
@@ -25,7 +24,7 @@ export default function Work() {
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 md:has-[button[aria-expanded=true]]:items-start">
           {projects.slice(0, LEAD_PROJECTS).map((p, i) => (
             <ProjectCard key={p.id} project={p} i={i} />
           ))}
@@ -33,7 +32,7 @@ export default function Work() {
         <MoreGrid
           ids={moreProjects.map((p) => p.id)}
           label={`Show ${moreProjects.length} more projects`}
-          className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2"
+          className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 md:has-[button[aria-expanded=true]]:items-start"
         >
           {moreProjects.map((p, i) => (
             <ProjectCard key={p.id} project={p} i={i + LEAD_PROJECTS} />
@@ -44,8 +43,7 @@ export default function Work() {
         <div className="mt-16 border-t border-ink/20 pt-10">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <span className="mono-label text-flame">Side builds</span>
-              <h3 className="mt-2 max-w-xl font-display text-[clamp(1.6rem,3.2vw,2.2rem)] leading-[0.95]">
+              <h3 className="max-w-xl font-display text-[clamp(1.6rem,3.2vw,2.2rem)] leading-[0.95]">
                 Eight small products, built solo
               </h3>
             </div>

@@ -8,7 +8,7 @@ export const MIN_MS = 60_000;
 export const DAYS = 30;
 export const ORDERS_PER_DAY = 420;
 
-/** 1 Oct 2026 → 31 Oct 2026, reconciled as of 3 Nov 2026. */
+/** 1 to 30 Oct 2026, reconciled as of 1 Nov 2026. WINDOW_END is exclusive. */
 export const WINDOW_START = Date.UTC(2026, 9, 1);
 export const WINDOW_END = WINDOW_START + DAYS * DAY_MS;
 export const AS_OF = Date.UTC(2026, 10, 1, 8);

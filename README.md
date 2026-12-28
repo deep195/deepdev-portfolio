@@ -24,15 +24,15 @@ npm start        # serve the build
 On Windows PowerShell, if `npm` is blocked by the execution policy, use
 `npm.cmd install`, `npm.cmd run dev`, etc.
 
-No environment variables, no API keys, no database — everything is static.
+No environment variables, no API keys, no database. Everything is static.
 
 ## Where to edit things
 
 | What | File |
 | --- | --- |
 | Name, tagline, links, email | `src/data/portfolio.ts` → `profile` |
-| The four career acts (title, org, points, stat) | `src/data/portfolio.ts` → `acts` |
-| The ten arms / skills + clusters | `src/data/portfolio.ts` → `skills`, `skillClusters` |
+| The four career steps (title, org, points, stat) | `src/data/portfolio.ts` → `acts` |
+| Skills and skill groups | `src/data/portfolio.ts` → `skills`, `skillClusters` |
 | Projects & case studies | `src/data/portfolio.ts` → `projects` |
 | Side builds, teardowns, certifications | `src/data/portfolio.ts` → `sideProjects`, `teardowns`, `certifications` |
 | Archive strip | `src/data/portfolio.ts` → `archive` |
@@ -46,7 +46,7 @@ No environment variables, no API keys, no database — everything is static.
 | Site address used by canonical links, sitemap and share cards | `src/lib/site.ts` |
 | Section order | `src/app/page.tsx` |
 
-Everything on the page reads from the data file — add a project by appending one
+Everything on the page reads from the data file. Add a project by appending one
 object to `projects`. Set `href` to an internal route when the project has a
 live page on this site (the reconciliation console does); use `liveUrl` and
 `githubUrl` for everything else.
@@ -58,12 +58,12 @@ It ingests a synthetic month of payment captures, runs a three-pass matcher, and
 surfaces every break with a reason code, an owner, and an age.
 
 - **Seeded, not random.** `SEED = 20261031` in `src/lib/recon/data.ts` means every
-  visitor sees the same month, same breaks, same rupees. The "New month" button
+  visitor sees the same month, same breaks, same rupees. The "New sample data" button
   reseeds for demos, which changes the numbers.
 - **Deterministic on both sides.** `buildRecon(seed)` is pure. The server page and
   the client console call it independently and get identical figures, so no data
   is passed through props.
-- **Rules over ML.** Exact pass → ₹1 tolerance pass → orphan pass. Five documented
+- **Rules over ML.** Exact pass, then a ₹1 tolerance pass, then an orphan pass. Five documented
   trade-offs live on the case-study page: rules before models, a ₹1 tolerance, a
   T+2 timing window, no auto-journaling, and a closed reason-code vocabulary.
 - **Fictional by design.** Merchants, volumes, and fee rates are modelled, not
@@ -79,10 +79,9 @@ data changes.
 
 The paper-cut character is now exported as illustration frames rather than drawn
 in code: transparent `public/deepdev-student.webp`, `-consultant`, `-engineer` and
-`-pm` for the four acts, plus `deepdev-hero-stage.webp` for the hero and
+`-pm` for the four career steps, plus `deepdev-hero-stage.webp` for the hero and
 `deepdev-many-hands.webp` for the skills section. `Journey.tsx` swaps the frame
-on each act cut; because the files share the same palette and proportions, the
-acts read as one person.
+as the career section scrolls.
 
 To swap in real stop-motion frames later, replace those files with the same
 names and aspect ratios. The layout will not care.
@@ -90,11 +89,11 @@ names and aspect ratios. The layout will not care.
 ## How the stop-motion feel works
 
 - All motion uses `steps()` timing, not smooth easing, so things *snap* between
-  held frames like a shot-on-twos animation.
-- The career reel is a 300vh scroll container with a sticky stage; scroll
-  progress is quantised into four acts, and the character pose swaps on the
-  cut.
-- The film grain is a fixed `feTurbulence` overlay that re-rolls every 140ms.
+  held frames like stop motion.
+- The career section is a 300vh scroll container with a sticky stage; scroll
+  progress is split into four steps, and the character pose changes with
+  each one.
+- The paper grain is a fixed `feTurbulence` overlay that re-rolls every 140ms.
 - `prefers-reduced-motion` disables all of it.
 
 ## Deploy

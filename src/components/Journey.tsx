@@ -68,17 +68,6 @@ function SetDressing({ act }: { act: number }) {
   if (act === 1) {
     return (
       <>
-        <div className="absolute left-3 top-3 w-[138px] -rotate-1 rounded-xl border border-ink/25 bg-ink p-2.5 shadow-hard-sm sm:left-8 sm:top-8 sm:w-[190px] lg:w-[138px] xl:w-[190px]">
-          <div className="mb-1.5 flex gap-1">
-            <span className="h-1.5 w-1.5 rounded-full bg-paper/40" />
-            <span className="h-1.5 w-1.5 rounded-full bg-paper/40" />
-            <span className="h-1.5 w-1.5 rounded-full bg-ochre" />
-          </div>
-          <pre className="font-mono text-[8.5px] leading-[1.7] text-paper/60">{`> npm run ship
-  ✓ build
-  ✓ a11y
-  ✓ deploy 7 products`}</pre>
-        </div>
         <svg className="absolute bottom-24 right-4 h-24 w-24 opacity-35 sm:right-10" viewBox="0 0 100 100" fill="none">
           <path d="M14 74 V30 M14 52 H44 M44 52 V22 M44 62 H74" stroke="#17150F" strokeWidth="1.5" />
           <circle cx="14" cy="30" r="4" fill="#2C6A5D" stroke="#17150F" strokeWidth="1.2" />
@@ -149,7 +138,7 @@ export default function Journey() {
     const el = ref.current;
     if (!el) return;
     const travel = el.offsetHeight - window.innerHeight;
-    window.scrollTo({ top: el.offsetTop + (travel * (i + 0.15)) / acts.length, behavior: "smooth" });
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + (travel * (i + 0.15)) / acts.length, behavior: "smooth" });
   };
 
   const current = acts[act];
@@ -159,8 +148,7 @@ export default function Journey() {
       {/* intro */}
       <div className="wrap flex flex-col gap-6 py-16 sm:flex-row sm:items-end sm:justify-between lg:py-24">
         <div>
-          <span className="mono-label text-flame">Career</span>
-          <h2 className="mt-3 max-w-xl font-display text-[clamp(2.2rem,5vw,3.6rem)] leading-[0.95]">
+          <h2 className="max-w-xl font-display text-[clamp(2.2rem,5vw,3.6rem)] leading-[0.95]">
             From engineer to product manager
           </h2>
         </div>
@@ -183,7 +171,7 @@ export default function Journey() {
         <div className="sticky top-16 h-[calc(100svh-4rem)] overflow-hidden">
           <div className="wrap grid h-full content-center grid-rows-[auto_auto] gap-4 pb-4 pt-2 lg:grid-cols-[1.15fr_0.85fr] lg:grid-rows-1 lg:content-normal lg:gap-10 lg:py-8">
             {/* ── stage ───────────────────────────── */}
-            <div className="relative h-[26svh] min-h-[160px] lg:h-full">
+            <div className="relative h-[26svh] min-h-[160px] md:h-[38svh] lg:h-full">
               <div className="relative h-full min-h-[160px] overflow-hidden rounded-2xl border border-ink/25 bg-paper-2/70">
                 {/* tint wash */}
                 <motion.div
@@ -203,20 +191,6 @@ export default function Journey() {
                   }}
                 />
 
-                {/* giant numeral */}
-                <AnimatePresence mode="wait">
-                  <motion.span
-                    key={current.numeral}
-                    initial={{ opacity: 0, scale: 0.94 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.28 }}
-                    className="pointer-events-none absolute bottom-[24%] left-4 select-none font-display text-[22vw] leading-[0.8] tracking-tighter text-ink/[0.12] sm:left-8 sm:text-[16vw] lg:text-[12vw]"
-                  >
-                    {current.numeral}
-                  </motion.span>
-                </AnimatePresence>
-
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={act}
@@ -224,7 +198,7 @@ export default function Journey() {
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.25 }}
-                    className="absolute inset-0"
+                    className="absolute inset-0 hidden sm:block"
                   >
                     <SetDressing act={act} />
                   </motion.div>
@@ -256,8 +230,7 @@ export default function Journey() {
                 {/* caption strip */}
                 <div className="absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-ink/25 bg-paper/80 px-3 py-1.5 backdrop-blur-[2px]">
                   <span className="mono-label text-[12px] text-ink-soft">
-                    {current.kicker}
-                    <span className="hidden sm:inline"> · {current.org}</span>
+                    {current.org}
                   </span>
                   <span className="mono-label shrink-0 whitespace-nowrap pl-3 text-[12px] text-ink-soft">{current.years}</span>
                 </div>
@@ -274,13 +247,7 @@ export default function Journey() {
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.3, times: [0, 0.5, 1] }}
                 >
-                  <div className="flex items-baseline gap-3">
-                    <span className="accent text-2xl text-flame">{current.numeral}</span>
-                    <span className="mono-label text-ink-soft">{current.kicker}</span>
-                    <span className="h-px flex-1 bg-ink/20" />
-                  </div>
-
-                  <h3 className="mt-3 font-display text-[clamp(1.9rem,4vw,2.9rem)] leading-[0.95]">
+                  <h3 className="font-display text-[clamp(1.9rem,4vw,2.9rem)] leading-[0.95]">
                     {current.title}
                   </h3>
 
@@ -291,9 +258,7 @@ export default function Journey() {
                     <span className="mono-label text-[12px] text-ink-soft">{current.role}</span>
                   </div>
 
-                  <p className="accent mt-4 text-[clamp(1.15rem,2vw,1.4rem)] leading-snug text-ink">{current.line}</p>
-
-                  <ul className="mt-3.5 space-y-1.5">
+                  <ul className="mt-4 space-y-1.5">
                     {current.points.map((point) => (
                       <li key={point} className="flex gap-2.5 text-[14.5px] leading-snug text-ink-soft lg:text-[13.5px]">
                         <span
@@ -334,7 +299,7 @@ export default function Journey() {
                         i === act ? "text-ink" : "text-ink-soft"
                       }`}
                     >
-                      {a.title.replace("The ", "")}
+                      {a.org.split(" · ")[a.pose === "engineer" ? 1 : 0]}
                     </span>
                   </button>
                 ))}

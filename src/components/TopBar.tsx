@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import { nav, profile } from "@/data/portfolio";
 
@@ -8,6 +8,8 @@ export default function TopBar() {
   const { scrollYProgress } = useScroll();
   const bar = useSpring(scrollYProgress, { stiffness: 260, damping: 40, mass: 0.4 });
   const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const dialog = useRef<HTMLDivElement>(null);
   const [solid, setSolid] = useState(false);
 
   useEffect(() => {
@@ -18,9 +20,26 @@ export default function TopBar() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    const button = menuButton.current;
+    document.body.style.overflow = "hidden";
+    dialog.current?.querySelector("button")?.focus();
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+      if (e.key !== "Tab") return;
+      const items = dialog.current?.querySelectorAll<HTMLElement>("a, button");
+      if (!items?.length) return;
+      const edge = e.shiftKey ? items[0] : items[items.length - 1];
+      if (document.activeElement !== edge) return;
+      e.preventDefault();
+      (e.shiftKey ? items[items.length - 1] : items[0]).focus();
+    };
+    window.addEventListener("keydown", onKey);
     return () => {
+      window.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
+      button?.focus({ preventScroll: true });
     };
   }, [open]);
 
@@ -68,8 +87,10 @@ export default function TopBar() {
               Get in touch
             </a>
             <button
+              ref={menuButton}
               onClick={() => setOpen(true)}
-              className="grid h-9 w-9 place-items-center rounded-xl border-[1.5px] border-ink md:hidden"
+              aria-expanded={open}
+              className="grid h-11 w-11 place-items-center rounded-xl border-[1.5px] border-ink md:hidden"
               aria-label="Open menu"
             >
               <span className="flex flex-col gap-[3px]">
@@ -86,6 +107,10 @@ export default function TopBar() {
       <AnimatePresence>
         {open && (
           <motion.div
+            ref={dialog}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu"
             className="fixed inset-0 z-[70] flex flex-col bg-paper md:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -96,7 +121,7 @@ export default function TopBar() {
               <span className="mono-label text-ink-soft">Menu</span>
               <button
                 onClick={() => setOpen(false)}
-                className="grid h-9 w-9 place-items-center rounded-xl border-[1.5px] border-ink text-lg leading-none"
+                className="grid h-11 w-11 place-items-center rounded-xl border-[1.5px] border-ink text-lg leading-none"
                 aria-label="Close menu"
               >
                 ×
@@ -114,7 +139,6 @@ export default function TopBar() {
                   className="flex items-baseline justify-between border-b border-ink/12 py-4"
                 >
                   <span className="font-display text-4xl font-semibold">{item.label}</span>
-                  <span className="mono-label text-ink-soft">0{i + 1}</span>
                 </motion.a>
               ))}
             </nav>

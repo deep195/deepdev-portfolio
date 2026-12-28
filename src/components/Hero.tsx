@@ -5,7 +5,7 @@ import { profile } from "@/data/portfolio";
 
 const proof = [
   { value: "52,000+", label: "travel bookings linked in one place", href: "#travel-ops" },
-  { value: "4 → 150+", label: "counties covered in four months", href: "#property-data" },
+  { value: "4 to 150+", label: "counties covered in four months", href: "#property-data" },
   { value: "21", label: "client engagements and phases at BeGig", href: "#work" },
 ];
 
@@ -83,7 +83,7 @@ export default function Hero() {
             <img
               src="/deepdev-hero-stage.webp"
               fetchPriority="high"
-              alt="Deepdev Vyas, illustrated, speaking into a microphone, surrounded by labels for the tools he works with: RAG, LLMs, Voice Agents, n8n, Automation, Integrations, Stakeholders, MVPs, Delivery, Discovery, Strategy, and PRD. Captioned Fig. 01, The PM, mid-sentence, with a 'Open to work' tag."
+              alt="Deepdev Vyas, illustrated, speaking into a microphone, surrounded by labels for the tools he works with: RAG, LLMs, Voice Agents, n8n, Automation, Integrations, Stakeholders, MVPs, Delivery, Discovery, Strategy, and PRD. A tag reads Open to work."
               className="h-auto w-full drop-shadow-[0_18px_40px_-16px_rgba(23,21,15,0.35)]"
             />
           </div>

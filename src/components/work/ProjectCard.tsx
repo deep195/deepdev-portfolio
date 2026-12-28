@@ -50,26 +50,27 @@ export default function ProjectCard({ project, i }: { project: Project; i: numbe
             </ul>
           </div>
 
-          {/* metrics */}
-          <div
-            className={`flex shrink-0 flex-wrap gap-x-3 gap-y-4 sm:gap-x-4 lg:flex-nowrap ${
-              project.featured
-                ? "flex-row border-t border-ink/15 pt-4 lg:w-[15rem] lg:flex-col lg:justify-center lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0"
-                : "border-t border-ink/15 pt-4"
-            }`}
-          >
-            {project.metrics.map((m, k) => (
-              <div key={m.label} className="flex-1">
-                <div
-                  className={`font-display leading-none ${project.featured ? "text-[1.35rem] sm:text-3xl lg:text-4xl" : "text-2xl"}`}
-                  style={{ color: k === 0 ? accent : undefined }}
-                >
-                  {m.value}
+                    {project.metrics.length > 0 && (
+            <div
+              className={`flex shrink-0 flex-wrap gap-x-3 gap-y-4 sm:gap-x-4 lg:flex-nowrap ${
+                project.featured
+                  ? "flex-row border-t border-ink/15 pt-4 lg:w-[15rem] lg:flex-col lg:justify-center lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0"
+                  : "border-t border-ink/15 pt-4"
+              }`}
+            >
+              {project.metrics.map((m, k) => (
+                <div key={m.label} className="flex-1">
+                  <div
+                    className={`whitespace-nowrap font-display leading-none ${project.featured ? "text-[1.35rem] sm:text-3xl lg:text-4xl" : "text-2xl"}`}
+                    style={{ color: k === 0 ? (textAccent[accent] ?? accent) : undefined }}
+                  >
+                    {m.value}
+                  </div>
+                  <div className="mono-label mt-1.5 text-[12px] leading-relaxed text-ink-soft">{m.label}</div>
                 </div>
-                <div className="mono-label mt-1.5 text-[12px] leading-relaxed text-ink-soft">{m.label}</div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* toggle */}
@@ -77,9 +78,9 @@ export default function ProjectCard({ project, i }: { project: Project; i: numbe
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls={`${project.id}-case`}
-          className="flex flex-col items-start gap-1.5 border-t border-ink/20 px-4 py-3 text-left transition-colors hover:bg-ink/[0.04] sm:flex-row sm:items-center sm:justify-between sm:px-6"
+          className="flex flex-col items-start gap-x-6 gap-y-1.5 border-t border-ink/20 px-4 py-3 text-left transition-colors hover:bg-ink/[0.04] sm:px-6 lg:flex-row lg:items-center lg:justify-between"
         >
-          <span className="mono-label flex items-center gap-2 text-[12px]">
+          <span className="mono-label flex items-center gap-2 whitespace-nowrap text-[12px]">
             <svg
               width="10"
               height="10"

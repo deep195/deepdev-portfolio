@@ -13,8 +13,7 @@ export default function Contact() {
         <div className="relative grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <div>
             <Rise>
-              <span className="mono-label text-ochre">Get in touch</span>
-              <h2 className="mt-4 font-display text-[clamp(2.6rem,6.6vw,4.8rem)] leading-[0.9]">
+              <h2 className="font-display text-[clamp(2.6rem,6.6vw,4.8rem)] leading-[0.9]">
                 Hiring a product manager?
               </h2>
               <p className="mt-5 max-w-md text-[15px] leading-relaxed text-paper/70">
@@ -45,7 +44,7 @@ export default function Contact() {
             </Rise>
 
             <Rise delay={0.18}>
-              <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-paper/15 sm:grid-cols-3">
+              <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-paper/15 sm:grid-cols-[1.4fr_1fr_1fr]">
                 {links.map((l) => (
                   <a
                     key={l.label}
