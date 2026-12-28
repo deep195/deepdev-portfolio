@@ -12,7 +12,7 @@ const steps = [...acts].reverse();
 
 export default function Career() {
   return (
-    <section id="career" className="scroll-mt-16 bg-sun py-14 lg:py-20">
+    <section id="career" className="scroll-mt-16 bg-paper-2 py-14 lg:py-20">
       <div className="wrap">
         <h2 className="head head-lg mb-8">From engineer to product manager</h2>
         <ol>

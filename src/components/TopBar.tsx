@@ -37,7 +37,7 @@ export default function TopBar() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 bg-cobalt text-white">
+      <header className="fixed inset-x-0 top-0 z-50 bg-marigold">
         <div className="wrap flex h-16 items-center gap-4 md:gap-7">
           <a href="#top" className="mr-auto flex min-h-11 items-center gap-3 font-bold">
             <Mark />
@@ -50,7 +50,7 @@ export default function TopBar() {
               </a>
             ))}
           </nav>
-          <a href={RESUME} className="btn btn-white !min-h-11">
+          <a href={RESUME} className="btn !min-h-11">
             Résumé
           </a>
           <button

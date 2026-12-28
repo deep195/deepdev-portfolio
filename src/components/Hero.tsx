@@ -2,7 +2,7 @@ import { profile } from "@/data/portfolio";
 
 export default function Hero() {
   return (
-    <section id="top" className="overflow-hidden bg-cobalt pt-16 text-white">
+    <section id="top" className="overflow-hidden bg-marigold pt-16">
       <div className="wrap relative flex min-h-[calc(100svh-4rem)] flex-col pb-10 lg:max-h-[60rem] lg:min-h-[40rem]">
         <h1 className="figure pt-5 text-[clamp(4.5rem,25.5vw,9.5rem)] leading-[0.84] md:text-[min(18.4vw,31svh,19rem)]">
           Deepdev
@@ -15,7 +15,7 @@ export default function Hero() {
           </p>
           <p className="mt-3 max-w-lg">At BeGig since March 2026, after three years at Adobe.</p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <a href="#work" className="btn btn-white">
+            <a href="#work" className="btn">
               See the work
             </a>
             <a href={`mailto:${profile.email}`} className="btn btn-line">

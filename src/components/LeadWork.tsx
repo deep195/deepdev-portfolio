@@ -52,7 +52,7 @@ export default function LeadWork() {
         Client work
       </h2>
 
-      <Band id={travel.id} className="bg-sun">
+      <Band id={travel.id} className="bg-paper-2">
         <p>
           <span className="figure block text-[clamp(4.5rem,24.5vw,8rem)] lg:text-[clamp(8rem,13.2vw,12.5rem)]">{travel.metrics[0].value}</span>
           <span className="mt-5 block text-xl font-bold lg:mt-7 lg:text-2xl">{travel.metrics[0].label}</span>
@@ -71,14 +71,13 @@ export default function LeadWork() {
             {Array.from({ length: COUNTIES }, (_, i) => (
               <i
                 key={i}
-                className={`aspect-square rounded-[3px] ${i < PILOT_COUNTIES ? "bg-coral" : "bg-cobalt"}`}
+                className={`aspect-square rounded-[3px] ${i < PILOT_COUNTIES ? "bg-marigold" : "bg-ink"}`}
                 style={{ "--i": i } as React.CSSProperties}
               />
             ))}
           </Tiles>
           <p className="mt-4 font-bold">
-            <span className="text-flame">Red: the {PILOT_COUNTIES} pilot counties.</span>{" "}
-            <span className="text-cobalt">Blue: added in four months.</span>
+            Yellow: the {PILOT_COUNTIES} pilot counties. Black: added in four months.
           </p>
         </div>
       </Band>
@@ -92,7 +91,7 @@ export default function LeadWork() {
           {Array.from({ length: EPISODES }, (_, i) => (
             <i
               key={i}
-              className="grid aspect-[1.25] place-items-center rounded-lg bg-mint text-lg font-bold not-italic text-ink lg:text-2xl"
+              className="grid aspect-[1.25] place-items-center rounded-lg bg-marigold text-lg font-bold not-italic text-ink lg:text-2xl"
               style={{ "--i": i } as React.CSSProperties}
             >
               {i + 1}

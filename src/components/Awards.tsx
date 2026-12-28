@@ -3,7 +3,7 @@ import { awards, certifications } from "@/data/portfolio";
 export default function Awards() {
   return (
     <section id="awards" className="scroll-mt-16">
-      <div className="bg-coral py-12 lg:py-16">
+      <div className="bg-marigold py-12 lg:py-16">
         <div className="wrap">
           <h2 className="head head-lg">Awards</h2>
           <ul className="mt-7">

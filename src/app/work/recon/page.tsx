@@ -119,7 +119,7 @@ const PASSES = [
 export default function ReconCasePage() {
   return (
     <>
-      <header className="sticky top-0 z-50 bg-cobalt text-white">
+      <header className="sticky top-0 z-50 bg-marigold">
         <div className="wrap flex h-16 items-center justify-between gap-4">
           <Link href="/" className="flex min-h-11 items-center gap-3 font-bold">
             <Mark />

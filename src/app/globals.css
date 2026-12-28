@@ -2,16 +2,11 @@
 
 @theme {
   --color-paper: #ffffff;
-  --color-paper-2: #e6edfd;
-  --color-paper-3: #cddafa;
-  --color-ink: #08183f;
-  --color-ink-soft: #3d4a70;
-  --color-cobalt: #1553e8;
-  --color-sun: #ffcf33;
-  --color-coral: #ff4f2e;
-  --color-mint: #2ed08c;
-  --color-peach: #ffeddd;
-  --color-flame: #c8330f;
+  --color-paper-2: #f3f2f0;
+  --color-paper-3: #e2e0dc;
+  --color-ink: #201c18;
+  --color-ink-soft: #57504a;
+  --color-marigold: #ffb921;
 
   --font-display: var(--font-shoulders), "Arial Narrow", Impact, sans-serif;
   --font-sans: var(--font-figtree), system-ui, sans-serif;
@@ -33,7 +28,7 @@
   }
 
   ::selection {
-    background: var(--color-sun);
+    background: var(--color-marigold);
     color: var(--color-ink);
   }
 
@@ -100,11 +95,6 @@
   .btn:hover {
     text-decoration: underline;
     text-underline-offset: 0.25em;
-  }
-
-  .btn-white {
-    background: #fff;
-    color: var(--color-ink);
   }
 
   .btn-line {
