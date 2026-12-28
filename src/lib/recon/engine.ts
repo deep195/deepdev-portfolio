@@ -57,7 +57,7 @@ export const REASONS: Record<ReasonCode, ReasonMeta> = {
     short: "Rounding",
     owner: "Ops",
     why: "Difference is ₹1 or less, from paise rounding on split fees and offer adjustments.",
-    action: "Auto-adjust and write off below the ₹1 tolerance. Chasing paise costs more than the paise.",
+    action: "Auto-adjust and write off below the ₹1 tolerance. Investigating it would cost more than the write-off.",
     tone: "ochre",
   },
   fee_mismatch: {

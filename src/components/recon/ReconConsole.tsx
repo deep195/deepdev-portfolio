@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
   buildRecon,
   inr,
@@ -17,9 +17,9 @@ import { SEED } from "@/lib/recon/data";
 const PAGE_SIZE = 10;
 
 const TONE: Record<string, string> = {
-  teal: "#2C6A5D",
-  ochre: "#C08A2E",
-  flame: "#B8431E",
+  teal: "#0f7a4f",
+  ochre: "#e0a800",
+  flame: "#c8330f",
 };
 
 function statusLabel(row: ReconRow) {
@@ -29,9 +29,9 @@ function statusLabel(row: ReconRow) {
 }
 
 function statusTone(row: ReconRow) {
-  if (row.status === "exception") return "#B8431E";
-  if (row.status === "watch") return "#8A6018";
-  return "#2C6A5D";
+  if (row.status === "exception") return "#c8330f";
+  if (row.status === "watch") return "#7a5a00";
+  return "#0f7a4f";
 }
 
 function kindLabel(kind: ReconRow["kind"]) {
@@ -53,14 +53,14 @@ function Kpi({
 }) {
   return (
     <div className="border-b border-ink/15 px-4 py-3 sm:border-b-0 sm:border-r sm:last:border-r-0">
-      <div className="mono-label text-[10px] text-ink-soft">{label}</div>
+      <div className="font-bold text-[13px] text-ink-soft">{label}</div>
       <div
-        className="mt-1.5 font-display text-[clamp(1.4rem,2.4vw,1.9rem)] leading-none"
+        className="mt-1.5 head text-[clamp(1.4rem,2.4vw,1.9rem)] leading-none"
         style={accent ? { color: accent } : undefined}
       >
         {value}
       </div>
-      <div className="mt-1.5 text-[10.5px] leading-snug text-ink-soft">{note}</div>
+      <div className="mt-1.5 text-[13px] leading-snug text-ink-soft">{note}</div>
     </div>
   );
 }
@@ -87,6 +87,7 @@ export default function ReconConsole() {
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<string | null>(null);
   const [page, setPage] = useState(0);
+  const detail = useRef<HTMLDivElement>(null);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -113,8 +114,28 @@ export default function ReconConsole() {
   const maxDaily = summary.daily.reduce((m, d) => Math.max(m, d.count), 0);
   const maxAgeing = summary.ageing.reduce((m, a) => Math.max(m, a.count), 0);
 
+  /** Only offer reasons that have rows in the current view. */
+  const reasonOptions = useMemo(() => {
+    const counts = new Map<ReasonCode, number>();
+    for (const r of rows) {
+      if (view === "action" && r.status !== "exception") continue;
+      if (view === "watch" && r.status !== "watch") continue;
+      counts.set(r.reason, (counts.get(r.reason) ?? 0) + 1);
+    }
+    return [...counts].sort((a, b) => b[1] - a[1]);
+  }, [rows, view]);
+
+  function openRow(key: string) {
+    setSelected(key);
+    // On narrow screens the detail panel sits below the table.
+    if (window.matchMedia("(max-width: 1023px)").matches) {
+      detail.current?.scrollIntoView({ block: "start" });
+    }
+  }
+
   function changeView(next: typeof view) {
     setView(next);
+    setReason("all");
     setPage(0);
     setSelected(null);
   }
@@ -166,30 +187,31 @@ export default function ReconConsole() {
   }
 
   return (
-    <div className="paper-card overflow-hidden" style={{ boxShadow: "0 5px 0 0 #2C6A5D" }}>
+    <div className="rounded-lg border-2 border-ink bg-paper overflow-hidden">
       {/* console bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 bg-ink px-4 py-2.5 text-paper">
         <div className="flex items-center gap-2.5">
-          <span className="grid h-5 w-5 place-items-center rounded-full bg-teal text-[10px] font-bold">R</span>
-          <span className="mono-label text-[10px] text-paper/90">Recon / settlement ops</span>
-          <span className="hidden rounded-full border border-paper/25 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-paper/65 sm:inline">
-            synthetic · seeded
+          <span className="grid h-5 w-5 place-items-center rounded-full bg-mint text-ink text-[13px] font-bold">R</span>
+          <span className="font-bold text-[13px] text-paper/90">Recon / settlement ops</span>
+          <span className="hidden rounded-full border border-paper/25 px-2 py-0.5 font-mono text-[13px] text-paper/65 sm:inline">
+            synthetic data
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="hidden font-mono text-[10px] text-paper/65 sm:inline">seed {seed}</span>
-          <span className="font-mono text-[10px] text-paper/65">
-            {shortDate(summary.windowStart)} – {shortDate(summary.windowEnd)}
+          <span className="hidden font-mono text-[13px] text-paper/65 sm:inline">seed {seed}</span>
+          <span className="font-mono text-[13px] text-paper/65">
+            {shortDate(summary.windowStart)} – {shortDate(summary.windowEnd - 1)}
           </span>
           <button
             onClick={() => {
               setSeed((s) => s + 1);
+              setReason("all");
               setPage(0);
               setSelected(null);
             }}
-            className="rounded-full border border-paper/25 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-paper/80 transition-colors hover:border-paper/60 hover:text-paper"
+            className="rounded-full border border-paper/25 min-h-9 px-3 font-mono text-[13px] text-paper/80 transition-colors hover:border-paper/60 hover:text-paper"
           >
-            ↻ New month
+            New sample data
           </button>
         </div>
       </div>
@@ -200,7 +222,7 @@ export default function ReconConsole() {
           label="Auto-matched"
           value={pct(summary.autoMatchRowsPct)}
           note={`${summary.exact + summary.watch} of ${summary.rows.toLocaleString("en-IN")} lines, no human touch`}
-          accent="#2C6A5D"
+          accent="#0f7a4f"
         />
         <Kpi
           label="Open value"
@@ -208,7 +230,7 @@ export default function ReconConsole() {
           note={`${((summary.openValue / summary.totalValue) * 100).toFixed(1)}% of ${inr(
             summary.totalValue,
           )} settled`}
-          accent="#B8431E"
+          accent="#c8330f"
         />
         <Kpi
           label="Breaks to work"
@@ -218,13 +240,13 @@ export default function ReconConsole() {
         <Kpi
           label="Oldest break"
           value={`${maxAge}d`}
-          note="sitting across month-end close"
-          accent="#8A6018"
+          note="still open at month end"
+          accent="#7a5a00"
         />
       </div>
 
       {/* toolbar */}
-      <div className="flex flex-wrap items-center gap-2 border-y border-ink/15 bg-paper-2/40 px-4 py-2.5">
+      <div className="flex flex-wrap items-center gap-2 border-y border-ink/15 bg-paper-2 px-4 py-2.5">
         <div className="flex rounded-full border border-ink/20 p-0.5">
           {(
             [
@@ -237,7 +259,7 @@ export default function ReconConsole() {
               key={id}
               onClick={() => changeView(id)}
               aria-pressed={view === id}
-              className={`rounded-full px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] transition-colors ${
+              className={`rounded-full min-h-9 px-3 font-mono text-[13px] transition-colors ${
                 view === id ? "bg-ink text-paper" : "text-ink-soft hover:text-ink"
               }`}
             >
@@ -250,12 +272,12 @@ export default function ReconConsole() {
           aria-label="Filter by break type"
           value={reason}
           onChange={(e) => changeReason(e.target.value as ReasonCode | "all")}
-          className="rounded-full border border-ink/20 bg-transparent px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-soft outline-none"
+          className="rounded-full border border-ink/20 bg-transparent min-h-9 px-3 font-mono text-[13px] text-ink-soft"
         >
           <option value="all">All reasons</option>
-          {summary.byReason.map((r) => (
-            <option key={r.reason} value={r.reason}>
-              {REASONS[r.reason].label} ({r.count})
+          {reasonOptions.map(([code, count]) => (
+            <option key={code} value={code}>
+              {REASONS[code].label} ({count})
             </option>
           ))}
         </select>
@@ -267,13 +289,14 @@ export default function ReconConsole() {
             setPage(0);
             setSelected(null);
           }}
+          aria-label="Search by order, merchant or UTR"
           placeholder="Order, merchant, UTR…"
-          className="min-w-0 flex-1 rounded-full border border-ink/20 bg-paper px-3 py-1 font-mono text-[10px] text-ink placeholder:text-ink-soft focus:border-ink/50 focus:outline-none sm:max-w-[13rem]"
+          className="min-w-0 flex-1 basis-full sm:basis-0 rounded-full border border-ink/20 bg-paper min-h-9 px-3 font-mono text-[13px] text-ink placeholder:text-ink-soft focus:border-ink/50 sm:max-w-[13rem]"
         />
 
         <button
           onClick={exportCsv}
-          className="rounded-full border border-ink/25 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-soft transition-colors hover:border-ink hover:text-ink"
+          className="rounded-full border border-ink/25 min-h-9 px-3 font-mono text-[13px] text-ink-soft transition-colors hover:border-ink hover:text-ink"
         >
           ↓ Export {filtered.length}
         </button>
@@ -283,14 +306,16 @@ export default function ReconConsole() {
       <div className="grid lg:grid-cols-[1.6fr_1fr]">
         <div className="min-w-0 border-b border-ink/15 lg:border-b-0 lg:border-r">
           <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-left">
+            <table className="w-full max-sm:table-fixed border-collapse text-left">
               <thead>
-                <tr className="border-b border-ink/15 bg-paper-2/30">
-                  {["Order / merchant", "Reason", "Ledger", "Bank", "Δ", "Age"].map((h, i) => (
+                <tr className="border-b border-ink/15 bg-paper-2">
+                  {["Order / merchant", "Reason", "Ledger", "Bank", "Gap", "Age"].map((h, i) => (
                     <th
                       key={h}
-                      className={`mono-label px-3 py-2 text-[10px] font-medium text-ink-soft ${
+                      className={`font-bold px-2 py-2 sm:px-3 text-[13px] font-medium text-ink-soft ${
                         i >= 2 && i <= 4 ? "text-right" : ""
+                      } ${i === 2 || i === 3 ? "hidden sm:table-cell" : ""} ${
+                        ["max-sm:w-[40%]", "max-sm:w-[26%]", "", "", "max-sm:w-[20%]", "max-sm:w-[14%]"][i]
                       }`}
                     >
                       {h}
@@ -304,54 +329,53 @@ export default function ReconConsole() {
                   return (
                     <tr
                       key={r.key}
-                      onClick={() => setSelected(r.key)}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === " ") {
-                          e.preventDefault();
-                          setSelected(r.key);
-                        }
-                      }}
-                      tabIndex={0}
+                      onClick={() => openRow(r.key)}
                       className={`cursor-pointer border-b border-ink/10 transition-colors last:border-b-0 ${
-                        isActive ? "bg-teal/[0.09]" : "hover:bg-ink/[0.03]"
+                        isActive ? "bg-paper-2" : "hover:bg-ink/[0.03]"
                       }`}
                     >
-                      <td className="px-3 py-2.5">
-                        <div className="font-mono text-[10.5px] leading-tight text-ink">{r.orderId}</div>
-                        <div className="mt-0.5 truncate text-[10px] text-ink-soft">
+                      <td className="px-2 py-2.5 sm:px-3">
+                        <button
+                          type="button"
+                          aria-current={isActive}
+                          className="min-h-6 text-left font-mono text-[13px] leading-tight text-ink underline decoration-ink/25 underline-offset-2"
+                        >
+                          {r.orderId}
+                        </button>
+                        <div className="mt-0.5 truncate text-[13px] text-ink-soft">
                           {r.merchant?.name ?? "Unknown"} · {kindLabel(r.kind)}
                         </div>
                       </td>
-                      <td className="px-3 py-2.5">
+                      <td className="px-2 py-2.5 sm:px-3">
                         <span className="flex items-center gap-1.5">
                           <Dot color={TONE[REASONS[r.reason].tone]} />
-                          <span className="text-[10.5px] leading-tight">{REASONS[r.reason].short}</span>
+                          <span className="text-[13px] leading-tight">{REASONS[r.reason].short}</span>
                         </span>
                         {r.duplicateCount > 1 && (
-                          <span className="mono-label mt-0.5 block text-[7.5px] text-ink-soft">
+                          <span className="font-bold mt-0.5 block text-[13px] text-ink-soft">
                             {r.duplicateCount} lines in file
                           </span>
                         )}
                       </td>
-                      <td className="px-3 py-2.5 text-right font-mono text-[10.5px]">
+                      <td className="hidden px-3 py-2.5 text-right font-mono text-[13px] sm:table-cell">
                         {r.ledger ? inr(r.ledger.net) : <span className="text-ink-soft/50">—</span>}
                       </td>
-                      <td className="px-3 py-2.5 text-right font-mono text-[10.5px]">
+                      <td className="hidden px-3 py-2.5 text-right font-mono text-[13px] sm:table-cell">
                         {r.settlement ? inr(r.settlement.net) : <span className="text-ink-soft/50">—</span>}
                       </td>
                       <td
-                        className="px-3 py-2.5 text-right font-mono text-[10.5px] font-medium"
-                        style={{ color: r.status === "matched" ? "#2C6A5D" : TONE[REASONS[r.reason].tone] }}
+                        className="px-2 py-2.5 text-right sm:px-3 font-mono text-[13px] font-medium"
+                        style={{ color: r.status === "matched" ? "#0f7a4f" : TONE[REASONS[r.reason].tone] }}
                       >
                         {r.delta === 0 ? "0" : inr(Math.abs(r.delta))}
                       </td>
-                      <td className="px-3 py-2.5 text-right font-mono text-[10.5px] text-ink-soft">{r.ageDays}d</td>
+                      <td className="px-2 py-2.5 sm:px-3 text-right font-mono text-[13px] text-ink-soft">{r.ageDays}d</td>
                     </tr>
                   );
                 })}
                 {visible.length === 0 && (
                   <tr>
-                    <td colSpan={6} className="px-4 py-10 text-center text-[12px] text-ink-soft">
+                    <td colSpan={6} className="px-4 py-10 text-center text-[13px] text-ink-soft">
                       Nothing in this filter. Try “All”.
                     </td>
                   </tr>
@@ -361,42 +385,42 @@ export default function ReconConsole() {
           </div>
 
           <div className="flex items-center justify-between border-t border-ink/15 px-3 py-2">
-            <span className="font-mono text-[10px] text-ink-soft" aria-live="polite">
+            <span className="font-mono text-[13px] text-ink-soft" aria-live="polite">
               {filtered.length.toLocaleString("en-IN")} rows · page {safePage + 1}/{pageCount}
             </span>
             <div className="flex gap-1">
               <button
                 onClick={() => setPage((p) => Math.max(0, p - 1))}
                 disabled={safePage === 0}
-                className="rounded-full border border-ink/20 px-2 py-0.5 font-mono text-[10px] text-ink-soft disabled:opacity-30"
+                className="rounded-full border border-ink/20 min-h-9 px-3 font-mono text-[13px] text-ink-soft disabled:opacity-40"
               >
-                ←
+                Previous
               </button>
               <button
                 onClick={() => setPage((p) => Math.min(pageCount - 1, p + 1))}
                 disabled={safePage >= pageCount - 1}
-                className="rounded-full border border-ink/20 px-2 py-0.5 font-mono text-[10px] text-ink-soft disabled:opacity-30"
+                className="rounded-full border border-ink/20 min-h-9 px-3 font-mono text-[13px] text-ink-soft disabled:opacity-40"
               >
-                →
+                Next
               </button>
             </div>
           </div>
         </div>
 
         {/* detail */}
-        <div className="min-w-0 bg-paper-2/25 p-4">
+        <div ref={detail} className="min-w-0 scroll-mt-20 bg-paper-2 p-4">
           {active ? (
             <div className="flex h-full flex-col">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <div className="mono-label text-[10px] text-ink-soft">Break detail</div>
+                  <div className="font-bold text-[13px] text-ink-soft">Break detail</div>
                   <div className="mt-1 font-mono text-[12.5px] font-medium leading-tight">{active.orderId}</div>
-                  <div className="mt-1 text-[10.5px] text-ink-soft">
+                  <div className="mt-1 text-[13px] text-ink-soft">
                     {active.merchant?.name ?? "Unknown"} · {kindLabel(active.kind)}
                   </div>
                 </div>
                 <span
-                  className="shrink-0 rounded-full px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-paper"
+                  className="shrink-0 rounded-full px-2 py-0.5 font-mono text-[13px] text-paper"
                   style={{ background: statusTone(active) }}
                 >
                   {statusLabel(active)}
@@ -405,74 +429,74 @@ export default function ReconConsole() {
 
               <div className="mt-3 grid grid-cols-2 gap-2">
                 <div className="rounded-xl border border-ink/15 bg-paper p-2.5">
-                  <div className="mono-label text-[7.5px] text-ink-soft">Our ledger</div>
+                  <div className="font-bold text-[13px] text-ink-soft">Our ledger</div>
                   {active.ledger ? (
                     <>
                       <div className="mt-1 font-mono text-[13px] font-medium">{inr(active.ledger.net)}</div>
-                      <div className="mt-1 space-y-0.5 font-mono text-[10px] text-ink-soft">
+                      <div className="mt-1 space-y-0.5 font-mono text-[13px] text-ink-soft">
                         <div>gross {inrExact(active.ledger.gross)}</div>
                         <div>fee {inrExact(active.ledger.fee)}</div>
                         <div>{shortDate(active.ledger.at)}</div>
                       </div>
                     </>
                   ) : (
-                    <div className="mt-3 font-mono text-[10px] text-ink-soft">no line</div>
+                    <div className="mt-3 font-mono text-[13px] text-ink-soft">no line</div>
                   )}
                 </div>
                 <div className="rounded-xl border border-ink/15 bg-paper p-2.5">
-                  <div className="mono-label text-[7.5px] text-ink-soft">Bank file</div>
+                  <div className="font-bold text-[13px] text-ink-soft">Bank file</div>
                   {active.settlement ? (
                     <>
                       <div className="mt-1 font-mono text-[13px] font-medium">{inr(active.settlement.net)}</div>
-                      <div className="mt-1 space-y-0.5 font-mono text-[10px] text-ink-soft">
+                      <div className="mt-1 space-y-0.5 font-mono text-[13px] text-ink-soft">
                         <div>gross {inrExact(active.settlement.gross)}</div>
                         <div>fee {inrExact(active.settlement.fee)}</div>
                         <div>{shortDate(active.settlement.at)}</div>
                       </div>
                     </>
                   ) : (
-                    <div className="mt-3 font-mono text-[10px] text-ink-soft">no line</div>
+                    <div className="mt-3 font-mono text-[13px] text-ink-soft">no line</div>
                   )}
                 </div>
               </div>
 
               <div className="mt-2 flex items-baseline justify-between rounded-xl border border-ink/15 bg-paper px-2.5 py-2">
-                <span className="mono-label text-[7.5px] text-ink-soft">Δ exposure</span>
+                <span className="font-bold text-[13px] text-ink-soft">Difference</span>
                 <span
-                  className="font-display text-lg leading-none"
-                  style={{ color: active.status === "matched" ? "#2C6A5D" : "#B8431E" }}
+                  className="font-bold text-lg leading-none"
+                  style={{ color: active.status === "matched" ? "#0f7a4f" : "#c8330f" }}
                 >
                   {active.delta === 0 ? "₹0" : inrExact(Math.abs(active.delta))}
                 </span>
               </div>
 
               <div className="mt-3">
-                <div className="mono-label text-[10px] text-ink-soft">Why</div>
-                <p className="mt-1 text-[10.5px] leading-relaxed text-ink">{REASONS[active.reason].why}</p>
+                <div className="font-bold text-[13px] text-ink-soft">Why</div>
+                <p className="mt-1 text-[16px] leading-relaxed text-ink">{REASONS[active.reason].why}</p>
               </div>
               <div className="mt-2.5">
-                <div className="mono-label text-[10px] text-ink-soft">Next</div>
-                <p className="mt-1 text-[10.5px] leading-relaxed text-ink-soft">{REASONS[active.reason].action}</p>
+                <div className="font-bold text-[13px] text-ink-soft">Next</div>
+                <p className="mt-1 text-[16px] leading-relaxed text-ink-soft">{REASONS[active.reason].action}</p>
               </div>
 
               <div className="mt-auto pt-3">
-                <div className="dashed-ink mb-2" />
+                <div className="mb-2 border-t border-ink/30" />
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="rounded-full border border-ink/25 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em]">
+                  <span className="rounded-full border border-ink/25 px-2 py-0.5 font-mono text-[13px]">
                     owner · {REASONS[active.reason].owner}
                   </span>
-                  <span className="rounded-full border border-ink/25 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-soft">
+                  <span className="rounded-full border border-ink/25 px-2 py-0.5 font-mono text-[13px] text-ink-soft">
                     {active.ageDays}d old
                   </span>
                 </div>
-                <div className="mt-2 space-y-0.5 font-mono text-[10px] text-ink-soft">
+                <div className="mt-2 space-y-0.5 font-mono text-[13px] text-ink-soft">
                   <div>ledger {active.ledger?.ref ?? "—"}</div>
                   <div>utr {active.settlement?.utr ?? "—"}</div>
                 </div>
               </div>
             </div>
           ) : (
-            <div className="grid h-full place-items-center py-10 text-center text-[11px] text-ink-soft">
+            <div className="grid h-full place-items-center py-10 text-center text-[13px] text-ink-soft">
               Pick a row to see both sides of the break.
             </div>
           )}
@@ -480,19 +504,19 @@ export default function ReconConsole() {
       </div>
 
       {/* analysis footer */}
-      <div className="border-t border-ink/15 bg-paper-2/20 px-4 py-4">
+      <div className="border-t border-ink/15 bg-paper-2 px-4 py-4">
         <div className="grid gap-5 md:grid-cols-2">
           <div>
             <div className="flex items-baseline justify-between">
-              <span className="mono-label text-[10px] text-ink-soft">Where the money is stuck</span>
-              <span className="font-mono text-[10px] text-ink-soft">{inr(summary.openValue)}</span>
+              <span className="font-bold text-[13px] text-ink-soft">Where the money is stuck</span>
+              <span className="font-mono text-[13px] text-ink-soft">{inr(summary.openValue)}</span>
             </div>
             <div className="mt-2.5 space-y-2">
               {summary.byReason.map((r) => (
-                <div key={r.reason} className="grid grid-cols-[6.5rem_1fr_4.4rem] items-center gap-2">
-                  <span className="truncate text-[10px]">{REASONS[r.reason].label}</span>
+                <div key={r.reason} className="grid grid-cols-[6.5rem_1fr_6.5rem] items-center gap-2">
+                  <span className="truncate text-[13px]">{REASONS[r.reason].label}</span>
                   <MiniBar value={r.value} max={maxReasonValue} color={TONE[REASONS[r.reason].tone]} />
-                  <span className="text-right font-mono text-[10px] text-ink-soft">
+                  <span className="text-right font-mono text-[13px] text-ink-soft">
                     {r.count} · {inr(r.value)}
                   </span>
                 </div>
@@ -502,15 +526,15 @@ export default function ReconConsole() {
 
           <div>
             <div className="flex items-baseline justify-between">
-              <span className="mono-label text-[10px] text-ink-soft">Ageing (open breaks)</span>
-              <span className="font-mono text-[10px] text-ink-soft">{longDate(summary.asOf)}</span>
+              <span className="font-bold text-[13px] text-ink-soft">Ageing (open breaks)</span>
+              <span className="font-mono text-[13px] text-ink-soft">{longDate(summary.asOf)}</span>
             </div>
             <div className="mt-2.5 space-y-2">
               {summary.ageing.map((a, i) => (
-                <div key={a.label} className="grid grid-cols-[4.6rem_1fr_4.4rem] items-center gap-2">
-                  <span className="text-[10px] text-ink-soft">{a.label}</span>
-                  <MiniBar value={a.count} max={maxAgeing} color={i > 1 ? "#B8431E" : "#C08A2E"} />
-                  <span className="text-right font-mono text-[10px] text-ink-soft">
+                <div key={a.label} className="grid grid-cols-[4.6rem_1fr_6.5rem] items-center gap-2">
+                  <span className="text-[13px] text-ink-soft">{a.label}</span>
+                  <MiniBar value={a.count} max={maxAgeing} color={i > 1 ? "#c8330f" : "#e0a800"} />
+                  <span className="text-right font-mono text-[13px] text-ink-soft">
                     {a.count} · {inr(a.value)}
                   </span>
                 </div>
@@ -519,8 +543,8 @@ export default function ReconConsole() {
 
             <div className="mt-4">
               <div className="flex items-baseline justify-between">
-                <span className="mono-label text-[10px] text-ink-soft">Breaks raised per day</span>
-                <span className="font-mono text-[10px] text-ink-soft">peak {maxDaily}</span>
+                <span className="font-bold text-[13px] text-ink-soft">Breaks raised per day</span>
+                <span className="font-mono text-[13px] text-ink-soft">peak {maxDaily}</span>
               </div>
               <div className="mt-2 flex h-9 items-end gap-[3px]">
                 {summary.daily.map((d) => (
@@ -530,12 +554,12 @@ export default function ReconConsole() {
                     className="flex-1 rounded-t-[2px]"
                     style={{
                       height: `${Math.max(6, (d.count / Math.max(1, maxDaily)) * 100)}%`,
-                      background: d.count === 0 ? "rgb(23 21 15 / 0.08)" : "#C08A2E",
+                      background: d.count === 0 ? "rgb(23 21 15 / 0.08)" : "#e0a800",
                     }}
                   />
                 ))}
               </div>
-              <div className="mt-1 flex justify-between font-mono text-[10px] text-ink-soft">
+              <div className="mt-1 flex justify-between font-mono text-[13px] text-ink-soft">
                 <span>{shortDate(summary.windowStart)}</span>
                 <span>{shortDate(summary.windowEnd - 86_400_000)}</span>
               </div>
@@ -543,7 +567,7 @@ export default function ReconConsole() {
           </div>
         </div>
 
-        <p className="mt-4 border-t border-ink/10 pt-2 text-[10px] leading-relaxed text-ink-soft">
+        <p className="mt-4 border-t border-ink/10 pt-2 text-[13px] leading-relaxed text-ink-soft">
           Synthetic data, seeded and reproducible. UPI is priced at zero MDR, card and wallet at MDR + 18% GST,
           netbanking at a flat fee. Settlement is assumed T+1 per merchant batch. No client data is used.
         </p>
