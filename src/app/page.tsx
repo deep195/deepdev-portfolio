@@ -1,11 +1,13 @@
-import TopBar from "@/components/TopBar";
-import Hero from "@/components/Hero";
-import Journey from "@/components/Journey";
-import ManyHands from "@/components/ManyHands";
-import Work from "@/components/Work";
-import Faq from "@/components/Faq";
-import StructuredData from "@/components/StructuredData";
+import Awards from "@/components/Awards";
+import Career from "@/components/Career";
 import Contact from "@/components/Contact";
+import Faq from "@/components/Faq";
+import Hero from "@/components/Hero";
+import LeadWork from "@/components/LeadWork";
+import MoreWork from "@/components/MoreWork";
+import Skills from "@/components/Skills";
+import StructuredData from "@/components/StructuredData";
+import TopBar from "@/components/TopBar";
 
 export default function Home() {
   return (
@@ -14,9 +16,11 @@ export default function Home() {
       <TopBar />
       <main>
         <Hero />
-        <Work />
-        <Journey />
-        <ManyHands />
+        <LeadWork />
+        <Awards />
+        <MoreWork />
+        <Career />
+        <Skills />
         <Faq />
         <Contact />
       </main>

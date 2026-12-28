@@ -1,7 +1,7 @@
 # Deepdev Vyas: product manager portfolio
 
 Portfolio of a product manager working on operations and AI products. The page
-runs in this order: work, career, skills, FAQ, contact. One case study runs as a
+runs in this order: client work, awards, more projects, career, skills, FAQ, contact. One case study runs as a
 live console: settlement reconciliation at `/work/recon`.
 
 Built with **Next.js 15** (App Router), **Tailwind CSS v4**, and **Motion**.
@@ -32,16 +32,16 @@ No environment variables, no API keys, no database. Everything is static.
 | --- | --- |
 | Name, tagline, links, email | `src/data/portfolio.ts` → `profile` |
 | The four career steps (title, org, points, stat) | `src/data/portfolio.ts` → `acts` |
-| Skills and skill groups | `src/data/portfolio.ts` → `skills`, `skillClusters` |
+| Skills and skill groups | `src/data/portfolio.ts` → `skillClusters` |
 | Projects & case studies | `src/data/portfolio.ts` → `projects` |
 | Side builds, teardowns, certifications | `src/data/portfolio.ts` → `sideProjects`, `teardowns`, `certifications` |
-| Archive strip | `src/data/portfolio.ts` → `archive` |
-| How many cards show before "Show more" | `src/components/Work.tsx` → `LEAD_PROJECTS`, `LEAD_SIDE_PROJECTS` |
+| Awards | `src/data/portfolio.ts` → `awards` |
+| Which projects lead, and how many show before "Show more" | `src/components/LeadWork.tsx` → `LEAD_IDS`, `src/components/MoreWork.tsx` → `LEAD_ROWS`, `LEAD_SIDE` |
 | Recon data & matching engine | `src/lib/recon/` (`data.ts`, `engine.ts`) |
 | Recon console UI | `src/components/recon/ReconConsole.tsx` |
 | Recon case-study page | `src/app/work/recon/page.tsx` |
-| Colours, type, paper texture, grain | `src/app/globals.css` (`@theme`) |
-| Character frames & hero stage | `public/deepdev-*.webp`, `public/deepdev-hero-stage.webp` |
+| Colours and type | `src/app/globals.css` (`@theme`) |
+| Character images | `public/deepdev-*.webp` |
 | Quick answers (FAQ, also feeds structured data and `/llms.txt`) | `src/data/portfolio.ts` → `faqs` |
 | Site address used by canonical links, sitemap and share cards | `src/lib/site.ts` |
 | Section order | `src/app/page.tsx` |
@@ -75,26 +75,18 @@ and the matching passes in `src/lib/recon/engine.ts`. Figures in the case-study
 prose are computed from the same `buildRecon()` call, so they stay true when the
 data changes.
 
-## The character
+## The look
 
-The paper-cut character is now exported as illustration frames rather than drawn
-in code: transparent `public/deepdev-student.webp`, `-consultant`, `-engineer` and
-`-pm` for the four career steps, plus `deepdev-hero-stage.webp` for the hero and
-`deepdev-many-hands.webp` for the skills section. `Journey.tsx` swaps the frame
-as the career section scrolls.
+Full-width bands of colour, with each main result drawn: 150 squares for 150
+counties, 21 tiles for 21 episodes, and a bar drawn to scale for the
+reconciliation demo. Colours and type live in the `@theme` block of
+`src/app/globals.css`. Headings use Big Shoulders and text uses Figtree.
 
-To swap in real stop-motion frames later, replace those files with the same
-names and aspect ratios. The layout will not care.
+The squares and tiles fill in once when they scroll into view. With
+`prefers-reduced-motion`, or without JavaScript, they are simply visible.
 
-## How the stop-motion feel works
-
-- All motion uses `steps()` timing, not smooth easing, so things *snap* between
-  held frames like stop motion.
-- The career section is a 300vh scroll container with a sticky stage; scroll
-  progress is split into four steps, and the character pose changes with
-  each one.
-- The paper grain is a fixed `feTurbulence` overlay that re-rolls every 140ms.
-- `prefers-reduced-motion` disables all of it.
+The character is a set of transparent images in `public/deepdev-*.webp`. To
+change one, replace the file and keep its name and proportions.
 
 ## Deploy
 

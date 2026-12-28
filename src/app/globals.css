@@ -1,59 +1,43 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f4eee2;
-  --color-paper-2: #eae1cf;
-  --color-paper-3: #ded3bd;
-  --color-ink: #17150f;
-  --color-ink-soft: #4a453a;
-  --color-flame: #b8431e;
-  --color-ochre: #c08a2e;
-  --color-teal: #2c6a5d;
-  --color-plum: #63456e;
+  --color-paper: #ffffff;
+  --color-paper-2: #e6edfd;
+  --color-paper-3: #cddafa;
+  --color-ink: #08183f;
+  --color-ink-soft: #3d4a70;
+  --color-cobalt: #1553e8;
+  --color-sun: #ffcf33;
+  --color-coral: #ff4f2e;
+  --color-mint: #2ed08c;
+  --color-peach: #ffeddd;
+  --color-flame: #c8330f;
 
-  --font-display: var(--font-nunito), ui-rounded, "Segoe UI", system-ui, sans-serif;
-  --font-sans: var(--font-nunito), ui-rounded, "Segoe UI", system-ui, sans-serif;
-  --font-mono: var(--font-mono-dm), ui-monospace, "SF Mono", Menlo, monospace;
-  --font-accent: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
-
-  --radius-paper: 1.35rem;
-
-  --shadow-hard: 0 5px 0 0 var(--color-ink);
-  --shadow-hard-sm: 0 3px 0 0 var(--color-ink);
-  --shadow-soft: 0 24px 60px -32px rgb(23 21 15 / 0.45);
+  --font-display: var(--font-shoulders), "Arial Narrow", Impact, sans-serif;
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-mono: var(--font-figtree), system-ui, sans-serif;
 }
 
 @layer base {
-  * {
-    -webkit-tap-highlight-color: transparent;
-  }
-
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
   }
 
   body {
-    background-color: var(--color-paper);
+    background: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01", "cv01";
+    font-size: 1.125rem;
+    line-height: 1.5;
     overflow-x: hidden;
-    /* subtle paper tooth */
-    background-image:
-      radial-gradient(120% 80% at 15% 0%, rgb(255 255 255 / 0.55) 0%, transparent 55%),
-      radial-gradient(90% 60% at 90% 100%, rgb(192 138 46 / 0.12) 0%, transparent 60%);
   }
 
   ::selection {
-    background: var(--color-flame);
-    color: var(--color-paper);
+    background: var(--color-sun);
+    color: var(--color-ink);
   }
 
-  h1, h2, h3, h4 {
-    font-family: var(--font-display);
-    font-weight: 800;
-    letter-spacing: -0.03em;
+  h1, h2, h3 {
     text-wrap: balance;
   }
 
@@ -62,159 +46,97 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-flame);
+    outline: 3px solid currentColor;
     outline-offset: 3px;
   }
-}
-
-/* Hero entrance. Moves only, never hides, so the first paint already has the text. */
-@keyframes rise-in {
-  from { transform: translateY(var(--rise-y, 22px)); }
-}
-.rise-in {
-  animation: rise-in 420ms steps(4, end) backwards;
 }
 
 @layer components {
   .wrap {
     width: 100%;
-    max-width: 78rem;
+    max-width: 90rem;
     margin-inline: auto;
-    padding-inline: 1.5rem;
+    padding-inline: 1.25rem;
   }
 
   @media (min-width: 1024px) {
-    .wrap { padding-inline: 2.5rem; }
+    .wrap { padding-inline: 3rem; }
   }
 
-  /* Chunky zine card */
-  .paper-card {
-    position: relative;
-    background: var(--color-paper);
-    border: 1.5px solid color-mix(in oklab, var(--color-ink) 82%, transparent);
-    border-radius: var(--radius-paper);
-    box-shadow: var(--shadow-hard);
+  .head {
+    font-family: var(--font-display);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.005em;
   }
 
-  .mono-label {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    font-weight: 500;
+  .head-lg {
+    font-size: clamp(2.6rem, 4.6vw, 4rem);
   }
 
-  /* Film sprocket strip */
-  .film-strip {
-    background-image: radial-gradient(circle at 50% 50%, var(--color-ink) 0 3.5px, transparent 4px);
-    background-size: 18px 18px;
-    background-repeat: repeat-x;
+  .head-sm {
+    font-size: clamp(1.85rem, 2.6vw, 2.3rem);
+    line-height: 1;
   }
 
-  .btn-hard {
+  .figure {
+    font-family: var(--font-display);
+    font-weight: 900;
+    line-height: 0.86;
+  }
+
+  .btn {
     display: inline-flex;
+    min-height: 3rem;
     align-items: center;
-    gap: 0.55rem;
-    border: 1.5px solid var(--color-ink);
-    border-radius: 999px;
+    border-radius: 0.5rem;
     background: var(--color-ink);
-    color: var(--color-paper);
-    padding: 0.7rem 1.3rem;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    box-shadow: var(--shadow-hard-sm);
-    transition: transform 140ms steps(2, end), box-shadow 140ms steps(2, end), background-color 140ms linear;
+    color: #fff;
+    padding: 0.6rem 1.3rem;
+    font-weight: 700;
+    white-space: nowrap;
   }
 
-  .btn-hard:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 0 0 var(--color-flame);
+  .btn:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
   }
 
-  .btn-hard:active {
-    transform: translateY(2px);
-    box-shadow: 0 1px 0 0 var(--color-ink);
-  }
-
-  .btn-ghost {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    border: 1.5px solid color-mix(in oklab, var(--color-ink) 30%, transparent);
-    border-radius: 999px;
-    background: transparent;
+  .btn-white {
+    background: #fff;
     color: var(--color-ink);
-    padding: 0.7rem 1.3rem;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    transition: border-color 140ms linear, background-color 140ms linear;
   }
 
-  .btn-ghost:hover {
-    border-color: var(--color-ink);
-    background: color-mix(in oklab, var(--color-ink) 5%, transparent);
+  .btn-line {
+    background: transparent;
+    color: inherit;
+    box-shadow: inset 0 0 0 2px currentColor;
   }
 
-  .accent {
-    font-family: var(--font-accent);
-    font-style: italic;
-    font-weight: 500;
-    letter-spacing: -0.015em;
+  .link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.4em;
   }
-}
 
-@layer utilities {
-
-  .dashed-ink {
-    background-image: repeating-linear-gradient(
-      to right,
-      color-mix(in oklab, var(--color-ink) 45%, transparent) 0 6px,
-      transparent 6px 12px
-    );
-    height: 1.5px;
+  .link:hover {
+    text-decoration-thickness: 5px;
   }
 }
 
-/* ── Stop-motion keyframes: everything snaps, nothing glides ───── */
-
-@keyframes sm-bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
+/* Drawn results fill in once when they scroll into view. */
+.tiles > i {
+  transition: opacity 200ms linear;
+  transition-delay: calc(var(--i) * var(--step, 8ms));
 }
 
-@keyframes sm-flicker {
-  0% { opacity: 0.26; }
-  20% { opacity: 0.3; }
-  40% { opacity: 0.24; }
-  60% { opacity: 0.31; }
-  80% { opacity: 0.25; }
-  100% { opacity: 0.28; }
-}
-
-.anim-bob { animation: sm-bob 2.4s steps(4, end) infinite; }
-.anim-flicker { animation: sm-flicker 0.9s steps(6, end) infinite; }
-
-/* Grain + vignette overlay */
-.grain-layer {
-  pointer-events: none;
-  position: fixed;
-  inset: -60px;
-  z-index: 60;
-  opacity: 0.22;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
-}
-
-.vignette-layer {
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: 55;
-  background: radial-gradient(115% 85% at 50% 45%, transparent 55%, rgb(23 21 15 / 0.1) 100%);
+.tiles[data-waiting] > i {
+  opacity: 0.12;
+  transition: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -222,8 +144,8 @@
   *::before,
   *::after {
     animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
     scroll-behavior: auto !important;
   }
 }

@@ -8,9 +8,6 @@
 const email = "deepdevvyas@gmail.com";
 const linkedin = "https://www.linkedin.com/in/deepdev-vyas/";
 
-/** Free live-screenshot service, the same one already used in the Notion portfolio's own project previews. */
-const shot = (url: string, wait = 4) => `https://image.thum.io/get/width/1280/wait/${wait}/${url}`;
-
 export const profile = {
   name: "Deepdev Vyas",
   role: "Product Manager",
@@ -67,7 +64,6 @@ export type Act = {
   points: string[];
   stat: { value: string; label: string };
   pose: Pose;
-  tint: string; // css color used for the scene wash
 };
 
 export const acts: Act[] = [
@@ -85,7 +81,6 @@ export const acts: Act[] = [
     ],
     stat: { value: "8.57", label: "CGPA, out of 10" },
     pose: "student",
-    tint: "#C08A2E",
   },
   {
     id: "act-2",
@@ -102,7 +97,6 @@ export const acts: Act[] = [
     ],
     stat: { value: "7", label: "web product launches" },
     pose: "consultant",
-    tint: "#2C6A5D",
   },
   {
     id: "act-3",
@@ -119,7 +113,6 @@ export const acts: Act[] = [
     ],
     stat: { value: "Top 100", label: "teardown decks, The Product Folks" },
     pose: "engineer",
-    tint: "#63456E",
   },
   {
     id: "act-4",
@@ -136,29 +129,7 @@ export const acts: Act[] = [
     ],
     stat: { value: "21", label: "client engagements and phases" },
     pose: "pm",
-    tint: "#C94C24",
   },
-];
-
-export type Skill = {
-  label: string;
-  cluster: "Product" | "AI & Systems" | "Data" | "Delivery";
-  angle: number; // 0 = straight up, -ve = left
-  length: number; // arm length in svg units
-};
-
-/** Ten arms. Angles fan behind the body, roughly 200° of arc. */
-export const skills: Skill[] = [
-  { label: "Strategy", cluster: "Product", angle: -92, length: 196 },
-  { label: "Discovery", cluster: "Product", angle: -71, length: 224 },
-  { label: "RICE", cluster: "Product", angle: -50, length: 206 },
-  { label: "RAG", cluster: "AI & Systems", angle: -29, length: 232 },
-  { label: "LLM Eval", cluster: "AI & Systems", angle: -9, length: 214 },
-  { label: "Prompt Eng", cluster: "AI & Systems", angle: 11, length: 226 },
-  { label: "SQL", cluster: "Data", angle: 31, length: 210 },
-  { label: "Guardrails", cluster: "AI & Systems", angle: 52, length: 228 },
-  { label: "PRDs", cluster: "Delivery", angle: 72, length: 202 },
-  { label: "Stakeholders", cluster: "Delivery", angle: 92, length: 190 },
 ];
 
 export const skillClusters = [
@@ -182,7 +153,6 @@ export const skillClusters = [
 
 export type Project = {
   id: string;
-  index: string;
   title: string;
   subtitle: string;
   org: string;
@@ -195,19 +165,17 @@ export type Project = {
   differently?: string;
   /** Public write-up of client work, e.g. the studio case study. */
   caseUrl?: string;
-  featured?: boolean;
   githubUrl?: string;
   liveUrl?: string;
+  image?: { src: string; alt: string };
   /** Internal route, e.g. a live console built into this site. */
   href?: string;
-  thumbnail?: string;
 };
 
 export const projects: Project[] = [
   {
     id: "travel-ops",
-    index: "01",
-    title: "Five Systems, One Place to Look",
+    title: "Five systems, one place to look",
     subtitle: "Travel operations platform for a US luxury travel agency",
     org: "BeGig · Travel client",
     year: "2026",
@@ -248,12 +216,10 @@ export const projects: Project[] = [
       },
     ],
     caseUrl: "https://www.begigstudio.com/case-studies/luxury-travel-operations-platform",
-    featured: true,
   },
   {
     id: "property-data",
-    index: "02",
-    title: "From 4 Counties to 150+",
+    title: "From 4 counties to 150+",
     subtitle: "Commercial property data platform for a US property-tax firm",
     org: "BeGig · Property-tax client",
     year: "2026",
@@ -291,8 +257,7 @@ export const projects: Project[] = [
   },
   {
     id: "podcast-pipeline",
-    index: "03",
-    title: "21 of 21 Episodes Confirmed Live",
+    title: "21 of 21 episodes confirmed live",
     subtitle: "Release checks for an AI podcast pipeline",
     org: "BeGig · Media client",
     year: "2026",
@@ -330,8 +295,7 @@ export const projects: Project[] = [
   },
   {
     id: "recon-console",
-    index: "04",
-    title: "The 0.4% That Never Reconciles",
+    title: "The 0.4% that never reconciles",
     subtitle: "Settlement reconciliation console",
     org: "Personal · Self-initiated",
     year: "2026",
@@ -373,13 +337,11 @@ export const projects: Project[] = [
     ],
     differently:
       "Treat late or partial settlement files as a first-class failure mode, and put the journal posting behind an approval gate instead of stopping at the ops queue.",
-    featured: true,
     href: "/work/recon",
   },
   {
     id: "rag-evals",
-    index: "05",
-    title: "Testing a Chatbot's Guardrails",
+    title: "Testing a chatbot's guardrails",
     subtitle: "RAG chatbot with persona-based evals",
     org: "Personal · Self-initiated",
     year: "2026",
@@ -416,12 +378,10 @@ export const projects: Project[] = [
     ],
     githubUrl: "https://github.com/deep195/chatbot",
     liveUrl: "https://weight-of-bridges.vercel.app",
-    thumbnail: shot("https://weight-of-bridges.vercel.app/"),
   },
   {
     id: "saathi-credit",
-    index: "06",
-    title: "A Loan Application That Asks for Consent First",
+    title: "A loan application that asks for consent first",
     subtitle: "Lending product design for India's new-to-credit borrowers",
     org: "Personal · Solo PM + designer",
     year: "2026",
@@ -464,12 +424,10 @@ export const projects: Project[] = [
     differently:
       "Check the compliance table with an RBI-licensed Account Aggregator before finalising the architecture.",
     liveUrl: "https://saathi-credit.vercel.app",
-    thumbnail: shot("https://saathi-credit.vercel.app/", 5),
   },
   {
     id: "email-to-payment",
-    index: "07",
-    title: "From Inbox to Invoice Check",
+    title: "From inbox to invoice check",
     subtitle: "Email-to-payment automation for a European window maker",
     org: "BeGig · Manufacturing client",
     year: "2026",
@@ -493,8 +451,7 @@ export const projects: Project[] = [
   },
   {
     id: "realtor-leads",
-    index: "08",
-    title: "Every Lead in One Pipeline",
+    title: "Every lead in one pipeline",
     subtitle: "AI voice intake and lead routing in GoHighLevel",
     org: "BeGig · Real estate client",
     year: "2026",
@@ -522,8 +479,7 @@ export const projects: Project[] = [
   },
   {
     id: "hotel-onboarding",
-    index: "09",
-    title: "One Journey, Many Countries",
+    title: "One journey, many countries",
     subtitle: "Onboarding for a global hospitality brand's hotels",
     org: "Adobe · Hospitality client",
     year: "2022–25",
@@ -532,7 +488,6 @@ export const projects: Project[] = [
     headline:
       "Hotels in different countries need different ID documents, such as Aadhaar in India. We kept one core journey for everyone, and I used the data to find where people quit.",
     metrics: [],
-    featured: true,
     caseStudy: [
       {
         step: "Problem",
@@ -556,7 +511,6 @@ export const projects: Project[] = [
   },
   {
     id: "your-usual",
-    index: "10",
     title: "Your Usual",
     subtitle: "Dish memory for a dining app",
     org: "Personal · Self-initiated",
@@ -584,11 +538,9 @@ export const projects: Project[] = [
       },
     ],
     liveUrl: "https://your-usual.vercel.app",
-    thumbnail: shot("https://your-usual.vercel.app/", 5),
   },
   {
     id: "google-journeys",
-    index: "11",
     title: "Google Journeys",
     subtitle: "Group driving concept for Google Maps",
     org: "Personal · Solo PM + designer",
@@ -632,7 +584,7 @@ export const projects: Project[] = [
     differently:
       "Test the invite screen with real groups first. The riskiest guess is that people will share their location with a group, not only with one close person.",
     liveUrl: "https://journeys-concept.vercel.app/",
-    thumbnail: "/google-journeys.png",
+    image: { src: "/google-journeys.png", alt: "Google Journeys concept: four cars on one map with a shared arrival time" },
   },
 ];
 
@@ -645,7 +597,6 @@ export type SideProject = {
   stack: string[];
   githubUrl?: string;
   liveUrl?: string;
-  thumbnail?: string;
 };
 
 export const sideProjects: SideProject[] = [
@@ -661,7 +612,6 @@ export const sideProjects: SideProject[] = [
     ],
     stack: ["React Native (Expo)", "Neon Postgres", "Voice input", "Vercel"],
     liveUrl: "https://cook-of-the-house.vercel.app",
-    thumbnail: shot("https://cook-of-the-house.vercel.app/", 8),
   },
   {
     id: "gwalior-sawari",
@@ -675,7 +625,6 @@ export const sideProjects: SideProject[] = [
     ],
     stack: ["Next.js", "TypeScript", "Maps", "Hindi + English"],
     liveUrl: "https://gwalior-sawari.vercel.app",
-    thumbnail: shot("https://gwalior-sawari.vercel.app/", 6),
   },
   {
     id: "chukta",
@@ -689,7 +638,6 @@ export const sideProjects: SideProject[] = [
     ],
     stack: ["Web app", "Vercel"],
     liveUrl: "https://chukta-trips.vercel.app",
-    thumbnail: shot("https://chukta-trips.vercel.app/", 6),
   },
   {
     id: "skillaxy",
@@ -703,7 +651,6 @@ export const sideProjects: SideProject[] = [
     ],
     stack: ["React", "TypeScript", "Supabase", "Python", "O*NET data"],
     liveUrl: "https://galaxy-zeta-brown.vercel.app",
-    thumbnail: shot("https://galaxy-zeta-brown.vercel.app/", 8),
   },
   {
     id: "oauth-setup-guides",
@@ -718,7 +665,6 @@ export const sideProjects: SideProject[] = [
     stack: ["Next.js", "TypeScript", "Readability", "DuckDuckGo search"],
     githubUrl: "https://github.com/deep195/oauth-setup-guides",
     liveUrl: "https://oauth-setup-guides-one.vercel.app",
-    thumbnail: shot("https://oauth-setup-guides-one.vercel.app/"),
   },
   {
     id: "voice-agent",
@@ -745,7 +691,6 @@ export const sideProjects: SideProject[] = [
     ],
     stack: ["Next.js", "Supabase", "Slack API", "WhatsApp Cloud API"],
     liveUrl: "https://slack-relay-inky.vercel.app",
-    thumbnail: shot("https://slack-relay-inky.vercel.app/"),
   },
   {
     id: "fridge-chef",
@@ -758,7 +703,6 @@ export const sideProjects: SideProject[] = [
     ],
     stack: ["Lovable", "AI recipe ranking"],
     liveUrl: "https://fridge-chef-ai-05.lovable.app",
-    thumbnail: shot("https://fridge-chef-ai-05.lovable.app/", 5),
   },
 ];
 
@@ -777,7 +721,7 @@ export type Teardown = {
 export const teardowns: Teardown[] = [
   {
     name: "TrendTreasure × Onboarding",
-    category: "Teardown · featured",
+    category: "Teardown, Top 100",
     problem:
       "A personalised onboarding flow for one retail platform serving three different audiences at once: logistics partners (B2B), shoppers (B2C), and store owners (B2B & B2C). UX by Simran Vazirani.",
     timeToComplete: "2 weeks",
@@ -825,10 +769,28 @@ export const teardowns: Teardown[] = [
   },
 ];
 
-export const archive = [
-  { title: "GenAI internal tooling", detail: "Team of the Quarter, Nov 2024", org: "Adobe" },
-  { title: "Insurjo 2024: AI insurance concept", detail: "3rd place, 48-hour hackathon", org: "Product Folks × Descope" },
-  { title: "Product teardown decks", detail: "Top 100, featured", org: "The Product Folks" },
+export const awards = [
+  {
+    title: "3rd place",
+    name: "Product Folks × Descope hackathon",
+    detail: "48 hours, March 2024. Insurjo, an AI insurance concept.",
+    action: "See the certificate",
+    href: "https://drive.google.com/file/d/1Mq5hQF6aQkkp5v2Jc0Z8MLoTk0Q83Nha/view",
+  },
+  {
+    title: "Top 100",
+    name: "Product teardown decks",
+    detail: "Picked by The Product Folks.",
+    action: "See the deck",
+    href: "https://www.theproductfolks.com/teardown-winners/simran-vazirani-deepdev-vyas",
+  },
+  {
+    title: "Team of the Quarter",
+    name: "GenAI adoption at Adobe",
+    detail: "My team's award, November 2024.",
+    action: "See the award",
+    href: "https://drive.google.com/file/d/1hvzkDQOVdJUMZFkjAhSz_StAhpzq081Z/view",
+  },
 ];
 
 export const certifications = [
@@ -840,7 +802,8 @@ export const certifications = [
 
 export const nav = [
   { label: "Work", href: "#work" },
-  { label: "Career", href: "#reel" },
-  { label: "Skills", href: "#hands" },
+  { label: "Awards", href: "#awards" },
+  { label: "Career", href: "#career" },
+  { label: "Skills", href: "#skills" },
   { label: "Contact", href: "#contact" },
 ];

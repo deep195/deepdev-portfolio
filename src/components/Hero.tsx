@@ -1,95 +1,36 @@
-"use client";
-
-import Rise from "./Rise";
 import { profile } from "@/data/portfolio";
-
-const proof = [
-  { value: "52,000+", label: "travel bookings linked in one place", href: "#travel-ops" },
-  { value: "4 to 150+", label: "counties covered in four months", href: "#property-data" },
-  { value: "21", label: "client engagements and phases at BeGig", href: "#work" },
-];
 
 export default function Hero() {
   return (
-    <section id="top" className="relative flex min-h-[100svh] flex-col overflow-hidden pt-16">
-      {/* stage markings */}
-      <div className="pointer-events-none absolute inset-0" aria-hidden>
-        <div className="absolute left-1/2 top-0 hidden h-full w-px bg-ink/6 lg:block" />
-        <div className="absolute left-0 top-[68%] h-px w-full bg-ink/6" />
-        <div className="absolute right-6 top-24 hidden h-4 w-4 rounded-tr-lg border-r border-t border-ink/30 lg:block" />
-        <div className="absolute left-6 top-24 hidden h-4 w-4 rounded-tl-lg border-l border-t border-ink/30 lg:block" />
-      </div>
-
-      <div className="wrap relative grid flex-1 items-center gap-12 py-12 lg:grid-cols-[1.06fr_0.94fr] lg:gap-8 lg:py-16">
-        {/* ── copy ─────────────────────────────────── */}
-        <div className="max-w-2xl">
-          <Rise inView={false} delay={0.18}>
-            <h1 className="font-display text-[clamp(3.4rem,9vw,6.6rem)] font-extrabold leading-[0.86] tracking-[-0.045em]">
-              Deepdev
-              <span className="accent block font-medium text-flame">Vyas</span>
-            </h1>
-          </Rise>
-
-          <Rise inView={false} delay={0.26}>
-            <div className="mt-6 flex items-center gap-3">
-              <span className="h-px w-10 bg-ink" />
-              <p className="mono-label text-ink-soft">
-                Product Manager · <span className="text-ink">{profile.discipline}</span>
-              </p>
-            </div>
-          </Rise>
-
-          <Rise inView={false} delay={0.34}>
-            <p className="mt-6 max-w-lg font-display text-[clamp(1.35rem,2.4vw,1.75rem)] leading-snug">
-              {profile.tagline}
-            </p>
-          </Rise>
-
-          <Rise inView={false} delay={0.42}>
-            <p className="mt-4 max-w-md text-[15px] leading-relaxed text-ink-soft">{profile.subline}</p>
-          </Rise>
-
-          <Rise inView={false} delay={0.5}>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a href="#work" className="btn-hard">
-                See the work
-              </a>
-              <a href="/Deepdev_Vyas_PM_Resume.pdf" className="btn-ghost">
-                Résumé (PDF)
-              </a>
-            </div>
-          </Rise>
-
-          <Rise inView={false} delay={0.58}>
-            <ul className="mt-10 grid max-w-xl grid-cols-1 gap-4 border-t border-ink/15 pt-5 sm:grid-cols-3">
-              {proof.map((item) => (
-                <li key={item.label}>
-                  <a href={item.href} className="group block">
-                    <span className="block font-display text-2xl font-extrabold leading-none">{item.value}</span>
-                    <span className="mt-1.5 block text-sm leading-snug text-ink-soft underline decoration-ink/25 underline-offset-4 group-hover:decoration-ink">
-                      {item.label}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </Rise>
-        </div>
-
-        {/* ── the stage ────────────────────────────── */}
-        <Rise inView={false} delay={0.3} y={30} className="relative">
-          <div className="relative mx-auto w-full max-w-[460px] rotate-[1deg]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/deepdev-hero-stage.webp"
-              fetchPriority="high"
-              alt="Deepdev Vyas, illustrated, speaking into a microphone, surrounded by labels for the tools he works with: RAG, LLMs, Voice Agents, n8n, Automation, Integrations, Stakeholders, MVPs, Delivery, Discovery, Strategy, and PRD. A tag reads Now, BeGig."
-              className="h-auto w-full drop-shadow-[0_18px_40px_-16px_rgba(23,21,15,0.35)]"
-            />
+    <section id="top" className="overflow-hidden bg-cobalt pt-16 text-white">
+      <div className="wrap relative flex min-h-[calc(100svh-4rem)] flex-col pb-10 lg:max-h-[60rem] lg:min-h-[40rem]">
+        <h1 className="figure pt-5 text-[clamp(4.5rem,25.5vw,9.5rem)] leading-[0.84] md:text-[min(18.4vw,31svh,19rem)]">
+          Deepdev
+          <br />
+          Vyas
+        </h1>
+        <div className="relative z-10 mt-10 max-w-xl md:mt-[min(4.6vw,4.5rem)]">
+          <p className="text-xl font-medium leading-snug md:text-2xl">
+            Product manager for operations and AI products. {profile.tagline}
+          </p>
+          <p className="mt-3 max-w-lg">At BeGig since March 2026, after three years at Adobe.</p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <a href="#work" className="btn btn-white">
+              See the work
+            </a>
+            <a href={`mailto:${profile.email}`} className="btn btn-line">
+              Email me
+            </a>
           </div>
-        </Rise>
+        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/deepdev-pm.webp"
+          fetchPriority="high"
+          alt="Illustration of Deepdev Vyas holding a clipboard"
+          className="-mb-14 ml-auto mt-4 h-[21rem] w-auto md:absolute md:-bottom-3 md:right-8 md:mb-0 md:h-[min(74%,40rem)] lg:right-14"
+        />
       </div>
-
     </section>
   );
 }

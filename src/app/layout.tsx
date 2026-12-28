@@ -1,29 +1,19 @@
 import type { Metadata } from "next";
-import { Fraunces, Nunito, DM_Mono } from "next/font/google";
+import { Big_Shoulders, Figtree } from "next/font/google";
 import "./globals.css";
-import Grain from "@/components/Grain";
 import Providers from "@/components/Providers";
 import { SITE_URL } from "@/lib/site";
 
-const nunito = Nunito({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--font-nunito",
+const shoulders = Big_Shoulders({
+  subsets: ["latin", "latin-ext"],
+  weight: "900",
+  variable: "--font-shoulders",
   display: "swap",
 });
 
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  style: ["italic"],
-  axes: ["SOFT", "WONK"],
-  variable: "--font-fraunces",
-  display: "swap",
-});
-
-const mono = DM_Mono({
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
-  variable: "--font-mono-dm",
+const figtree = Figtree({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-figtree",
   display: "swap",
 });
 
@@ -49,20 +39,18 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${nunito.variable} ${fraunces.variable} ${mono.variable}`}>
+    <html lang="en" className={`${shoulders.variable} ${figtree.variable}`}>
       <body>
         <noscript>
           <style>{`[style*="opacity:0"]{opacity:1!important;transform:none!important}[data-case]{height:auto!important}`}</style>
         </noscript>
         <a
           href="#top"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:border focus:border-ink focus:bg-paper focus:px-3 focus:py-2 focus:font-mono focus:text-xs"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:bg-paper focus:px-4 focus:py-3 focus:font-bold focus:text-ink"
         >
           Skip to content
         </a>
         <Providers>{children}</Providers>
-        <div className="vignette-layer" aria-hidden />
-        <Grain />
       </body>
     </html>
   );
