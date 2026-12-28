@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
+import { projectPath, projects, updated } from "@/data/portfolio";
 import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: SITE_URL }, { url: `${SITE_URL}/work/recon` }];
+  const paths = projects.map(projectPath).filter((path) => path !== undefined);
+  return ["", ...paths].map((path) => ({ url: SITE_URL + path, lastModified: updated }));
 }

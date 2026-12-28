@@ -2,7 +2,8 @@
 
 Portfolio of a product manager working on operations and AI products. The page
 runs in this order: introduction, seven projects, results, awards, more work, career, contact. One case study runs as a
-live console: settlement reconciliation at `/work/recon`.
+live console: settlement reconciliation at `/work/recon`. The other six main
+projects also have their own pages at `/work/<id>`.
 
 Built with **Next.js 15** (App Router) and **Tailwind CSS v4**.
 
@@ -48,6 +49,8 @@ No environment variables, no API keys, no database. Everything is static.
 | Colours and type | `src/app/globals.css` (`@theme`), homepage layout in `src/app/home.css` |
 | Character images | `public/deepdev-*.webp` |
 | Quick answers (FAQ, also feeds structured data and `/llms.txt`) | `src/data/portfolio.ts` → `faqs` |
+| A project's own page: its title and search description | `src/data/portfolio.ts` → `page` on a project |
+| The date search engines see as last updated | `src/data/portfolio.ts` → `updated` |
 | Site address used by canonical links, sitemap and share cards | `src/lib/site.ts` |
 | Section order | `src/app/page.tsx` |
 
