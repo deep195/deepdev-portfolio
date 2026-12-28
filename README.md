@@ -87,6 +87,9 @@ both under the SIL Open Font Licence. The header shows how far through each
 section a visitor is, and the project list shows which of the seven they are on.
 Cards drift and pictures grow as you scroll; with reduced motion nothing moves.
 
+The paper hills and grain behind the green areas are small files in
+`public/paper/`, applied at the end of `src/app/home.css`.
+
 Icons are the free Streamline Freehand set (CC BY 4.0). The credit link in the
 footer has to stay while they are used.
 

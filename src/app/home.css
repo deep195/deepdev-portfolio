@@ -470,10 +470,10 @@
       transform-origin: 50% 60%;
     }
     .sun {
-      background: var(--color-green) !important;
+      background: var(--color-green);
     }
     .ink {
-      background: var(--color-forest) !important;
+      background: var(--color-forest);
       color: #fff;
     }
     .caption {
@@ -1418,6 +1418,71 @@
       .scene img,
       .scene > div {
         translate: 0 0;
+      }
+    }
+
+    /* Paper: layered hills (public/paper) with a light grain on top, always behind the content. */
+    #top,
+    #contact,
+    .film,
+    .awards li,
+    .results .sun,
+    .results .ink,
+    .picture.sun,
+    .picture.ink {
+      --paper: url(/paper/card.svg);
+      position: relative;
+      isolation: isolate;
+    }
+    #top {
+      --paper: url(/paper/hero.svg);
+    }
+    #contact {
+      --paper: url(/paper/contact.svg);
+    }
+    .film {
+      --paper: url(/paper/film.svg);
+    }
+    .results .sun,
+    .picture.sun {
+      background: var(--color-green);
+    }
+    .results .ink,
+    .picture.ink {
+      background: var(--color-forest);
+    }
+    .picture.ink .caption {
+      color: var(--color-paper-3);
+    }
+    .results .ink,
+    .picture.ink {
+      --paper: url(/paper/card-dark.svg);
+    }
+    #top::before,
+    #contact::before,
+    .film::before,
+    .awards li::before,
+    .results .sun::before,
+    .results .ink::before,
+    .picture.sun::before,
+    .picture.ink::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      background:
+        url(/paper/grain.png) 0 0 / 200px,
+        var(--paper) center / 100% 100% no-repeat;
+      pointer-events: none;
+    }
+    /* On phones the first screen is tall, so the hills start behind the drawing and the last one runs on below. */
+    @media (max-width: 820px) {
+      #top::before {
+        background:
+          url(/paper/grain.png) 0 0 / 200px,
+          var(--paper) 0 90px / 100% 680px no-repeat,
+          linear-gradient(#92d8a5, #92d8a5) 0 760px no-repeat;
       }
     }
   }
