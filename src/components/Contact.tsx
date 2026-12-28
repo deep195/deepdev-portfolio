@@ -12,7 +12,7 @@ export default function Contact() {
           I&apos;m open to roles in Bangalore or anywhere in India, on operations or AI products. Email me the role, or
           the problem you&apos;re stuck on.
         </p>
-        <a href={`mailto:${profile.email}`} className="link mt-4 text-[clamp(1.25rem,2.4vw,1.75rem)] !font-semibold">
+        <a href={`mailto:${profile.email}`} className="link mt-4 [overflow-wrap:anywhere] text-[clamp(1.25rem,2.4vw,1.75rem)] !font-semibold">
           {profile.email}
         </a>
         <div className="mt-5 flex flex-wrap gap-3">

@@ -7,7 +7,7 @@ export default function Hero() {
       className="tile grid !pb-0 lg:min-h-[min(40rem,calc(100svh-5.5rem))] lg:grid-cols-[1.35fr_1fr] lg:items-end"
     >
       <div className="self-center lg:pb-10">
-        <h1 className="figure text-[clamp(3.25rem,7.4vw,6.5rem)]">{profile.name}</h1>
+        <h1 className="figure text-[clamp(min(3.25rem,15vw),7.4vw,6.5rem)]">{profile.name}</h1>
         <p className="mt-5 max-w-[21em] text-[clamp(1.25rem,2vw,1.625rem)] leading-[1.28] tracking-[-0.018em]">
           Product manager for operations and AI products. At BeGig since March 2026, after three years at Adobe.
         </p>

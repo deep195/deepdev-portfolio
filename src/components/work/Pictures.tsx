@@ -28,6 +28,8 @@ const SYSTEMS = [
   [48, 28, 34],
 ];
 
+const flow = (x: number) => `M${x} 96C${x} 210 450 170 450 270`;
+
 export function FiveSystems() {
   return (
     <svg viewBox="92 0 716 400" role="img" aria-label="Five separate systems joining into one place" className="w-full">
@@ -35,7 +37,8 @@ export function FiveSystems() {
         const x = 150 + i * 150;
         return (
           <g key={x}>
-            <path d={`M${x} 96C${x} 210 450 170 450 270`} fill="none" stroke="#c4c4c9" strokeWidth="3" />
+            <path className="flow-line" d={flow(x)} pathLength={1} fill="none" stroke="#c4c4c9" strokeWidth="3" style={{ animationDelay: `${i * 90}ms` }} />
+            <path className="flow-pulse" d={flow(x)} pathLength={1} fill="none" stroke="#ffb921" strokeWidth="7" strokeLinecap="round" style={{ animationDelay: `${250 + i * 90}ms` }} />
             <rect x={x - 46} y="10" width="92" height="92" rx="22" fill="#fff" stroke="#d2d2d7" strokeWidth="2" />
             {widths.map((w, n) => (
               <rect key={n} x={x - 24} y={34 + n * 18} width={w} height="8" rx="4" fill={n ? "#dcdce0" : "#b8b8be"} />
@@ -43,7 +46,7 @@ export function FiveSystems() {
           </g>
         );
       })}
-      <rect x="250" y="262" width="400" height="126" rx="30" fill="#1d1d1f" />
+      <rect className="flow-end" x="250" y="262" width="400" height="126" rx="30" fill="#1d1d1f" />
       <text x="450" y="322" textAnchor="middle" fill="#fff" fontSize="38" fontWeight="600" letterSpacing="-1">
         52,000+ bookings
       </text>
@@ -63,7 +66,11 @@ export function Counties() {
         className="grid grid-cols-[repeat(15,1fr)] gap-[clamp(3px,0.6vw,8px)]"
       >
         {times(COUNTIES).map((i) => (
-          <i key={i} className={`aspect-square rounded-[22%] ${i < PILOT_COUNTIES ? "bg-marigold" : "bg-ink"}`} />
+          <i
+            key={i}
+            className={`aspect-square rounded-[22%] ${i < PILOT_COUNTIES ? "bg-marigold" : "county bg-ink"}`}
+            style={i < PILOT_COUNTIES ? undefined : { animationDelay: `${300 + i * 9}ms` }}
+          />
         ))}
       </div>
       <Caption>Yellow: the {PILOT_COUNTIES} pilot counties. Black: added in four months.</Caption>

@@ -22,9 +22,11 @@ export default function Awards() {
       </ul>
       <div className="tile">
         <h2 className="head head-lg">Certifications</h2>
-        <ul className="mt-7 grid gap-x-7 gap-y-3 text-lg font-medium leading-snug sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-8 grid gap-x-7 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
           {certifications.map((c) => (
-            <li key={c}>{c}</li>
+            <li key={c} className="head text-balance text-[1.5rem] !leading-[1.18]">
+              {c}
+            </li>
           ))}
         </ul>
       </div>

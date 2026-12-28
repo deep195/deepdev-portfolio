@@ -1,5 +1,6 @@
 import { projects, sideProjects, teardowns, type Project } from "@/data/portfolio";
 import { PICTURED } from "./Work";
+import Unbroken from "./Unbroken";
 import CaseStudy from "./work/CaseStudy";
 import Details from "./work/Details";
 import Numbers from "./work/Numbers";
@@ -9,8 +10,10 @@ function MoreProject({ project }: { project: Project }) {
   return (
     <article id={project.id} className="tile flex flex-col items-start">
       <h3 className="head head-md">{project.title}</h3>
-      <p className="mt-2 text-ink-soft">{project.subtitle}</p>
-      <div className="mb-7 mt-auto pt-6">
+      <p className="mt-2 text-ink-soft">
+        <Unbroken text={project.subtitle} />
+      </p>
+      <div className="mb-auto pb-7 pt-6">
         {metric ? (
           <p>
             <span className="figure block text-[clamp(3.25rem,7vw,6rem)]">{metric.value}</span>
@@ -45,7 +48,9 @@ export default function MoreWork() {
           {sideProjects.map((p) => (
             <li key={p.id} id={p.id} className="flex flex-col items-start">
               <h3 className="head head-sm">{p.title}</h3>
-              <p className="mb-1 mt-1.5 text-ink-soft">{p.tagline}.</p>
+              <p className="mb-1 mt-1.5 text-ink-soft">
+                <Unbroken text={`${p.tagline}.`} />
+              </p>
               <div className="mt-auto flex flex-wrap gap-x-5">
                 {p.liveUrl && (
                   <a href={p.liveUrl} target="_blank" rel="noreferrer" className="link" aria-label={`Open it: ${p.title}`}>
