@@ -1,10 +1,8 @@
-# Deepdev Vyas — a PM portfolio in four acts
+# Deepdev Vyas: product manager portfolio
 
-A stop-motion-flavoured portfolio for a fintech & AI product manager. Paper-cut
-character, a scroll-driven career reel (student → engineer → consultant → PM),
-a many-armed skills section, six case studies, side builds with public code,
-and one case study that runs as a live console instead of a mockup:
-settlement reconciliation at `/work/recon`.
+Portfolio of a product manager working on operations and AI products. The page
+runs in this order: work, career, skills, FAQ, contact. One case study runs as a
+live console: settlement reconciliation at `/work/recon`.
 
 Built with **Next.js 15** (App Router), **Tailwind CSS v4**, and **Motion**.
 
@@ -38,6 +36,7 @@ No environment variables, no API keys, no database — everything is static.
 | Projects & case studies | `src/data/portfolio.ts` → `projects` |
 | Side builds, teardowns, certifications | `src/data/portfolio.ts` → `sideProjects`, `teardowns`, `certifications` |
 | Archive strip | `src/data/portfolio.ts` → `archive` |
+| How many cards show before "Show more" | `src/components/Work.tsx` → `LEAD_PROJECTS`, `LEAD_SIDE_PROJECTS` |
 | Recon data & matching engine | `src/lib/recon/` (`data.ts`, `engine.ts`) |
 | Recon console UI | `src/components/recon/ReconConsole.tsx` |
 | Recon case-study page | `src/app/work/recon/page.tsx` |
@@ -92,7 +91,7 @@ names and aspect ratios. The layout will not care.
 
 - All motion uses `steps()` timing, not smooth easing, so things *snap* between
   held frames like a shot-on-twos animation.
-- The career reel is a 380vh scroll container with a sticky stage; scroll
+- The career reel is a 300vh scroll container with a sticky stage; scroll
   progress is quantised into four acts, and the character pose swaps on the
   cut.
 - The film grain is a fixed `feTurbulence` overlay that re-rolls every 140ms.
@@ -104,6 +103,5 @@ Vercel is the path of least resistance: import the repo, no env vars needed.
 
 ## Still to fill in
 
-- Company dates for the Adobe → Begig stretch are placeholders.
 - The recon console is a self-initiated case with synthetic data; the case-study
   page says so, and should keep saying so.

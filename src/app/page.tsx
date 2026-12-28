@@ -1,7 +1,6 @@
 import TopBar from "@/components/TopBar";
 import Hero from "@/components/Hero";
 import Journey from "@/components/Journey";
-import Method from "@/components/Method";
 import ManyHands from "@/components/ManyHands";
 import Work from "@/components/Work";
 import Faq from "@/components/Faq";
@@ -15,10 +14,9 @@ export default function Home() {
       <TopBar />
       <main>
         <Hero />
-        <Journey />
-        <Method />
-        <ManyHands />
         <Work />
+        <Journey />
+        <ManyHands />
         <Faq />
         <Contact />
       </main>

@@ -6,10 +6,9 @@ export default function Faq() {
     <section id="faq" className="relative border-t border-ink/15 bg-paper-2/40 py-16 lg:py-24">
       <div className="wrap grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-14">
         <div>
-          <span className="mono-label text-flame">Quick answers</span>
+          <span className="mono-label text-flame">FAQ</span>
           <h2 className="mt-3 font-display text-[clamp(2.2rem,5vw,3.6rem)] leading-[0.95]">
-            The short
-            <span className="accent text-ink-soft"> version.</span>
+            Common questions
           </h2>
         </div>
         <div className="border-t border-ink/20">

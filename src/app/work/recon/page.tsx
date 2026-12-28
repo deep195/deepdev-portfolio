@@ -8,13 +8,13 @@ const openPct = ((summary.openValue / summary.totalValue) * 100).toFixed(1);
 
 export const metadata: Metadata = {
   alternates: { canonical: "/work/recon" },
-  title: "The 0.4% That Never Reconciles — Deepdev Vyas",
+  title: "The 0.4% That Never Reconciles · Deepdev Vyas",
   description:
     "A working settlement reconciliation console: 12,600 orders, eight break types, 95 decisions. Product, design and build by Deepdev Vyas.",
   openGraph: {
     title: "The 0.4% That Never Reconciles",
     description:
-      "A settlement reconciliation console built from scratch — matching engine, break taxonomy, owner routing.",
+      "A settlement reconciliation console built from scratch: matching engine, break types and owner routing.",
     type: "article",
     url: "/work/recon",
     siteName: "Deepdev Vyas",
@@ -36,7 +36,7 @@ const STEPS = [
     title: "The spreadsheet was the product.",
     body: `A payment aggregator settles T+1. Before a merchant gets paid, someone has to prove the bank’s file equals our ledger. At ${summary.orders.toLocaleString(
       "en-IN",
-    )} orders a month, that proof is a spreadsheet and one very tired analyst — and month-end close waits for it.`,
+    )} orders a month, that proof is a spreadsheet and one analyst, and month-end close waits for it.`,
   },
   {
     kicker: "Discovery",
@@ -47,13 +47,13 @@ const STEPS = [
   },
   {
     kicker: "Insight",
-    title: "Noise is loud. Money is quiet.",
-    body: `Timing and rounding are two-thirds of the break rows and almost none of the value. Two codes — never presented, and landed without a ledger — hold the majority of the exposure. That inversion is the whole product decision: triage by rupees, not by row count.`,
+    title: "Most breaks are small. Two types hold the money.",
+    body: `Timing and rounding are two-thirds of the break rows and almost none of the value. Two codes hold most of the exposure: payments the bank never presented, and payments that arrived with no ledger entry. So the queue sorts by rupees.`,
   },
   {
     kicker: "Define",
     title: "A queue with owners, not a dashboard.",
-    body: `North star: value reconciled without a human touch. Three rules. A closed vocabulary of reason codes, because routing and trend analysis both need one. Every break gets an owner and a next action. And tolerance is a written policy — ₹1 write-off, T+2 timing window — not a silent bug.`,
+    body: `Main metric: value reconciled without a human touch. Three rules. A closed vocabulary of reason codes, because routing and trend analysis both need one. Every break gets an owner and a next action. And tolerance is a written policy: a ₹1 write-off and a T+2 timing window.`,
   },
   {
     kicker: "Deliver",
@@ -71,7 +71,7 @@ const STEPS = [
       summary.autoMatchRowsPct,
     )} of lines never need a human. The number that matters is not the ${inr(
       summary.openValue,
-    )} — it’s that most of the queue is over a week old.`,
+    )}. It’s that most of the queue is over a week old.`,
   },
 ];
 
@@ -135,11 +135,10 @@ export default function ReconCasePage() {
             </span>
             <span className="hidden leading-tight sm:block">
               <span className="block font-display text-[15px] font-semibold tracking-tight">Deepdev Vyas</span>
-              <span className="mono-label block text-[10px] text-ink-soft">Product Manager · Fintech</span>
+              <span className="mono-label block text-[10px] text-ink-soft">Product Manager</span>
             </span>
           </Link>
           <div className="flex items-center gap-4">
-            <span className="mono-label hidden text-[10px] text-ink-soft sm:inline">Case 04 / 11</span>
             <Link href="/#work" className="btn-ghost">
               ← All work
             </Link>
@@ -192,7 +191,7 @@ export default function ReconCasePage() {
               </h2>
               <p className="mt-4 max-w-sm text-[13px] leading-relaxed text-ink-soft">
                 Fintech PM work is mostly deciding what not to automate. This one is about which ₹1.4L deserves a
-                human — and which ₹40 does not.
+                human, and which ₹40 does not.
               </p>
             </div>
 
@@ -282,7 +281,7 @@ export default function ReconCasePage() {
 
         <section className="border-t border-ink/15 py-14">
           <div className="wrap">
-            <span className="mono-label text-flame">Honesty box</span>
+            <span className="mono-label text-flame">Limits</span>
             <h2 className="mt-2 font-display text-[clamp(1.9rem,3.6vw,2.8rem)] leading-[0.95]">
               What is real, what is modelled, what is missing.
             </h2>
@@ -304,7 +303,7 @@ export default function ReconCasePage() {
                   title: "Modelled",
                   items: [
                     "Merchants, volumes and rupee values",
-                    "The month itself — seeded and reproducible",
+                    "The month itself, seeded and reproducible",
                     "Break frequency, tuned to a plausible mid-market book",
                   ],
                 },
@@ -352,7 +351,7 @@ export default function ReconCasePage() {
               </p>
               <p className="mt-4 max-w-lg text-[13px] leading-relaxed text-ink-soft">
                 I would also add bank-file schema drift detection before anything else. In production the first
-                failure is never a bad match — it is a new column, a renamed header, or a file that arrives
+                failure is never a bad match. It is a new column, a renamed header, or a file that arrives
                 gzipped when it used to be CSV. The matcher will happily reconcile garbage if you let it.
               </p>
             </div>
@@ -362,7 +361,7 @@ export default function ReconCasePage() {
               <ul className="mt-3 space-y-3">
                 {[
                   "Five ops interviews: does the reason vocabulary match how they actually talk about breaks?",
-                  "Tolerance policy signed off by finance — ₹1 is a guess until someone owns the write-off.",
+                  "Tolerance policy signed off by finance. ₹1 is a guess until someone owns the write-off.",
                   "UTR-level matching for split settlements, which is where this model would first bend.",
                   "A 30-day shadow run against a real file before anyone trusts the auto-close.",
                 ].map((item, i) => (
@@ -379,9 +378,9 @@ export default function ReconCasePage() {
         <section className="border-t border-ink/15 py-12">
           <div className="wrap flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
             <div>
-              <div className="mono-label text-ink-soft">Next in the set</div>
+              <div className="mono-label text-ink-soft">More work</div>
               <p className="mt-1 font-display text-[clamp(1.4rem,3vw,2rem)] leading-tight">
-                Cash to Close — lending, in progress.
+                See the client projects and other builds.
               </p>
             </div>
             <Link href="/#work" className="btn-hard">
@@ -394,7 +393,7 @@ export default function ReconCasePage() {
       <footer className="border-t border-ink/15 py-6">
         <div className="wrap flex flex-wrap items-center justify-between gap-3">
           <span className="mono-label text-[10px] text-ink-soft">
-            Deepdev Vyas · Product Manager, fintech &amp; AI
+            Deepdev Vyas · Product Manager, operations &amp; AI
           </span>
           <span className="mono-label text-[10px] text-ink-soft">
             As of {longDate(summary.asOf)}

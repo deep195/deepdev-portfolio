@@ -33,13 +33,13 @@ export default function TopBar() {
       >
         <div className="wrap flex h-16 items-center justify-between gap-6">
           <a href="#top" className="group flex items-center gap-3">
-            <span className="relative grid h-9 w-9 place-items-center rounded-xl border-[1.5px] border-ink bg-ink font-mono text-[11px] font-bold tracking-widest text-paper">
+            <span className="relative grid h-9 w-9 place-items-center rounded-xl border-[1.5px] border-ink bg-ink font-mono text-[12px] font-bold tracking-widest text-paper">
               DV
               <span className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-flame" />
             </span>
             <span className="hidden leading-tight sm:block">
               <span className="block font-display text-[15px] font-semibold tracking-tight">{profile.name}</span>
-              <span className="mono-label block text-[10px] text-ink-soft">{profile.role}</span>
+              <span className="mono-label block text-[12px] text-ink-soft">{profile.role}</span>
             </span>
           </a>
 
@@ -48,7 +48,7 @@ export default function TopBar() {
               <a
                 key={item.href}
                 href={item.href}
-                className="group relative py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-soft transition-colors hover:text-ink"
+                className="group relative py-1.5 font-mono text-[12px] uppercase tracking-[0.16em] text-ink-soft transition-colors hover:text-ink"
               >
                 {item.label}
                 <span className="absolute bottom-0 left-0 h-[2px] w-0 rounded-full bg-flame transition-all duration-200 group-hover:w-full" />
@@ -57,12 +57,12 @@ export default function TopBar() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <span className="hidden items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-soft lg:flex">
+            <span className="hidden items-center gap-2 font-mono text-[12px] uppercase tracking-[0.14em] text-ink-soft lg:flex">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inset-0 animate-ping rounded-full bg-teal opacity-60" />
                 <span className="relative h-2 w-2 rounded-full bg-teal" />
               </span>
-              Taking new conversations
+              Open to PM roles
             </span>
             <a href="#contact" className="btn-hard hidden sm:inline-flex">
               Get in touch

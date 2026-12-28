@@ -14,7 +14,6 @@ const graph = {
       image: `${SITE_URL}/deepdev-pm.webp`,
       jobTitle: profile.role,
       description: `${profile.role} in ${profile.location}. ${profile.subline}`,
-      worksFor: { "@type": "Organization", name: "BeGig" },
       alumniOf: { "@type": "CollegeOrUniversity", name: "VIT Vellore" },
       address: { "@type": "PostalAddress", addressLocality: "Bangalore", addressCountry: "IN" },
       knowsAbout: [

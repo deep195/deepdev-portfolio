@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { acts, type Pose } from "@/data/portfolio";
 
@@ -93,14 +93,6 @@ function SetDressing({ act }: { act: number }) {
   if (act === 2) {
     return (
       <>
-        <div className="absolute left-4 top-10 flex w-[170px] -rotate-2 flex-col gap-2 sm:left-8">
-          <span className="w-fit rounded-lg border border-ink/30 bg-ochre/25 px-2 py-1 font-mono text-[8.5px] uppercase tracking-wider">
-            &ldquo;I gave up at step 7&rdquo;
-          </span>
-          <span className="ml-4 w-fit rotate-1 rounded-lg border border-ink/30 bg-paper px-2 py-1 font-mono text-[8.5px] uppercase tracking-wider">
-            no save. no back.
-          </span>
-        </div>
         <div className="absolute bottom-24 right-5 flex items-end gap-1.5 sm:right-10">
           {[22, 34, 46, 58, 74].map((h, i) => (
             <span
@@ -110,9 +102,6 @@ function SetDressing({ act }: { act: number }) {
             />
           ))}
         </div>
-        <span className="absolute bottom-[60px] right-4 rotate-[-4deg] rounded-lg border border-ink bg-paper px-2 py-1 font-mono text-[9px] tracking-wider sm:right-10">
-          40% → 78%
-        </span>
       </>
     );
   }
@@ -127,7 +116,7 @@ function SetDressing({ act }: { act: number }) {
         ].map((n, i) => (
           <span
             key={n.t}
-            className={`w-fit rounded-md border px-2 py-1 font-mono text-[9px] tracking-[0.14em] anim-bob ${n.c}`}
+            className={`w-fit rounded-md border px-2 py-1 font-mono text-[12px] tracking-[0.14em] anim-bob ${n.c}`}
             style={{ marginLeft: i * 12, animationDelay: `${i * 0.35}s` }}
           >
             {n.t}
@@ -151,47 +140,17 @@ export default function Journey() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const [act, setAct] = useState(0);
-  // While "Play the reel" is driving the sequence, the scroll-position
-  // listener below is ignored: rapid successive programmatic scrollTo
-  // calls make its progress readings glitch, so autoplay is the sole
-  // source of truth for `act` until it finishes.
-  const autoplaying = useRef(false);
-
   useMotionValueEvent(scrollYProgress, "change", (v) => {
-    if (autoplaying.current) return;
     const next = Math.max(0, Math.min(acts.length - 1, Math.floor(v * acts.length)));
     setAct((prev) => (prev === next ? prev : next));
   });
 
-  const go = useCallback((i: number) => {
+  const go = (i: number) => {
     const el = ref.current;
     if (!el) return;
     const travel = el.offsetHeight - window.innerHeight;
     window.scrollTo({ top: el.offsetTop + (travel * (i + 0.15)) / acts.length, behavior: "smooth" });
-  }, []);
-
-  // "Play the reel" (triggered from the Hero button): scroll through all four
-  // acts automatically instead of requiring a manual scroll.
-  useEffect(() => {
-    function playReel() {
-      autoplaying.current = true;
-      setAct(0);
-      go(0);
-      let i = 0;
-      const timer = setInterval(() => {
-        i += 1;
-        if (i >= acts.length) {
-          clearInterval(timer);
-          autoplaying.current = false;
-          return;
-        }
-        setAct(i);
-        go(i);
-      }, 2600);
-    }
-    window.addEventListener("play-reel", playReel);
-    return () => window.removeEventListener("play-reel", playReel);
-  }, [go]);
+  };
 
   const current = acts[act];
 
@@ -200,15 +159,13 @@ export default function Journey() {
       {/* intro */}
       <div className="wrap flex flex-col gap-6 py-16 sm:flex-row sm:items-end sm:justify-between lg:py-24">
         <div>
-          <span className="mono-label text-flame">Act structure</span>
+          <span className="mono-label text-flame">Career</span>
           <h2 className="mt-3 max-w-xl font-display text-[clamp(2.2rem,5vw,3.6rem)] leading-[0.95]">
-            Four acts.
-            <span className="accent text-ink-soft"> One through-line.</span>
+            From engineer to product manager
           </h2>
         </div>
         <p className="max-w-xs text-sm leading-relaxed text-ink-soft">
-          Every stage taught the same lesson from a different angle: how a thing is made, what people
-          actually need, and which of those two wins.
+          Electrical engineering, three years at Adobe, then client AI projects at BeGig.
         </p>
       </div>
 
@@ -222,7 +179,7 @@ export default function Journey() {
         ))}
       </ol>
 
-      <div ref={ref} className="relative h-[380vh]">
+      <div ref={ref} className="relative h-[300vh]">
         <div className="sticky top-16 h-[calc(100svh-4rem)] overflow-hidden">
           <div className="wrap grid h-full content-center grid-rows-[auto_auto] gap-4 pb-4 pt-2 lg:grid-cols-[1.15fr_0.85fr] lg:grid-rows-1 lg:content-normal lg:gap-10 lg:py-8">
             {/* ── stage ───────────────────────────── */}
@@ -298,10 +255,10 @@ export default function Journey() {
 
                 {/* caption strip */}
                 <div className="absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-ink/25 bg-paper/80 px-3 py-1.5 backdrop-blur-[2px]">
-                  <span className="mono-label text-[9px] text-ink-soft">
+                  <span className="mono-label text-[12px] text-ink-soft">
                     {current.kicker} · {current.org}
                   </span>
-                  <span className="mono-label shrink-0 whitespace-nowrap pl-3 text-[9px] text-ink-soft">{current.years}</span>
+                  <span className="mono-label shrink-0 whitespace-nowrap pl-3 text-[12px] text-ink-soft">{current.years}</span>
                 </div>
               </div>
             </div>
@@ -327,17 +284,17 @@ export default function Journey() {
                   </h3>
 
                   <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <span className="rounded-full border border-ink bg-ink px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.16em] text-paper">
+                    <span className="rounded-full border border-ink bg-ink px-2.5 py-0.5 font-mono text-[12px] uppercase tracking-[0.16em] text-paper">
                       {current.org}
                     </span>
-                    <span className="mono-label text-[10px] text-ink-soft">{current.role}</span>
+                    <span className="mono-label text-[12px] text-ink-soft">{current.role}</span>
                   </div>
 
                   <p className="accent mt-4 text-[clamp(1.15rem,2vw,1.4rem)] leading-snug text-ink">{current.line}</p>
 
                   <ul className="mt-3.5 space-y-1.5">
                     {current.points.map((point) => (
-                      <li key={point} className="flex gap-2.5 text-[12.5px] leading-snug text-ink-soft lg:text-[13.5px]">
+                      <li key={point} className="flex gap-2.5 text-[14.5px] leading-snug text-ink-soft lg:text-[13.5px]">
                         <span
                           className="mt-[7px] h-[6px] w-[6px] shrink-0 rounded-full"
                           style={{ background: current.tint }}
@@ -349,7 +306,7 @@ export default function Journey() {
 
                   <div className="mt-5 flex items-center gap-4 border-t border-ink/15 pt-4">
                     <span className="font-display text-3xl leading-none text-flame">{current.stat.value}</span>
-                    <span className="mono-label max-w-[8rem] text-[9px] leading-relaxed text-ink-soft">
+                    <span className="mono-label max-w-[14rem] text-[12px] leading-relaxed text-ink-soft">
                       {current.stat.label}
                     </span>
                   </div>
@@ -357,7 +314,7 @@ export default function Journey() {
               </AnimatePresence>
 
               {/* act rail */}
-              <div className="mt-8 hidden items-center gap-1.5 lg:flex">
+              <div className="mt-8 hidden items-start gap-1.5 lg:flex">
                 {acts.map((a, i) => (
                   <button
                     key={a.id}
@@ -372,7 +329,7 @@ export default function Journey() {
                       }`}
                     />
                     <span
-                      className={`mt-2 block font-mono text-[9px] uppercase tracking-[0.12em] transition-colors ${
+                      className={`mt-2 block font-mono text-[12px] uppercase tracking-[0.12em] transition-colors ${
                         i === act ? "text-ink" : "text-ink-soft"
                       }`}
                     >
