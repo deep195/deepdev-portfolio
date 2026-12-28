@@ -1,16 +1,10 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Figtree, Gabarito } from "next/font/google";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
 
-/** Not preloaded: Apple devices use their own system font and never need it. */
-const inter = Inter({
-  subsets: ["latin", "latin-ext"],
-  axes: ["opsz"],
-  variable: "--font-inter",
-  display: "swap",
-  preload: false,
-});
+const gabarito = Gabarito({ subsets: ["latin"], variable: "--font-gabarito", display: "swap" });
+const figtree = Figtree({ subsets: ["latin", "latin-ext"], variable: "--font-figtree", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -34,10 +28,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={`${gabarito.variable} ${figtree.variable}`}>
       <body>
         <noscript>
-          <style>{`dialog[data-case]{display:block;position:static;margin:1.25rem auto}[data-opens],[data-closes]{display:none!important}`}</style>
+          <style>{`dialog[data-case]{display:block!important;position:static!important;opacity:1!important;translate:none!important;margin:1.25rem 0!important;width:auto!important}[data-opens],[data-closes]{display:none!important}`}</style>
         </noscript>
         <a
           href="#top"

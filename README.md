@@ -1,10 +1,10 @@
 # Deepdev Vyas: product manager portfolio
 
 Portfolio of a product manager working on operations and AI products. The page
-runs in this order: client work, awards, more projects, career, skills, FAQ, contact. One case study runs as a
+runs in this order: introduction, seven projects, results, awards, more work, career, contact. One case study runs as a
 live console: settlement reconciliation at `/work/recon`.
 
-Built with **Next.js 15** (App Router), **Tailwind CSS v4**, and **Motion**.
+Built with **Next.js 15** (App Router) and **Tailwind CSS v4**.
 
 **Repo:** https://github.com/deep195/deepdev-portfolio
 
@@ -36,12 +36,16 @@ No environment variables, no API keys, no database. Everything is static.
 | Projects & case studies | `src/data/portfolio.ts` → `projects` |
 | Side builds, teardowns, certifications | `src/data/portfolio.ts` → `sideProjects`, `teardowns`, `certifications` |
 | Awards | `src/data/portfolio.ts` → `awards` |
-| Which projects get a picture tile, and their order | `src/components/Work.tsx` → `PICTURED` |
-| The pictures in those tiles | `src/components/work/Pictures.tsx` |
+| The introduction video (drawings play until it is set) | `src/data/portfolio.ts` → `introVideo` |
+| The seven main projects and their order | `src/components/home/Work.tsx` → `FEATURED` |
+| The pictures next to them | `src/components/home/Pictures.tsx` |
+| The result cards | `src/components/home/Results.tsx` → `RESULTS` |
+| The three cards on the first screen | `src/components/home/Hero.tsx` → `CARDS` |
+| Scroll motion and the "where am I" bars | `src/components/home/Motion.tsx` |
 | Recon data & matching engine | `src/lib/recon/` (`data.ts`, `engine.ts`) |
 | Recon console UI | `src/components/recon/ReconConsole.tsx` |
 | Recon case-study page | `src/app/work/recon/page.tsx` |
-| Colours and type | `src/app/globals.css` (`@theme`) |
+| Colours and type | `src/app/globals.css` (`@theme`), homepage layout in `src/app/home.css` |
 | Character images | `public/deepdev-*.webp` |
 | Quick answers (FAQ, also feeds structured data and `/llms.txt`) | `src/data/portfolio.ts` → `faqs` |
 | Site address used by canonical links, sitemap and share cards | `src/lib/site.ts` |
@@ -78,14 +82,16 @@ data changes.
 
 ## The look
 
-Rounded light grey tiles on white, with marigold as the one accent. Each main
-project has a tile with a picture drawn from its own numbers, and "Read more"
-opens the full case study on top. Colours and type live in the `@theme` block of
-`src/app/globals.css`.
+Mint, green and deep forest on white. Headings are Gabarito and text is Figtree,
+both under the SIL Open Font Licence. The header shows how far through each
+section a visitor is, and the project list shows which of the seven they are on.
+Cards drift and pictures grow as you scroll; with reduced motion nothing moves.
 
-Apple devices show their own San Francisco font through the system font stack.
-Everything else loads Inter. San Francisco itself must not be hosted here: its
-licence does not allow it.
+The paper hills and grain behind the green areas are small files in
+`public/paper/`, applied at the end of `src/app/home.css`.
+
+Icons are the free Streamline Freehand set (CC BY 4.0). The credit link in the
+footer has to stay while they are used.
 
 `public/recon-console.webp` is a screenshot of `/work/recon`. Retake it if the
 console's look or figures change.

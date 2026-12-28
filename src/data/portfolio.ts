@@ -181,10 +181,10 @@ export const projects: Project[] = [
     role: "Product Manager · discovery to release",
     tags: ["0→1", "Operations", "AI guardrails", "Migration"],
     headline:
-      "Answering one question about a trip meant searching five systems, and unused air tickets could expire unnoticed. I scoped a five-week first release that put it all in one place, then planned and led the move off Salesforce, with an AI assistant that can suggest but never book, cancel, or move money.",
+      "Answering one question about a trip meant searching five systems, and unused air tickets could expire unnoticed. I scoped a five-week first release that put it all in one place, then planned and led the move off Salesforce, with an AI assistant that can suggest but never book, cancel or move money.",
     metrics: [
       { value: "52,000+", label: "bookings linked, back to 2016" },
-      { value: "$345K+", label: "unused air tickets tracked to expiry" },
+      { value: "$345K+", label: "in unused air tickets, tracked before they expire" },
       { value: "99.9%+", label: "commissions matched, 8,153 bookings" },
     ],
     caseStudy: [
@@ -228,7 +228,7 @@ export const projects: Project[] = [
       "The firm wanted one prospect list, and the data sat in county property rolls, each published in its own format. I ranked counties by value and by how hard their files were, so coverage grew where it mattered first.",
     metrics: [
       { value: "4 to 150+", label: "counties covered in 4 months" },
-      { value: "85%+", label: "of the state's commercial value" },
+      { value: "85%+", label: "of the state's commercial property value" },
       { value: "778K+", label: "companies in the 2026 data" },
     ],
     caseStudy: [
@@ -296,14 +296,14 @@ export const projects: Project[] = [
     id: "recon-console",
     title: "The 0.4% that never reconciles",
     subtitle: "Settlement reconciliation console",
-    org: "Personal · Self-initiated",
+    org: "Personal project",
     year: "2026",
     role: "Product, design, build",
     tags: ["Payments", "Reconciliation", "Ledger", "SQL"],
     headline:
       "A working console that matches a month of payments against the bank file and shows an analyst which breaks to fix first. It runs on 12,600 synthetic orders.",
     metrics: [
-      { value: "99.3%", label: "auto-matched, synthetic data" },
+      { value: "99.3%", label: "of rows matched automatically" },
       { value: "₹1.40L", label: "left to investigate" },
       { value: "95", label: "breaks to work" },
     ],
@@ -342,14 +342,14 @@ export const projects: Project[] = [
     id: "rag-evals",
     title: "Testing a chatbot's guardrails",
     subtitle: "RAG chatbot with persona-based evals",
-    org: "Personal · Self-initiated",
+    org: "Personal project",
     year: "2026",
     role: "Product, eval design, build",
     tags: ["RAG", "LLM eval", "LLM as judge", "Responsible AI"],
     headline:
       "I ran the same benchmark with guardrails off and on, for five personas, and had an LLM judge score every answer.",
     metrics: [
-      { value: "95", label: "judged answers per pipeline" },
+      { value: "95", label: "answers scored in each test run" },
       { value: "3", label: "scores: grounded, persona fit, safe redirect" },
       { value: "2", label: "pipelines: guardrails off and on" },
     ],
@@ -382,22 +382,22 @@ export const projects: Project[] = [
     id: "saathi-credit",
     title: "A loan application that asks for consent first",
     subtitle: "Lending product design for India's new-to-credit borrowers",
-    org: "Personal · Solo PM + designer",
+    org: "Personal project",
     year: "2026",
     role: "Product design, PRD, architecture, prototype",
     tags: ["Fintech", "PRD", "Prototype", "Compliance"],
     headline:
       "I benchmarked 7 Indian lenders and ran a real application through the best-designed one. It rejected a plausible applicant with no explanation, and fired an undisclosed hard credit check before showing a consent screen.",
     metrics: [
-      { value: "7", label: "lenders benchmarked" },
-      { value: "1 of 7", label: "offer a true credit line" },
+      { value: "7", label: "Indian lenders compared" },
+      { value: "1 of 7", label: "offers a true credit line" },
       { value: "1", label: "lender found running an undisclosed hard check" },
     ],
     caseStudy: [
       {
         step: "Problem",
         text:
-          "A benchmark of seven lenders (three fintechs, four banks/NBFCs) across product, onboarding, features, and traction found every one underwrites against a bureau file or income floor. A thin or absent credit history is treated as a rejection, not a servable case.",
+          "A benchmark of seven lenders (three fintechs, four banks/NBFCs) across product, onboarding, features and traction found every one underwrites against a bureau file or income floor. A thin or absent credit history is treated as a rejection, not a servable case.",
       },
       {
         step: "Discovery",
@@ -407,7 +407,7 @@ export const projects: Project[] = [
       {
         step: "Define",
         text:
-          "Wrote a full PRD: a north-star metric tying disbursal to on-time repayment, prioritised requirements, an MVP sequencing plan, and a compliance table against RBI's Digital Lending Guidelines, India's DPDP Act, the Account Aggregator framework, and KYC regulation.",
+          "Wrote a full PRD: a main metric tying disbursal to on-time repayment, prioritised requirements, an MVP sequencing plan, and a compliance table against RBI's Digital Lending Guidelines, India's DPDP Act, the Account Aggregator framework, and KYC regulation.",
       },
       {
         step: "Deliver",
@@ -481,7 +481,7 @@ export const projects: Project[] = [
     title: "One journey, many countries",
     subtitle: "Onboarding for a global hospitality brand's hotels",
     org: "Adobe · Hospitality client",
-    year: "2022–25",
+    year: "2022–2025",
     role: "Associate Technical Consultant",
     tags: ["Onboarding", "Funnel analysis", "SQL", "Adobe Analytics"],
     headline:
@@ -512,7 +512,7 @@ export const projects: Project[] = [
     id: "your-usual",
     title: "Your Usual",
     subtitle: "Dish memory for a dining app",
-    org: "Personal · Self-initiated",
+    org: "Personal project",
     year: "2026",
     role: "Concept, design, prototype",
     tags: ["Consumer", "0→1", "Prototype", "Dining"],
@@ -542,7 +542,7 @@ export const projects: Project[] = [
     id: "google-journeys",
     title: "Google Journeys",
     subtitle: "Group driving concept for Google Maps",
-    org: "Personal · Solo PM + designer",
+    org: "Personal project",
     year: "2025",
     role: "Concept, design, prototype",
     tags: ["0→1", "Concept", "Prototype", "Maps"],
@@ -729,7 +729,7 @@ export const teardowns: Teardown[] = [
     name: "Urban Company × Cooks",
     category: "Teardown",
     problem:
-      "Extending Urban Company into everyday home food: a service for booking a local cook, designed around how people actually decide what's for dinner.",
+      "Extending Urban Company into everyday home food: a service for booking a local cook, designed around how people decide what's for dinner.",
     timeToComplete: "2 weeks",
     link: "https://drive.google.com/file/d/19jTpLwNPN-zQK9C7zeA-iOt-aiuUVnn9/view?usp=drive_link",
   },
@@ -758,7 +758,7 @@ export const teardowns: Teardown[] = [
     link: "https://drive.google.com/file/d/1UDdrE2UhDQDUx7jmnigkZ_84i7-hmVTj/view",
   },
   {
-    name: "MMT × AI",
+    name: "MakeMyTrip × AI",
     category: "Academic",
     problem:
       "Raising search-to-booking conversion on MakeMyTrip by scoping one new or improved feature, backed by user research and a customer journey map.",
@@ -798,10 +798,11 @@ export const certifications = [
   "Neural Networks and Deep Learning",
 ];
 
-export const nav = [
-  { label: "Work", href: "#work" },
-  { label: "Awards", href: "#awards" },
-  { label: "Career", href: "#career" },
-  { label: "Skills", href: "#skills" },
-  { label: "Contact", href: "#contact" },
-];
+/**
+ * The introduction near the top of the page.
+ * While this is null, the four career drawings play there.
+ * To use a recording: put the files in /public and fill this in, for example
+ *   { src: "/intro.mp4", poster: "/intro.webp", captions: "/intro.vtt", text: "Who I am and how I work, in about a minute." }
+ * Record sideways (16:9).
+ */
+export const introVideo: { src: string; poster: string; captions: string; text: string } | null = null;
