@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Figtree, Gabarito } from "next/font/google";
 import "./globals.css";
+import VisitCounter from "@/components/VisitCounter";
 import { SITE_URL } from "@/lib/site";
 
 const gabarito = Gabarito({ subsets: ["latin"], variable: "--font-gabarito", display: "swap" });
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         {children}
+        <VisitCounter />
       </body>
     </html>
   );
