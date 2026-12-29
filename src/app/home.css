@@ -481,6 +481,11 @@
       margin-top: 16px;
       color: var(--color-ink-soft);
     }
+    .of-railway-linen img {
+      margin-inline: auto;
+      width: min(380px, 92%);
+      border-radius: 14px;
+    }
     .of-google-journeys img {
       margin-inline: auto;
       width: min(300px, 86%);

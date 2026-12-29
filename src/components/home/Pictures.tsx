@@ -105,6 +105,19 @@ function Lenders() {
   );
 }
 
+function Bedrolls() {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src="/railway-linen-cover.webp"
+      alt="Slide cover: 72 bedrolls went out, 69 came back. Mohan, a coach attendant, looks out of a night train."
+      width={780}
+      height={975}
+      loading="lazy"
+    />
+  );
+}
+
 export const PICTURES = {
   "travel-ops": FiveSystems,
   "property-data": Counties,
@@ -113,6 +126,7 @@ export const PICTURES = {
   "google-journeys": Journeys,
   "rag-evals": Evals,
   "saathi-credit": Lenders,
+  "railway-linen": Bedrolls,
 } satisfies Record<string, ComponentType>;
 
 export type PictureId = keyof typeof PICTURES;
@@ -124,4 +138,5 @@ export const CAPTIONS: Partial<Record<PictureId, string>> = {
   "rag-evals":
     "19 questions for each of five readers. Dark dots are about the story, pale dots are off-topic and bright dots are jailbreak attempts.",
   "saathi-credit": "1 of the 7 lenders I compared offers a true credit line.",
+  "railway-linen": "The first of 15 slides. Mohan is made up. The pay cuts are real.",
 };
