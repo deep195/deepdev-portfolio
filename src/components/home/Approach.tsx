@@ -7,7 +7,7 @@ export default function Approach() {
       <div className="wide">
         <div className="heading">
           <h2>How I approach a problem</h2>
-          <p>A way into my mind: how I think things through, in five steps.</p>
+          <p>A way into my mind: how I think things through, in four steps.</p>
         </div>
         <VoiceNote note={voiceNote} approach={approach} />
       </div>

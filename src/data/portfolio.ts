@@ -1004,61 +1004,36 @@ export const approach: {
     {
       title: "Start from what people already know",
       lines: [
+        { at: 8.1, text: "Picture a traveller landing in India centuries ago." },
+        { at: 11.2, text: "A local points at a house and says, “Yeh ghar hai.” And he gets it. That means home." },
         {
-          at: 8.3,
-          text: "Picture a traveller landing in India centuries ago. No shared language, no dictionary, no translation app.",
-        },
-        { at: 14.4, text: "A local points at a house and says, “Yeh ghar hai.” And he gets it. That means home." },
-        {
-          at: 20.4,
-          text: "Nobody gave him a grammar lesson. He took something he already knew and attached a new word to it.",
-        },
-        {
-          at: 26,
+          at: 17,
           text: "I treat hard problems the same way. I look for a piece I already understand, and I start there.",
         },
       ],
     },
     {
-      title: "Take it piece by piece",
-      lines: [
-        {
-          at: 32.3,
-          text: "It's how people buy a house in Bangalore. The full price is terrifying, but one month's EMI, that you can plan for.",
-        },
-        {
-          at: 40.2,
-          text: "At BeGig, I scoped a travel operations platform. Five systems, more than 52,000 booking records, five weeks. All at once, that's terrifying too. So we took it piece by piece.",
-        },
-      ],
-      link: { label: "See the travel project", href: "#travel-ops" },
-    },
-    {
       title: "Find where it broke",
       lines: [
         {
-          at: 53.1,
+          at: 22.9,
           text: "Some pieces fail. When one does, I ask where it broke: the user, the process or the system. I fix that part and try again.",
         },
       ],
     },
     {
       title: "Measure every round",
-      lines: [{ at: 63.4, text: "And I measure every round, because if I can't measure it, I can't improve it." }],
+      lines: [{ at: 33.3, text: "And I measure every round, because if I can't measure it, I can't improve it." }],
     },
     {
       title: "Explain it simply",
       lines: [
-        { at: 68.1, text: "Then I explain it simply, because people won't use what they don't understand." },
-        {
-          at: 72.5,
-          text: "Even Einstein didn't get his Nobel Prize for relativity. People were still arguing about it, so he won for different work. A great answer only counts once people get it.",
-        },
+        { at: 37.8, text: "Then I explain it simply, because people won't use what they don't understand." },
       ],
     },
   ],
-  goodbye: { at: 83.2, text: "Thanks for listening." },
+  goodbye: { at: 42.1, text: "Thanks for listening." },
 };
 
 /** The recording that reads the steps above. Set it to null to show the steps without a player. */
-export const voiceNote: { src: string; seconds: number } | null = { src: "/voice-note.mp3", seconds: 84 };
+export const voiceNote: { src: string; seconds: number } | null = { src: "/voice-note.mp3", seconds: 43 };
