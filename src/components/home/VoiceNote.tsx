@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import type { approach as Approach, voiceNote } from "@/data/portfolio";
+import { voiceWave } from "@/data/voice-wave";
+import PlayMark from "./PlayMark";
 
 const STOPPED = "voice-note-stopped";
 
@@ -82,8 +84,20 @@ export default function VoiceNote({ note, approach }: { note: typeof voiceNote; 
     audio.current?.pause();
   };
 
+  const seek = (seconds: number) => {
+    if (audio.current) audio.current.currentTime = seconds;
+    setAt(seconds);
+  };
+  /** iPhones ignore a tap on a slider unless it hits the handle, which is invisible here. */
+  const seekTo = (e: PointerEvent<HTMLInputElement>) => {
+    const box = e.currentTarget.getBoundingClientRect();
+    const part = Math.min(1, Math.max(0, (e.clientX - box.left) / box.width));
+    if (note) seek(part * note.seconds);
+  };
+
   const lines = [approach.hello, ...approach.steps.flatMap((s) => s.lines), approach.goodbye];
   const spoken = playing ? lines.findLast((l) => at >= l.at) : undefined;
+  const step = playing ? approach.steps.findLastIndex((s) => at >= s.lines[0].at) : -1;
   const say = (line: (typeof lines)[number]) => (
     <p key={line.at} aria-current={line === spoken || undefined}>
       <mark>{line.text}</mark>
@@ -94,31 +108,52 @@ export default function VoiceNote({ note, approach }: { note: typeof voiceNote; 
     <div className="approach">
       {note && (
         <div className="voice" ref={card} data-opens>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/deepdev-consultant.webp" alt="" width={539} height={724} loading="lazy" />
           <div className="panel">
             <h3>Step inside my mind</h3>
-            <p className="soft">This is me explaining how I approach problems. The words light up as I say them.</p>
-            <input
-              type="range"
-              min={0}
-              max={note.seconds}
-              step={1}
-              value={Math.min(at, note.seconds)}
-              aria-label="Position in the voice note"
-              aria-valuetext={`${clock(at)} of ${clock(note.seconds)}`}
-              onChange={(e) => {
-                if (audio.current) audio.current.currentTime = Number(e.target.value);
-              }}
-            />
-            <div className="row">
-              <button type="button" className="btn" onClick={playing ? stop : play}>
-                {playing ? "Stop" : "Play"}
-              </button>
-              <span className="time">
-                {clock(at)} / {clock(note.seconds)}
-              </span>
+            <p className="soft" data-step={step < 0 ? undefined : step + 1}>
+              <span>This is me explaining how I approach problems. The words light up as I say them.</span>
+              {step >= 0 && (
+                <span>
+                  Step {step + 1} of {approach.steps.length}: {approach.steps[step].title}
+                </span>
+              )}
+            </p>
+            <div className="wave">
+              {voiceWave.map((height, i) => (
+                <i
+                  key={i}
+                  className={i / voiceWave.length < at / note.seconds ? "heard" : undefined}
+                  style={{ height: `${height}%` }}
+                />
+              ))}
+              <input
+                type="range"
+                min={0}
+                max={note.seconds}
+                step={1}
+                value={Math.min(at, note.seconds)}
+                aria-label="Position in the voice note"
+                aria-valuetext={`${clock(at)} of ${clock(note.seconds)}`}
+                onChange={(e) => seek(Number(e.target.value))}
+                onPointerDown={seekTo}
+                onPointerMove={(e) => e.buttons && seekTo(e)}
+              />
             </div>
+            <button type="button" className="listen" onClick={playing ? stop : play}>
+              <PlayMark playing={playing} />
+              <span>
+                <strong>{playing ? "Stop" : at > 0 ? "Keep listening" : "Play my voice note"}</strong>
+                <span className="time">
+                  {clock(at)} / {clock(note.seconds)}
+                </span>
+              </span>
+            </button>
+          </div>
+          <div className={playing ? "thinker speaking" : "thinker"}>
+            <i />
+            <i />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/deepdev-consultant.webp" alt="" width={539} height={724} loading="lazy" />
           </div>
           <audio
             ref={audio}
@@ -165,8 +200,9 @@ export default function VoiceNote({ note, approach }: { note: typeof voiceNote; 
               {clock(at)} / {clock(note.seconds)}
             </span>
           </p>
-          <button type="button" className="btn" onClick={playing ? stop : play}>
-            {playing ? "Stop" : "Play"}
+          <button type="button" className="listen" onClick={playing ? stop : play}>
+            <PlayMark playing={playing} />
+            <strong>{playing ? "Stop" : "Play"}</strong>
           </button>
           <a className="btn btn-line" href="#approach">
             Read it
