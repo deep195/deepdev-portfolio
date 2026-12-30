@@ -18,6 +18,7 @@ export default function Motion() {
     const calm = matchMedia("(prefers-reduced-motion: reduce)");
     const links = all("header nav [data-section]");
     const sections = all("[data-section-body]");
+    const work = sections.findIndex((el) => el.id === "work");
     const jobs = all(".job");
     const rail = all(".rail a");
     const count = document.querySelector<HTMLElement>(".rail b");
@@ -67,7 +68,7 @@ export default function Motion() {
       mark(rail, job);
       count.textContent = String(job + 1);
 
-      const place = current === 0 ? `project ${job + 1} of ${jobs.length}` : `part ${current + 1} of ${links.length}`;
+      const place = current === work ? `project ${job + 1} of ${jobs.length}` : `part ${current + 1} of ${links.length}`;
       label.textContent = current < 0 ? "Start" : `${links[current].textContent}, ${place}`;
       label.style.setProperty("--p", currentPart.toFixed(3));
     };

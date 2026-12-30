@@ -1,3 +1,4 @@
+import Approach from "@/components/home/Approach";
 import Awards from "@/components/home/Awards";
 import Career from "@/components/home/Career";
 import Contact, { Footer } from "@/components/home/Contact";
@@ -19,6 +20,7 @@ export default function Home() {
       <main>
         <Hero />
         <Introduction />
+        <Approach />
         <Work />
         <Results />
         <Awards />

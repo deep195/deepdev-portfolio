@@ -334,14 +334,14 @@
     }
     .page-map ul {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(7, 1fr);
       flex: 1;
       gap: 6px;
     }
     .page-map a {
       display: block;
       text-decoration: none;
-      padding: 9px 14px;
+      padding: 9px 12px;
       border-radius: 14px;
       line-height: 1.3;
     }
@@ -1047,7 +1047,7 @@
         margin: 0 0 6px 14px;
       }
       .page-map ul {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(4, 1fr);
       }
       .decks {
         grid-template-columns: 1fr 1fr;
@@ -1421,10 +1421,186 @@
       }
     }
 
+    /* How I approach a problem, with the voice note. */
+    .approach {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: clamp(28px, 5vw, 80px);
+      align-items: start;
+    }
+    .approach:not(:has(.voice)) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .voice {
+      position: sticky;
+      top: calc(var(--bar) + 28px);
+      border-radius: 36px;
+      padding: clamp(20px, 2.4vw, 32px);
+      color: var(--color-ink);
+    }
+    .voice img {
+      height: clamp(180px, 22vw, 290px);
+      width: auto;
+      margin: 0 auto -6px;
+    }
+    .voice .panel {
+      background: #fff;
+      border-radius: 24px;
+      padding: 20px;
+      position: relative;
+    }
+    .voice h3 {
+      font-size: 25px;
+    }
+    .voice .soft {
+      font-size: 15px;
+      margin-top: 4px;
+    }
+    .voice input {
+      width: 100%;
+      height: 44px;
+      display: block;
+      accent-color: var(--color-forest);
+      cursor: pointer;
+    }
+    .voice .row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .voice .row .btn {
+      min-width: 104px;
+    }
+    .time {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .spoken li {
+      padding: 22px 0;
+      border-top: 1px solid var(--color-paper-3);
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr);
+    }
+    .spoken > p {
+      font-size: clamp(19px, 1.75vw, 23px);
+      line-height: 1.36;
+    }
+    .spoken > p:first-child {
+      padding-bottom: 22px;
+    }
+    .spoken > p:last-child {
+      padding-top: 22px;
+      border-top: 1px solid var(--color-paper-3);
+    }
+    .spoken div p + p {
+      margin-top: 10px;
+    }
+    .spoken b {
+      font-family: var(--font-head);
+      font-size: 32px;
+      font-weight: 650;
+      line-height: 1;
+    }
+    .spoken h3 {
+      font-size: clamp(24px, 2.2vw, 31px);
+      margin-bottom: 8px;
+    }
+    .spoken mark {
+      color: inherit;
+      background: none;
+      border-radius: 4px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      transition: background 0.3s;
+    }
+    .spoken [aria-current] mark {
+      background: var(--color-mint);
+      box-shadow: 0 0 0 4px var(--color-mint);
+    }
+    .spoken .link {
+      margin-top: 4px;
+    }
+    /* Follows the visitor, so the sound can be stopped from anywhere on the page. */
+    .now-playing {
+      position: fixed;
+      z-index: 15;
+      left: 50%;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      translate: -50% 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: max-content;
+      max-width: calc(100% - 24px);
+      padding: 8px 8px 8px 20px;
+      border-radius: 99px;
+      background: var(--color-ink);
+      color: #fff;
+      line-height: 1.2;
+    }
+    .now-playing p {
+      margin-right: 8px;
+      white-space: nowrap;
+    }
+    .now-playing .time {
+      display: block;
+      font-size: 14px;
+      color: var(--color-paper-3);
+    }
+    .now-playing .btn {
+      min-height: 44px;
+      background: var(--color-green);
+      color: var(--color-ink);
+    }
+    .now-playing .btn:hover {
+      background: #fff;
+    }
+    .now-playing .btn-line {
+      background: none;
+      color: #fff;
+    }
+    .now-playing .btn-line:hover {
+      background: #fff;
+      color: var(--color-ink);
+    }
+    /* Leaves room under the first screen's contents list, so the bar never covers it there. */
+    @media (min-width: 821px) {
+      .hero {
+        padding-bottom: 92px;
+      }
+    }
+    @media (max-width: 820px) {
+      .approach {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .voice {
+        position: relative;
+        top: 0;
+        border-radius: 26px;
+      }
+      .spoken li {
+        grid-template-columns: 40px minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 400px) {
+      .now-playing {
+        gap: 6px;
+        padding-left: 16px;
+      }
+      .now-playing p {
+        margin-right: 0;
+        font-size: 15px;
+      }
+      .now-playing .btn {
+        padding-inline: 14px;
+      }
+    }
+
     /* Paper: layered hills (public/paper) with a light grain on top, always behind the content. */
     #top,
     #contact,
     .film,
+    .voice,
     .awards li,
     .results .sun,
     .results .ink,
@@ -1433,6 +1609,14 @@
       --paper: url(/paper/card.svg);
       position: relative;
       isolation: isolate;
+    }
+    .voice {
+      background: var(--color-green);
+    }
+    @media (min-width: 821px) {
+      .voice {
+        position: sticky;
+      }
     }
     #top {
       --paper: url(/paper/hero.svg);
@@ -1461,6 +1645,7 @@
     #top::before,
     #contact::before,
     .film::before,
+    .voice::before,
     .awards li::before,
     .results .sun::before,
     .results .ink::before,
