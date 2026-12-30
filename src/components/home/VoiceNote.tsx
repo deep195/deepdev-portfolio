@@ -6,6 +6,7 @@ import { voiceWave } from "@/data/voice-wave";
 import PlayMark from "./PlayMark";
 
 const STOPPED = "voice-note-stopped";
+const FIRST_ACTIONS = ["pointerup", "keydown", "wheel", "touchend"];
 
 const clock = (seconds: number) => {
   const whole = Math.floor(seconds);
@@ -29,8 +30,8 @@ const wasStopped = () => {
 
 /**
  * The steps, and the voice note that reads them.
- * It tries to start with the page. Most browsers refuse sound before the visitor does something, so it then
- * starts on the first tap, click or key press that isn't meant for a button or a link to another page.
+ * It starts from the first word on the visitor's first tap, click or key press, unless that opens another page.
+ * Browsers don't count scrolling as permission to play sound, so a first scroll only starts it where they allow it.
  * Once a visitor stops it, it never starts by itself for them again.
  */
 export default function VoiceNote({ note, approach }: { note: typeof voiceNote; approach: typeof Approach }) {
@@ -50,21 +51,18 @@ export default function VoiceNote({ note, approach }: { note: typeof voiceNote; 
     watcher.observe(card.current);
 
     const stopWaiting = () => {
-      removeEventListener("pointerup", onFirstAction);
-      removeEventListener("keydown", onFirstAction);
+      for (const action of FIRST_ACTIONS) removeEventListener(action, onFirstAction);
     };
-    const start = () => player.play().then(stopWaiting, () => setOffered(true));
     const onFirstAction = (e: Event) => {
-      const control = e.target instanceof Element && e.target.closest("a, button, input, summary, dialog");
-      if (control && !control.matches('a[href^="#"]')) return;
-      start();
+      const elsewhere = 'a:not([href^="#"]), .voice button, .voice input, .now-playing button';
+      if (e.target instanceof Element && e.target.closest(elsewhere)) return;
+      player.play().then(stopWaiting, () => {});
     };
     cancelStart.current = stopWaiting;
 
     if (!wasStopped()) {
-      addEventListener("pointerup", onFirstAction);
-      addEventListener("keydown", onFirstAction);
-      start();
+      for (const action of FIRST_ACTIONS) addEventListener(action, onFirstAction, { passive: true });
+      setOffered(true);
     }
     return () => {
       stopWaiting();

@@ -980,22 +980,22 @@ export const approach: {
   steps: { title: string; lines: Line[]; link?: { label: string; href: string } }[];
   goodbye: Line;
 } = {
-  hello: { at: 0, text: "I am Deepdev Vyas. I am an AI Product Manager at BeGig, and before that I was at Adobe." },
+  hello: { at: 0, text: "Hi, I am Deepdev Vyas. I am an AI Product Manager at BeGig, and before that I was at Adobe." },
   steps: [
     {
       title: "Start from what people already know",
       lines: [
         {
-          at: 7.1,
+          at: 7.8,
           text: "Picture a traveller landing in India centuries ago. No shared language, no dictionary, no translation app.",
         },
-        { at: 13.2, text: "A local points at a house and says, “Yeh ghar hai.” And he gets it. That means home." },
+        { at: 13.9, text: "A local points at a house and says, “Yeh ghar hai.” And he gets it. That means home." },
         {
-          at: 19.2,
+          at: 19.9,
           text: "Nobody gave him a grammar lesson. He took something he already knew and attached a new word to it.",
         },
         {
-          at: 24.8,
+          at: 25.5,
           text: "I treat hard problems the same way. I look for a piece I already understand, and I start there.",
         },
       ],
@@ -1004,11 +1004,11 @@ export const approach: {
       title: "Take it piece by piece",
       lines: [
         {
-          at: 31.1,
+          at: 31.8,
           text: "It's how people buy a house in Bangalore. The full price is terrifying, but one month's EMI, that you can plan for.",
         },
         {
-          at: 39,
+          at: 39.7,
           text: "At BeGig, I scoped a travel operations platform. Five systems, more than 52,000 booking records, five weeks. All at once, that's terrifying too. So we took it piece by piece.",
         },
       ],
@@ -1018,28 +1018,28 @@ export const approach: {
       title: "Find where it broke",
       lines: [
         {
-          at: 51.9,
+          at: 52.6,
           text: "Some pieces fail. When one does, I ask where it broke: the user, the process or the system. I fix that part and try again.",
         },
       ],
     },
     {
       title: "Measure every round",
-      lines: [{ at: 62.2, text: "And I measure every round, because if I can't measure it, I can't improve it." }],
+      lines: [{ at: 62.9, text: "And I measure every round, because if I can't measure it, I can't improve it." }],
     },
     {
       title: "Explain it simply",
       lines: [
-        { at: 66.9, text: "Then I explain it simply, because people won't use what they don't understand." },
+        { at: 67.6, text: "Then I explain it simply, because people won't use what they don't understand." },
         {
-          at: 71.3,
+          at: 72,
           text: "Even Einstein didn't get his Nobel Prize for relativity. People were still arguing about it, so he won for different work. A great answer only counts once people get it.",
         },
       ],
     },
   ],
-  goodbye: { at: 82, text: "Thanks for listening." },
+  goodbye: { at: 82.7, text: "Thanks for listening." },
 };
 
 /** The recording that reads the steps above. Set it to null to show the steps without a player. */
-export const voiceNote: { src: string; seconds: number } | null = { src: "/voice-note.mp3", seconds: 83 };
+export const voiceNote: { src: string; seconds: number } | null = { src: "/voice-note.mp3", seconds: 84 };
