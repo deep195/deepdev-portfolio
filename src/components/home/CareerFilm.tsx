@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import PlayMark from "./PlayMark";
 
 const SCENE_MS = 4500;
 
@@ -66,20 +67,26 @@ export default function CareerFilm({ scenes }: { scenes: Scene[] }) {
         ))}
       </ol>
       <div className="controls" data-opens>
-        <button type="button" className="play" onClick={() => setPlaying(!playing)}>
-          {playing ? "Pause" : "Play"}
+        <button
+          type="button"
+          className="play"
+          aria-label={playing ? "Pause the drawings" : "Play the drawings"}
+          onClick={() => setPlaying(!playing)}
+        >
+          <PlayMark playing={playing} />
         </button>
         {scenes.map((s, i) => (
           <button
             key={s.title}
             type="button"
             className="segment"
-            aria-label={`Show ${s.title}`}
+            aria-label={`${s.years}: show ${s.title}`}
             aria-current={i === current || undefined}
             onClick={() => show(i)}
             style={{ "--p": filled(i) } as CSSProperties}
           >
             <i />
+            <span>{s.years}</span>
           </button>
         ))}
       </div>
