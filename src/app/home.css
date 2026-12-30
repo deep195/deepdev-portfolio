@@ -721,33 +721,324 @@
     .subheading + .soft {
       margin: -16px 0 26px;
     }
-    .products {
+    .cards {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 40px 28px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 44px 28px;
     }
-    .products li {
+    .cards.four {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .cards > li {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
     }
-    .products h4,
-    .decks h4 {
-      font-size: 21px;
+    #google-pay-trips {
+      grid-column: span 2;
+    }
+    .cards h4 {
+      font-size: 23px;
       letter-spacing: -0.014em;
       line-height: 1.15;
-      margin: 12px 0 6px;
+      margin: 18px 0 6px;
     }
-    .products .links {
+    .cards .links,
+    .cards > li > .link {
       margin-top: auto;
     }
-    .decks {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
+
+    /* A pile of slides or screens: --x, --y, --turn and --size place each sheet by its turn. */
+    .pile {
+      width: 100%;
+      position: relative;
     }
-    .decks.four {
-      grid-template-columns: repeat(4, 1fr);
+    .stage {
+      container-type: size;
+      position: relative;
+      isolation: isolate;
+      height: clamp(290px, 24vw, 340px);
+      border-radius: 28px;
+      overflow: hidden;
+      background: var(--color-green);
+      --paper: url(/paper/card.svg);
+      --w: min(80cqw, (100cqh - 100px) * var(--ratio));
+    }
+    .four .stage {
+      height: clamp(240px, 19vw, 260px);
+    }
+    .stage.ink {
+      background: var(--color-forest);
+      --paper: url(/paper/card-dark.svg);
+    }
+    .stage.pale {
+      background: var(--color-mint);
+      --paper: none;
+    }
+    .stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        url(/paper/grain.png) 0 0 / 200px,
+        var(--paper) center / 100% 100% no-repeat;
+      pointer-events: none;
+    }
+    .leaf {
+      --x: 0%;
+      --y: 0%;
+      --turn: 0deg;
+      --size: 1;
+      position: absolute;
+      left: calc(50% - var(--w) / 2);
+      top: calc((100% - 44px - var(--w) / var(--ratio)) / 2);
+      width: var(--w);
+      aspect-ratio: var(--ratio);
+      padding: 0;
+      border: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      color: var(--color-ink);
+      cursor: zoom-in;
+      box-shadow:
+        0 1px 2px rgb(12 42 32 / 0.22),
+        0 10px 24px rgb(12 42 32 / 0.18);
+      translate: var(--x) var(--y);
+      rotate: var(--turn);
+      scale: var(--size);
+      z-index: 3;
+      transition:
+        translate 0.55s var(--ease),
+        rotate 0.55s var(--ease),
+        scale 0.55s var(--ease);
+    }
+    .leaf img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .leaf[data-at="1"] {
+      --x: 3.5%;
+      --y: -5%;
+      --turn: 3.5deg;
+      z-index: 2;
+      cursor: pointer;
+    }
+    .leaf[data-at="2"] {
+      --x: -3.5%;
+      --y: -4%;
+      --turn: -4deg;
+      z-index: 1;
+      cursor: pointer;
+    }
+    .phones {
+      --w: min(46cqw, 60cqh);
+    }
+    .phones .leaf {
+      top: 26px;
+      border-radius: 15% / 7.1%;
+    }
+    .phones .leaf[data-at="1"] {
+      --x: 74%;
+      --y: 7%;
+      --turn: 6deg;
+      --size: 0.92;
+    }
+    .phones .leaf[data-at="2"] {
+      --x: -74%;
+      --y: 7%;
+      --turn: -6deg;
+      --size: 0.92;
+    }
+    .phones .turn > * {
+      background: var(--color-ink);
+      color: #fff;
+    }
+    .phones .turn button:hover {
+      background: #fff;
+      color: var(--color-ink);
+    }
+    .single {
+      --w: min(82cqw, (100cqh - 56px) * var(--ratio));
+    }
+    .single .leaf {
+      top: calc((100% - var(--w) / var(--ratio)) / 2);
+    }
+    #google-pay-trips .leaf[data-at="1"] {
+      --x: 112%;
+    }
+    #google-pay-trips .leaf[data-at="2"] {
+      --x: -112%;
+    }
+    .drawn {
+      --w: min(66cqw, (100cqh - 100px) * var(--ratio));
+    }
+    .drawn .leaf {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 16px;
+      cursor: pointer;
+      font: 650 18px/1.2 var(--font-head);
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+    }
+    .drawn .icon {
+      width: 72px;
+      height: 72px;
+      margin: 0;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .stage:hover .leaf[data-at="1"] {
+        --x: 8%;
+        --y: -8%;
+        --turn: 7deg;
+      }
+      .stage:hover .leaf[data-at="2"] {
+        --x: -8%;
+        --y: -7%;
+        --turn: -8deg;
+      }
+      .phones:hover .leaf[data-at="1"] {
+        --x: 84%;
+        --y: 3%;
+      }
+      .phones:hover .leaf[data-at="2"] {
+        --x: -84%;
+        --y: 3%;
+      }
+      #google-pay-trips .stage:hover .leaf[data-at="1"] {
+        --x: 122%;
+      }
+      #google-pay-trips .stage:hover .leaf[data-at="2"] {
+        --x: -122%;
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .stage[data-dealt] .leaf {
+        animation: deal 0.8s var(--ease) backwards;
+      }
+      .stage .leaf[data-go="out"] {
+        animation: leaf-out 0.6s ease-in-out;
+      }
+      .stage .leaf[data-go="in"] {
+        animation: leaf-in 0.6s ease-in-out;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .leaf {
+        transition: none;
+      }
+    }
+    .turn {
+      position: absolute;
+      inset: auto 12px 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 6;
+      pointer-events: none;
+    }
+    .turn span {
+      margin-right: auto;
+      padding: 4px 12px;
+      border-radius: 99px;
+      background: #fff;
+      color: var(--color-ink);
+      font-size: 15px;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+    }
+    .turn button,
+    .round {
+      width: 44px;
+      height: 44px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--color-ink);
+      pointer-events: auto;
+      cursor: pointer;
+    }
+    .round {
+      border: 2px solid var(--color-ink);
+    }
+    .turn button:hover,
+    .round:hover {
+      background: var(--color-ink);
+      color: #fff;
+    }
+    .turn svg,
+    .round svg {
+      width: 24px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .credit {
+      position: absolute;
+      right: 14px;
+      top: calc(100% + 2px);
+      font-size: 12px;
+      color: var(--color-ink-soft);
+    }
+    .viewer {
+      width: min(1040px, 100% - 24px);
+      overflow: hidden auto;
+    }
+    .viewer.tall {
+      width: min(520px, 100% - 24px);
+    }
+    .viewer-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 16px 14px 24px;
+    }
+    .viewer-bar strong {
+      font: 650 20px/1.15 var(--font-head);
+      margin-right: auto;
+    }
+    .viewer ul {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    .viewer li {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .viewer img {
+      width: auto;
+      max-width: 100%;
+      max-height: calc(88dvh - 150px);
+    }
+    .viewer.tall img {
+      border-radius: 24px;
+    }
+    .viewer p {
+      padding: 14px 24px 20px;
+      text-align: center;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .viewer ul {
+        scroll-behavior: smooth;
+      }
     }
     .path > svg {
       width: 100%;
@@ -1046,7 +1337,6 @@
       }
       .results,
       .more-projects,
-      .products,
       .career,
       .skills,
       .certificates {
@@ -1067,9 +1357,13 @@
       .page-map ul {
         grid-template-columns: repeat(4, 1fr);
       }
-      .decks,
-      .decks.four {
+      .cards,
+      .cards.four {
         grid-template-columns: 1fr 1fr;
+      }
+      .stage,
+      .four .stage {
+        height: clamp(250px, 34vw, 340px);
       }
     }
     @media (max-width: 820px) {
@@ -1173,9 +1467,39 @@
         min-height: 250px;
         border-radius: 26px;
       }
-      .decks,
-      .decks.four {
-        grid-template-columns: 1fr;
+      /* On phones each list is a row to swipe, with the next card showing at the edge. */
+      .cards,
+      .cards.four {
+        display: flex;
+        gap: 16px;
+        --edge: calc(clamp(40px, 7vw, 96px) / 2);
+        margin-inline: calc(-1 * var(--edge));
+        padding-inline: var(--edge);
+        scroll-padding-inline: var(--edge);
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+      }
+      .stage,
+      .four .stage {
+        height: 280px;
+      }
+      .drawn {
+        --w: min(74cqw, (100cqh - 92px) * var(--ratio));
+      }
+      .drawn .leaf {
+        gap: 6px;
+        padding: 10px;
+        font-size: 17px;
+      }
+      .drawn .icon {
+        width: 56px;
+        height: 56px;
+      }
+      .cards > li {
+        flex: 0 0 min(340px, 84%);
+        scroll-snap-align: start;
       }
       .end {
         grid-template-columns: 1fr;
@@ -1188,6 +1512,9 @@
       }
     }
     @media (max-width: 350px) {
+      .drawn .leaf {
+        font-size: 15px;
+      }
       .results a,
       .results .tall a {
         padding: 14px;
@@ -1213,28 +1540,8 @@
       .more-projects,
       .career,
       .skills,
-      .certificates,
-      .products {
+      .certificates {
         grid-template-columns: 1fr;
-      }
-      .products {
-        gap: 22px;
-      }
-      .products li {
-        display: grid;
-        grid-template-columns: 52px 1fr;
-        column-gap: 14px;
-      }
-      .products .icon {
-        width: 48px;
-        height: 48px;
-        grid-row: 1/4;
-      }
-      .products h4 {
-        margin-top: 2px;
-      }
-      .products li > :not(.icon) {
-        grid-column: 2;
       }
       .skills {
         grid-template-columns: 1fr 1fr;
@@ -1893,5 +2200,48 @@
     opacity: 0;
     scale: 0.5;
     translate: var(--from, 40%) 40px;
+  }
+}
+
+@keyframes deal {
+  from {
+    translate: 0 14%;
+    rotate: 0deg;
+    scale: 0.9;
+  }
+}
+@keyframes leaf-out {
+  from {
+    translate: 0 0;
+    rotate: 0deg;
+    z-index: 5;
+  }
+  45% {
+    translate: -78% -6%;
+    rotate: -14deg;
+    z-index: 5;
+  }
+  46% {
+    translate: -78% -6%;
+    rotate: -14deg;
+    z-index: 0;
+  }
+}
+@keyframes leaf-in {
+  from {
+    z-index: 0;
+  }
+  45% {
+    translate: -78% -6%;
+    rotate: -14deg;
+    z-index: 0;
+  }
+  46% {
+    translate: -78% -6%;
+    rotate: -14deg;
+    z-index: 5;
+  }
+  to {
+    z-index: 5;
   }
 }

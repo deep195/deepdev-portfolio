@@ -1,9 +1,11 @@
 import type { IconName } from "@/data/icons";
 import { courseDecks, projects, sideProjects, teardowns, type SideProject } from "@/data/portfolio";
+import { piles } from "@/data/shots";
 import CaseStudy from "./CaseStudy";
 import Details from "./Details";
 import Icon from "./Icon";
 import Numbers from "./Numbers";
+import Pile from "./Pile";
 import Unbroken from "./Unbroken";
 
 const MORE: { id: string; icon: IconName; owner: string }[] = [
@@ -13,24 +15,14 @@ const MORE: { id: string; icon: IconName; owner: string }[] = [
   { id: "your-usual", icon: "shop-like", owner: "My own concept" },
 ];
 
-const PRODUCT_ICONS: Record<string, IconName> = {
-  "flat-303-pantry": "shopping-cart-trolley-check",
-  "google-pay-trips": "money-wallet",
-  "guide-mode": "gesture-double-tap",
-  "cook-of-the-house": "mobile-shopping-shop-basket",
-  "gwalior-sawari": "mobilephone-action-navigation-map",
-  chukta: "receipt",
-  skillaxy: "stairs-ascend",
-  "oauth-setup-guides": "lock-key-1",
-  "voice-agent": "microphone",
-  "project-chat": "messages-bubble-square-lock",
-  "fridge-chef": "lists-numbers",
-};
+/** Neighbouring cards never share a colour, in two columns or three. */
+const TONES = ["sun", "ink", "pale"];
+const tone = (i: number) => TONES[(i + Math.floor(i / 3)) % 3];
 
-function Product({ product }: { product: SideProject }) {
+function Product({ product, tone }: { product: SideProject; tone: string }) {
   return (
     <li id={product.id}>
-      <Icon name={PRODUCT_ICONS[product.id]} />
+      <Pile name={product.title} pile={piles[product.id]} tone={tone} />
       <h4>{product.title}</h4>
       <p>
         <Unbroken text={`${product.tagline}.`} />
@@ -92,7 +84,7 @@ export default function MoreWork() {
       <div className="wide">
         <div className="heading">
           <h2>More work</h2>
-          <p>Four more projects, eleven small products and ten product decks.</p>
+          <p>Four more projects, eleven small products and ten product case studies.</p>
         </div>
 
         <ul className="more-projects">
@@ -117,17 +109,18 @@ export default function MoreWork() {
         </ul>
 
         <h3 className="subheading">Eleven small products and concepts of my own</h3>
-        <ul className="products">
-          {sideProjects.map((p) => (
-            <Product key={p.id} product={p} />
+        <ul className="cards">
+          {sideProjects.map((p, i) => (
+            <Product key={p.id} product={p} tone={tone(i ? i + 1 : 0)} />
           ))}
         </ul>
 
         <h3 className="subheading">Six product teardowns</h3>
-        <p className="soft">Each took one to two weeks and links to its deck.</p>
-        <ul className="decks">
-          {teardowns.map((t) => (
-            <li key={t.name}>
+        <p className="soft">Each took one to two weeks. Tap a page to see it larger.</p>
+        <ul className="cards">
+          {teardowns.map((t, i) => (
+            <li key={t.id}>
+              <Pile name={t.name} pile={piles[t.id]} tone={tone(i + 1)} />
               <h4>{t.name}</h4>
               <p>{t.problem}</p>
               {t.link && (
@@ -136,9 +129,9 @@ export default function MoreWork() {
                   href={t.link}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label={`Open the deck: ${t.name}`}
+                  aria-label={`Open the ${t.kind}: ${t.name}`}
                 >
-                  Open the deck
+                  Open the {t.kind}
                 </a>
               )}
             </li>
@@ -147,9 +140,10 @@ export default function MoreWork() {
 
         <h3 className="subheading">Four decks from a product course</h3>
         <p className="soft">Made in The Product Folks&apos; 2024 course. Each one opens on LinkedIn.</p>
-        <ul className="decks four">
-          {courseDecks.map((d) => (
-            <li key={d.name}>
+        <ul className="cards four">
+          {courseDecks.map((d, i) => (
+            <li key={d.id}>
+              <Pile name={d.name} pile={piles[d.id]} tone={["pale", "sun", "ink", "sun"][i]} />
               <h4>{d.name}</h4>
               <p>{d.problem}</p>
               <a
