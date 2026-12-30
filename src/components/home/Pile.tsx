@@ -2,13 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Pile as PileData } from "@/data/shots";
+import Arrow from "./Arrow";
 import Icon from "./Icon";
-
-const Arrow = ({ back = false }: { back?: boolean }) => (
-  <svg viewBox="0 0 24 24" aria-hidden style={back ? { scale: "-1 1" } : undefined}>
-    <path d="M4.5 12.4c4.6-.5 9.6-.6 14.7-.4M13.3 5.8c1.7 2.3 3.7 4.400 6.100 6.200-2.3 1.5-4.400 3.400-6 5.900" />
-  </svg>
-);
 
 /** A pile of real slides or screens. The arrows move the top sheet to the back; a tap opens it large. */
 export default function Pile({ name, pile, tone }: { name: string; pile: PileData; tone: string }) {

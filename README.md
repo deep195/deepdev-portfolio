@@ -42,7 +42,7 @@ No environment variables, no API keys, no database. Everything is static.
 | The eight main projects and their order | `src/components/home/Work.tsx` → `FEATURED` |
 | The pictures next to them | `src/components/home/Pictures.tsx` |
 | The result cards | `src/components/home/Results.tsx` → `RESULTS` |
-| The three cards on the first screen | `src/components/home/Hero.tsx` → `CARDS` |
+| The four cards and the industries on the first screen | `src/components/home/Hero.tsx` → `CARDS` |
 | Scroll motion and the "where am I" bars | `src/components/home/Motion.tsx` |
 | Recon data & matching engine | `src/lib/recon/` (`data.ts`, `engine.ts`) |
 | Recon console UI | `src/components/recon/ReconConsole.tsx` |

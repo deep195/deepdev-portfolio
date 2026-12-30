@@ -1,6 +1,7 @@
 import type { IconName } from "@/data/icons";
 import { acts, faqs, skillClusters } from "@/data/portfolio";
 import Icon from "./Icon";
+import Strip from "./Strip";
 
 const SKILL_ICONS: Record<string, IconName> = {
   Product: "creativity-idea-bulb",
@@ -20,7 +21,7 @@ export default function Career() {
           <svg viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden>
             <path pathLength={1} d="M0 34C90 8 150 58 260 32S430 10 540 36s170 14 270-6 190 30 390 2" />
           </svg>
-          <ol className="career">
+          <Strip label="Career" className="career">
             {[...acts].reverse().map((a) => (
               <li key={a.id}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -34,7 +35,7 @@ export default function Career() {
                 </ul>
               </li>
             ))}
-          </ol>
+          </Strip>
         </div>
 
         <h3 className="subheading">Skills</h3>

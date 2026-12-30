@@ -6,11 +6,11 @@ import { SECTIONS } from "./sections";
 /** Each card says what was measured and for whom, and links to it. `sway` is how far it follows the pointer. */
 const CARDS: { value: string; text: string; link: string; href: string; icon: IconName; sway: number }[] = [
   {
-    value: "$345K+",
-    text: "in unused air tickets tracked for a US travel agency",
-    link: "See the project",
-    href: "#travel-ops",
-    icon: "receipt",
+    value: "3×",
+    text: "return reported by a US health insurer, Adobe client",
+    link: "See my career",
+    href: "#career",
+    icon: "business-deal-handshake",
     sway: 1,
   },
   {
@@ -30,13 +30,24 @@ const CARDS: { value: string; text: string; link: string; href: string; icon: Ic
     sway: -1.4,
   },
   {
-    value: "3×",
-    text: "return reported by a US health insurer, Adobe client",
-    link: "See my career",
-    href: "#career",
-    icon: "business-deal-handshake",
+    value: "$345K+",
+    text: "in unused air tickets tracked for a US travel agency",
+    link: "See the project",
+    href: "#travel-ops",
+    icon: "receipt",
     sway: -1.1,
   },
+];
+
+/** Client industries, each linked to the work done there. */
+const INDUSTRIES = [
+  { name: "Property tax", href: "#property-data" },
+  { name: "Health insurance", href: "#career" },
+  { name: "Media", href: "#podcast-pipeline" },
+  { name: "Travel", href: "#travel-ops" },
+  { name: "Hotels", href: "#hotel-onboarding" },
+  { name: "Manufacturing", href: "#email-to-payment" },
+  { name: "Real estate", href: "#realtor-leads" },
 ];
 
 export default function Hero() {
@@ -47,9 +58,19 @@ export default function Hero() {
         <div className="intro">
           <h1>{profile.name}</h1>
           <p className="lead">
-            Product manager for operations and AI products. I put a travel agency&apos;s 52,000+ bookings in one place,
-            and the client signed a second phase in its first month of use.
+            I&apos;m a product manager. I find where a business gets stuck, ship the smallest release that fixes it,
+            and check that it works.
           </p>
+          <div className="industries">
+            <p id="industries">I&apos;ve done this for clients in seven industries:</p>
+            <ul aria-labelledby="industries">
+              {INDUSTRIES.map((i) => (
+                <li key={i.name}>
+                  <a href={i.href}>{i.name}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
           <p>Open to roles in Bangalore or anywhere in India.</p>
           <div className="btns">
             <a className="btn" href={`mailto:${profile.email}`}>
