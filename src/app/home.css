@@ -163,7 +163,7 @@
       grid-template-columns: 1.02fr 1fr;
       grid-template-rows: 1fr auto;
       column-gap: 32px;
-      min-height: max(600px, calc(100svh - var(--bar)));
+      min-height: clamp(600px, calc(100svh - var(--bar)), 900px);
       padding-bottom: clamp(20px, 3vw, 36px);
     }
     .intro {
@@ -185,15 +185,17 @@
 
     .cast {
       position: relative;
-      align-self: stretch;
+      align-self: end;
+      height: 100%;
       min-height: 420px;
+      max-height: 640px;
     }
     .cast > img {
       position: absolute;
       left: 50%;
       bottom: 0;
       translate: -50% 0;
-      height: min(94%, 540px);
+      height: min(94%, 560px);
       width: auto;
       max-width: none;
     }
@@ -243,7 +245,7 @@
     }
     .float-2 {
       left: -3%;
-      bottom: 8%;
+      bottom: max(8%, 100% - 512px);
     }
     .float-3 {
       right: -4%;
@@ -251,7 +253,7 @@
     }
     .float-4 {
       right: -4%;
-      bottom: 14%;
+      bottom: max(14%, 100% - 482px);
     }
     .float-2 a {
       animation-delay: 0.1s;
@@ -267,6 +269,8 @@
     @media (max-width: 1120px) {
       .cast {
         display: grid;
+        height: auto;
+        max-height: none;
         grid-template-columns: repeat(2, 1fr);
         align-content: end;
         gap: 10px;
@@ -664,6 +668,15 @@
       letter-spacing: -0.014em;
       line-height: 1.18;
     }
+    .certificates a {
+      padding-block: 10px;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 5px;
+    }
+    .certificates a:hover {
+      text-decoration-thickness: 4px;
+    }
     .certificates .icon {
       width: 38px;
       height: 38px;
@@ -727,6 +740,9 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 28px;
+    }
+    .decks.four {
+      grid-template-columns: repeat(4, 1fr);
     }
     .path > svg {
       width: 100%;
@@ -1046,7 +1062,8 @@
       .page-map ul {
         grid-template-columns: repeat(4, 1fr);
       }
-      .decks {
+      .decks,
+      .decks.four {
         grid-template-columns: 1fr 1fr;
       }
     }
@@ -1151,7 +1168,8 @@
         min-height: 250px;
         border-radius: 26px;
       }
-      .decks {
+      .decks,
+      .decks.four {
         grid-template-columns: 1fr;
       }
       .end {
