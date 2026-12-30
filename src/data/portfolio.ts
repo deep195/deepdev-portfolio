@@ -694,6 +694,16 @@ export type SideProject = {
 
 export const sideProjects: SideProject[] = [
   {
+    id: "google-pay-trips",
+    title: "Google Pay Trips",
+    tagline: "A Google Pay concept that sorts trip costs while you pay",
+    problem:
+      "A group trip leaves a pile of payments to sort out afterwards. In this concept you create a trip and turn on trip mode. You tag each expense at the moment you pay, and the group settles up later. My own concept, not affiliated with Google. All payments are simulated.",
+    numbers: [{ value: "0", label: "real payments: every one is simulated" }],
+    stack: ["Web app", "Vercel"],
+    liveUrl: "https://trip-mode-demo.vercel.app",
+  },
+  {
     id: "flat-303-pantry",
     title: "Flat 303 Pantry",
     tagline: "One monthly grocery total for flatmates who order on Instamart and Zepto",
@@ -705,16 +715,6 @@ export const sideProjects: SideProject[] = [
     ],
     stack: ["Claude"],
     liveUrl: "https://claude.ai/artifact/FV5HRnK2pk4XddsbvDNFoM",
-  },
-  {
-    id: "google-pay-trips",
-    title: "Google Pay Trips",
-    tagline: "A Google Pay concept that sorts trip costs while you pay",
-    problem:
-      "A group trip leaves a pile of payments to sort out afterwards. In this concept you create a trip and turn on trip mode. You tag each expense at the moment you pay, and the group settles up later. My own concept, not affiliated with Google. All payments are simulated.",
-    numbers: [{ value: "0", label: "real payments: every one is simulated" }],
-    stack: ["Web app", "Vercel"],
-    liveUrl: "https://trip-mode-demo.vercel.app",
   },
   {
     id: "guide-mode",
@@ -840,6 +840,9 @@ export const sideProjects: SideProject[] = [
 // product link, but real problem statements worth showing, with whatever
 // reference link each one has (a deck, or external recognition).
 export type Teardown = {
+  id: string;
+  /** What the link opens. */
+  kind: "deck" | "case study";
   name: string;
   category: string;
   problem: string;
@@ -849,6 +852,8 @@ export type Teardown = {
 
 export const teardowns: Teardown[] = [
   {
+    id: "trendtreasure",
+    kind: "deck",
     name: "TrendTreasure × Onboarding",
     category: "Teardown, Top 100",
     problem:
@@ -857,6 +862,8 @@ export const teardowns: Teardown[] = [
     link: "https://www.theproductfolks.com/teardown-winners/simran-vazirani-deepdev-vyas",
   },
   {
+    id: "urban-company",
+    kind: "case study",
     name: "Urban Company × Cooks",
     category: "Teardown",
     problem:
@@ -865,6 +872,8 @@ export const teardowns: Teardown[] = [
     link: "https://drive.google.com/file/d/19jTpLwNPN-zQK9C7zeA-iOt-aiuUVnn9/view?usp=drive_link",
   },
   {
+    id: "zepto",
+    kind: "deck",
     name: "Improving Zepto's Retention",
     category: "Teardown",
     problem:
@@ -873,26 +882,32 @@ export const teardowns: Teardown[] = [
     link: "https://drive.google.com/file/d/17hrCfHnF5dHpJipDU9yi0l37JOHg1kFL/view?usp=drive_link",
   },
   {
+    id: "swiggy",
+    kind: "case study",
     name: "Improving Swiggy's Order Volume",
     category: "Teardown",
     problem:
-      "Growing order volume in one user segment through better food discovery and more reliable delivery times.",
+      "Five ideas for getting more orders on Swiggy, scored against each other. AI-powered search came first, so I drew the wireframes for it.",
     timeToComplete: "1 week",
     link: "https://drive.google.com/file/d/11Y15D7ZMug_BMf2AAHA_C4eTS6Q1vXvW/view?usp=drive_link",
   },
   {
+    id: "rapido",
+    kind: "case study",
     name: "Rapido × Metro",
     category: "Academic",
     problem:
-      "A competitor and metrics analysis on whether Rapido should host metro ticketing inside its own app, or leave that ground to single-purpose apps.",
+      "The case for selling metro tickets inside the Rapido app, with an estimate of what it could earn and the numbers to judge it by.",
     timeToComplete: "1 week",
     link: "https://drive.google.com/file/d/1UDdrE2UhDQDUx7jmnigkZ_84i7-hmVTj/view",
   },
   {
+    id: "makemytrip",
+    kind: "case study",
     name: "MakeMyTrip × AI",
     category: "Academic",
     problem:
-      "Raising search-to-booking conversion on MakeMyTrip by scoping one new or improved feature, backed by user research and a customer journey map.",
+      "Three ideas for turning more hotel searches into bookings. I picked a search that takes a plain-English request and drew the wireframes.",
     timeToComplete: "1 week",
     link: "https://drive.google.com/file/d/1p43bJsJZH_hUzA0PKpiLNA4I0xUhczWV/view?usp=sharing",
   },
@@ -901,26 +916,30 @@ export const teardowns: Teardown[] = [
 /** Decks from The Product Folks' 2024 course. Each link opens the LinkedIn post that holds the deck. */
 export const courseDecks = [
   {
+    id: "irctc",
     name: "IRCTC onboarding",
-    problem: "Rethinking how people get started on India's railway booking site.",
+    problem: "A shorter sign-up for India's railway booking site, with separate paths for passengers and agents.",
     pages: 9,
     link: "https://www.linkedin.com/feed/update/urn:li:activity:7161067294004060161/",
   },
   {
+    id: "whatsapp-payments",
     name: "WhatsApp Payments",
-    problem: "How to get to five times as many transactions.",
+    problem: "Getting to five times as many payments with bill splitting in group chats, scan and pay, and bots.",
     pages: 7,
     link: "https://www.linkedin.com/feed/update/urn:li:activity:7164339076085612544/",
   },
   {
+    id: "amazon-prime",
     name: "Amazon Prime",
-    problem: "Restructuring what members get and the plans they choose from.",
+    problem: "Prime in India next to Netflix, Hotstar and Flipkart Plus, with a cheaper basic plan and a premium one.",
     pages: 12,
     link: "https://www.linkedin.com/feed/update/urn:li:activity:7170156965757640705/",
   },
   {
+    id: "linkedin-changes",
     name: "LinkedIn",
-    problem: "Product changes I would make to LinkedIn itself.",
+    problem: "A check on whether a job's level matches its description, awards for companies and a section for blue-collar jobs.",
     pages: 6,
     link: "https://www.linkedin.com/feed/update/urn:li:activity:7163960648526225410/",
   },
