@@ -24,9 +24,15 @@ export default function Awards() {
         </ul>
         <ul className="certificates" aria-label="Certifications">
           {certifications.map((c) => (
-            <li key={c}>
+            <li key={c.name}>
               <Icon name="form-validation-check-square-1" />
-              <span>{c}</span>
+              {c.href ? (
+                <a href={c.href} target="_blank" rel="noreferrer">
+                  {c.name}
+                </a>
+              ) : (
+                <span>{c.name}</span>
+              )}
             </li>
           ))}
         </ul>

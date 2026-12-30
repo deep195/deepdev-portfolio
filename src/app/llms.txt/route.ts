@@ -35,7 +35,7 @@ ${projects
 ## Side builds
 
 ${sideProjects
-  .map((p) => `- [${p.title}](${p.liveUrl ?? p.githubUrl ?? SITE_URL}): ${p.tagline}`)
+  .map((p) => `- [${p.title}](${p.liveUrl ?? p.githubUrl ?? p.postUrl ?? SITE_URL}): ${p.tagline}`)
   .join("\n")}
 
 ## Contact

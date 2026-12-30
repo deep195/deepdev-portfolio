@@ -1,8 +1,9 @@
-import { acts, approach, awards, projects, sideProjects, teardowns } from "@/data/portfolio";
+import { acts, approach, awards, projects, courseDecks, sideProjects, teardowns } from "@/data/portfolio";
 import { FEATURED } from "./Work";
 import { RESULTS } from "./Results";
 
-const moreCount = projects.length - FEATURED.length + sideProjects.length + teardowns.length;
+const moreCount =
+  projects.length - FEATURED.length + sideProjects.length + teardowns.length + courseDecks.length;
 
 /** The page's sections in order. The header, menu and contents list all read from here. */
 export const SECTIONS = [

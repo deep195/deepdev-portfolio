@@ -35,7 +35,7 @@ No environment variables, no API keys, no database. Everything is static.
 | The four career steps (title, org, points, stat) | `src/data/portfolio.ts` → `acts` |
 | Skills and skill groups | `src/data/portfolio.ts` → `skillClusters` |
 | Projects & case studies | `src/data/portfolio.ts` → `projects` |
-| Side builds, teardowns, certifications | `src/data/portfolio.ts` → `sideProjects`, `teardowns`, `certifications` |
+| Side builds, teardowns, course decks, certifications | `src/data/portfolio.ts` → `sideProjects`, `teardowns`, `courseDecks`, `certifications` |
 | Awards | `src/data/portfolio.ts` → `awards` |
 | The introduction video (drawings play until it is set) | `src/data/portfolio.ts` → `introVideo` |
 | How I approach a problem, and the voice note that reads it | `src/data/portfolio.ts` → `approach`, `voiceNote` |

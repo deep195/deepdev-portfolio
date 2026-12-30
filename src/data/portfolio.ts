@@ -637,9 +637,47 @@ export type SideProject = {
   stack: string[];
   githubUrl?: string;
   liveUrl?: string;
+  /** A LinkedIn post with a video, for products without a public demo. */
+  postUrl?: string;
 };
 
 export const sideProjects: SideProject[] = [
+  {
+    id: "flat-303-pantry",
+    title: "Flat 303 Pantry",
+    tagline: "One monthly grocery total for flatmates who order on Instamart and Zepto",
+    problem:
+      "Flatmates order groceries on two apps, and someone has to work out who owes what. Pantry pulls every Instamart and Zepto order into one place, splits it between flatmates and gives one monthly number to enter in Splitwise. It also builds a cart from a list written in plain English. It never pays: checkout stays in the app. The demo uses sample data.",
+    numbers: [
+      { value: "7 of 12", label: "of our orders were under ₹300" },
+      { value: "₹324", label: "in fees over 16 days, before discounts" },
+    ],
+    stack: ["Claude"],
+    liveUrl: "https://claude.ai/artifact/FV5HRnK2pk4XddsbvDNFoM",
+  },
+  {
+    id: "google-pay-trips",
+    title: "Google Pay Trips",
+    tagline: "A Google Pay concept that sorts trip costs while you pay",
+    problem:
+      "A group trip leaves a pile of payments to sort out afterwards. In this concept you create a trip and turn on trip mode. You tag each expense at the moment you pay, and the group settles up later. My own concept, not affiliated with Google. All payments are simulated.",
+    numbers: [{ value: "0", label: "real payments: every one is simulated" }],
+    stack: ["Web app", "Vercel"],
+    liveUrl: "https://trip-mode-demo.vercel.app",
+  },
+  {
+    id: "guide-mode",
+    title: "Guide Mode for WhatsApp",
+    tagline: "A concept for pointing at things on a parent's screen during a video call",
+    problem:
+      "It's hard to explain an app to a parent when you can't point at their screen. In this concept you can mark, point an arrow at or highlight a button on their screen while you talk. The parent still does every tap. My own concept, not affiliated with WhatsApp or Meta.",
+    numbers: [
+      { value: "Every tap", label: "stays with the parent" },
+      { value: "Off", label: "during payments and one-time passwords" },
+    ],
+    stack: [],
+    postUrl: "https://www.linkedin.com/feed/update/urn:li:activity:7534100358168768512/",
+  },
   {
     id: "cook-of-the-house",
     title: "Cook of the House",
@@ -809,6 +847,34 @@ export const teardowns: Teardown[] = [
   },
 ];
 
+/** Decks from The Product Folks' 2024 course. Each link opens the LinkedIn post that holds the deck. */
+export const courseDecks = [
+  {
+    name: "IRCTC onboarding",
+    problem: "Rethinking how people get started on India's railway booking site.",
+    pages: 9,
+    link: "https://www.linkedin.com/feed/update/urn:li:activity:7161067294004060161/",
+  },
+  {
+    name: "WhatsApp Payments",
+    problem: "How to get to five times as many transactions.",
+    pages: 7,
+    link: "https://www.linkedin.com/feed/update/urn:li:activity:7164339076085612544/",
+  },
+  {
+    name: "Amazon Prime",
+    problem: "Restructuring what members get and the plans they choose from.",
+    pages: 12,
+    link: "https://www.linkedin.com/feed/update/urn:li:activity:7170156965757640705/",
+  },
+  {
+    name: "LinkedIn",
+    problem: "Product changes I would make to LinkedIn itself.",
+    pages: 6,
+    link: "https://www.linkedin.com/feed/update/urn:li:activity:7163960648526225410/",
+  },
+];
+
 export const awards = [
   {
     title: "3rd place",
@@ -833,11 +899,14 @@ export const awards = [
   },
 ];
 
-export const certifications = [
-  "Machine Learning Fundamentals",
-  "Upraised Product Management",
-  "Silver IoT Domain Specialist, Level 8",
-  "Neural Networks and Deep Learning",
+export const certifications: { name: string; href?: string }[] = [
+  { name: "Machine Learning Fundamentals" },
+  { name: "Upraised Product Management" },
+  {
+    name: "Silver IoT Domain Specialist, Level 8",
+    href: "https://drive.google.com/file/d/1k0ACjFumnEauGkjzI1bHyXExMktundwM/view",
+  },
+  { name: "Neural Networks and Deep Learning" },
 ];
 
 /**

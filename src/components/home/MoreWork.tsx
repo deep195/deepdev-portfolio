@@ -1,5 +1,5 @@
 import type { IconName } from "@/data/icons";
-import { projects, sideProjects, teardowns, type SideProject } from "@/data/portfolio";
+import { courseDecks, projects, sideProjects, teardowns, type SideProject } from "@/data/portfolio";
 import CaseStudy from "./CaseStudy";
 import Details from "./Details";
 import Icon from "./Icon";
@@ -14,6 +14,9 @@ const MORE: { id: string; icon: IconName; owner: string }[] = [
 ];
 
 const PRODUCT_ICONS: Record<string, IconName> = {
+  "flat-303-pantry": "shopping-cart-trolley-check",
+  "google-pay-trips": "money-wallet",
+  "guide-mode": "gesture-double-tap",
   "cook-of-the-house": "mobile-shopping-shop-basket",
   "gwalior-sawari": "mobilephone-action-navigation-map",
   chukta: "receipt",
@@ -44,11 +47,22 @@ function Product({ product }: { product: SideProject }) {
             Open it
           </a>
         )}
+        {product.postUrl && (
+          <a
+            className="link"
+            href={product.postUrl}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`Watch the video on LinkedIn: ${product.title}`}
+          >
+            Watch it
+          </a>
+        )}
         <Details id={product.id} title={product.title} className="link">
           <p className="soft">{product.tagline}.</p>
           <p className="lead-in">{product.problem}</p>
           <Numbers items={product.numbers} />
-          <p className="soft">Built with {product.stack.join(", ")}.</p>
+          {product.stack.length > 0 && <p className="soft">Built with {product.stack.join(", ")}.</p>}
           <p className="links">
             {product.liveUrl && (
               <a className="link" href={product.liveUrl} target="_blank" rel="noreferrer">
@@ -58,6 +72,11 @@ function Product({ product }: { product: SideProject }) {
             {product.githubUrl && (
               <a className="link" href={product.githubUrl} target="_blank" rel="noreferrer">
                 See the code
+              </a>
+            )}
+            {product.postUrl && (
+              <a className="link" href={product.postUrl} target="_blank" rel="noreferrer">
+                Watch the video on LinkedIn
               </a>
             )}
           </p>
@@ -73,7 +92,7 @@ export default function MoreWork() {
       <div className="wide">
         <div className="heading">
           <h2>More work</h2>
-          <p>Four more projects, eight small products and six teardowns.</p>
+          <p>Four more projects, eleven small products and ten product decks.</p>
         </div>
 
         <ul className="more-projects">
@@ -97,7 +116,7 @@ export default function MoreWork() {
           })}
         </ul>
 
-        <h3 className="subheading">Eight small products I built myself</h3>
+        <h3 className="subheading">Eleven small products and concepts of my own</h3>
         <ul className="products">
           {sideProjects.map((p) => (
             <Product key={p.id} product={p} />
@@ -122,6 +141,26 @@ export default function MoreWork() {
                   Open the deck
                 </a>
               )}
+            </li>
+          ))}
+        </ul>
+
+        <h3 className="subheading">Four decks from a product course</h3>
+        <p className="soft">Made in The Product Folks&apos; 2024 course. Each one opens on LinkedIn.</p>
+        <ul className="decks four">
+          {courseDecks.map((d) => (
+            <li key={d.name}>
+              <h4>{d.name}</h4>
+              <p>{d.problem}</p>
+              <a
+                className="link"
+                href={d.link}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Open the ${d.pages}-page deck on LinkedIn: ${d.name}`}
+              >
+                Open the deck, {d.pages} pages
+              </a>
             </li>
           ))}
         </ul>
