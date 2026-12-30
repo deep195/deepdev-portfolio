@@ -1578,6 +1578,20 @@
         grid-template-columns: 40px minmax(0, 1fr);
       }
     }
+    @media (max-width: 560px) {
+      .now-playing {
+        width: calc(100% - 24px);
+        border-radius: 28px;
+      }
+      .now-playing p {
+        flex: 1;
+        white-space: normal;
+      }
+      .now-playing .time span {
+        display: block;
+        white-space: normal;
+      }
+    }
     @media (max-width: 400px) {
       .now-playing {
         gap: 6px;
