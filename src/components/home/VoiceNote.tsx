@@ -190,7 +190,7 @@ export default function VoiceNote({ note, approach }: { note: typeof voiceNote; 
         </ol>
         {say(approach.goodbye)}
         <button type="button" className="btn btn-line" aria-expanded={reading} onClick={() => setReading(!reading)}>
-          {reading ? "Show less" : "Read all five steps"}
+          {reading ? "Show less" : "Read all four steps"}
         </button>
       </div>
 

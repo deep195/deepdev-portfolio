@@ -1936,7 +1936,7 @@
     .spoken > .btn {
       margin-top: 20px;
     }
-    /* Closed, only the five steps show. The words stay in the page for search engines. */
+    /* Closed, only the steps show. The words stay in the page for search engines. */
     .brief > p,
     .brief div p,
     .brief .link {
