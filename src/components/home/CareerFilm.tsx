@@ -56,8 +56,10 @@ export default function CareerFilm({ scenes }: { scenes: Scene[] }) {
       <ol>
         {scenes.map((s, i) => (
           <li key={s.title} className={i === current ? "scene on" : "scene"}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/deepdev-${s.pose}.webp`} alt="" width={539} height={724} />
+            <span className="pose">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/deepdev-${s.pose}.webp`} alt="" width={539} height={724} />
+            </span>
             <div>
               <p>{s.years}</p>
               <h3>{s.title}</h3>
