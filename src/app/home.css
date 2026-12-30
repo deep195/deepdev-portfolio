@@ -270,6 +270,7 @@
         grid-template-columns: repeat(2, 1fr);
         align-content: end;
         gap: 10px;
+        margin-bottom: 12px;
       }
       .cast > img {
         position: static;
@@ -292,7 +293,6 @@
     @media (max-width: 820px) {
       .cast {
         min-height: 0;
-        margin-bottom: 12px;
       }
       .cast > img {
         height: 280px;
