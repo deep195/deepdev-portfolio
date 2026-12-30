@@ -1,7 +1,7 @@
 # Deepdev Vyas: product manager portfolio
 
 Portfolio of a product manager working on operations and AI products. The page
-runs in this order: introduction, seven projects, results, awards, more work, career, contact. One case study runs as a
+runs in this order: introduction, approach (with a voice note), seven projects, results, awards, more work, career, contact. One case study runs as a
 live console: settlement reconciliation at `/work/recon`. The other six main
 projects also have their own pages at `/work/<id>`.
 
@@ -38,6 +38,7 @@ No environment variables, no API keys, no database. Everything is static.
 | Side builds, teardowns, certifications | `src/data/portfolio.ts` → `sideProjects`, `teardowns`, `certifications` |
 | Awards | `src/data/portfolio.ts` → `awards` |
 | The introduction video (drawings play until it is set) | `src/data/portfolio.ts` → `introVideo` |
+| How I approach a problem, and the voice note that reads it | `src/data/portfolio.ts` → `approach`, `voiceNote` |
 | The seven main projects and their order | `src/components/home/Work.tsx` → `FEATURED` |
 | The pictures next to them | `src/components/home/Pictures.tsx` |
 | The result cards | `src/components/home/Results.tsx` → `RESULTS` |
