@@ -1,4 +1,4 @@
-import { acts, faqs, profile, projectPath, projects, sideProjects } from "@/data/portfolio";
+import { acts, approach, faqs, profile, projectPath, projects, sideProjects } from "@/data/portfolio";
 import { SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -12,6 +12,10 @@ export function GET() {
 ## Questions and answers
 
 ${faqs.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n")}
+
+## How Deepdev approaches a problem
+
+${approach.steps.map((s, i) => `${i + 1}. **${s.title}.** ${s.lines.map((l) => l.text).join(" ")}`).join("\n")}
 
 ## Career
 
