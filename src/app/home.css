@@ -1840,6 +1840,9 @@
     .picture.ink {
       background: var(--color-forest);
     }
+    .picture.sun .caption {
+      color: var(--color-ink);
+    }
     .picture.ink .caption {
       color: var(--color-paper-3);
     }

@@ -138,5 +138,5 @@ export const CAPTIONS: Partial<Record<PictureId, string>> = {
   "rag-evals":
     "19 questions for each of five readers. Dark dots are about the story, pale dots are off-topic and bright dots are jailbreak attempts.",
   "saathi-credit": "1 of the 7 lenders I compared offers a true credit line.",
-  "railway-linen": "The first of 15 slides. Mohan is made up. The pay cuts are real.",
+  "railway-linen": "The first of 15 slides. Mohan is made up. The pay cuts come from press reports.",
 };
