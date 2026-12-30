@@ -29,6 +29,14 @@ const CARDS: { value: string; text: string; link: string; href: string; icon: Ic
     icon: "creativity-idea-bulb",
     sway: -1.4,
   },
+  {
+    value: "3×",
+    text: "return reported by a US health insurer, Adobe client",
+    link: "See my career",
+    href: "#career",
+    icon: "business-deal-handshake",
+    sway: -1.1,
+  },
 ];
 
 export default function Hero() {
