@@ -97,8 +97,8 @@ export default function VoiceNote({ note, approach }: { note: typeof voiceNote; 
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/deepdev-consultant.webp" alt="" width={539} height={724} loading="lazy" />
           <div className="panel">
-            <h3>Hear it from me</h3>
-            <p className="soft">The words light up as I say them.</p>
+            <h3>Step inside my mind</h3>
+            <p className="soft">This is me explaining how I approach problems. The words light up as I say them.</p>
             <input
               type="range"
               min={0}
@@ -159,8 +159,9 @@ export default function VoiceNote({ note, approach }: { note: typeof voiceNote; 
       {note && (playing || offered) && !cardVisible && (
         <div className="now-playing" role="region" aria-label="Voice note">
           <p>
-            Voice note
+            Inside my mind
             <span className="time">
+              <span>How I approach problems, </span>
               {clock(at)} / {clock(note.seconds)}
             </span>
           </p>
