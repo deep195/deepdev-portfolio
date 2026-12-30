@@ -59,6 +59,14 @@ export const FEATURED: Featured[] = [
   },
   { id: "rag-evals", name: "Chatbot tests", icon: "security-shield-wall", owner: "My own project", metric: 0 },
   { id: "saathi-credit", name: "Credit with consent", icon: "saving-bank", owner: "My own concept", metric: 0 },
+  {
+    id: "railway-linen",
+    name: "Railway linen",
+    icon: "moving-walkway-luggage-1",
+    owner: "My own concept, not made for Indian Railways",
+    ground: "sun",
+    metric: 0,
+  },
 ];
 
 function Job({ project, featured }: { project: Project; featured: Featured }) {
@@ -99,6 +107,17 @@ function Job({ project, featured }: { project: Project; featured: Featured }) {
                 Try the prototype
               </a>
             )}
+            {project.deckUrl && (
+              <a
+                className="btn btn-line"
+                href={project.deckUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Open the slides: ${project.title}`}
+              >
+                Open the slides
+              </a>
+            )}
           </div>
         </div>
       </div>
@@ -117,8 +136,8 @@ export default function Work() {
     <section id="work" data-section-body>
       <div className="wide">
         <div className="heading">
-          <h2>Seven projects</h2>
-          <p>Three were for clients. Four are my own.</p>
+          <h2>Eight projects</h2>
+          <p>Three were for clients. Five are my own.</p>
         </div>
         <div className="jobs">
           <nav className="rail" aria-label="Projects">
