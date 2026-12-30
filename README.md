@@ -1,8 +1,8 @@
 # Deepdev Vyas: product manager portfolio
 
 Portfolio of a product manager working on operations and AI products. The page
-runs in this order: introduction, approach (with a voice note), seven projects, results, awards, more work, career, contact. One case study runs as a
-live console: settlement reconciliation at `/work/recon`. The other six main
+runs in this order: introduction, approach (with a voice note), eight projects, results, awards, more work, career, contact. One case study runs as a
+live console: settlement reconciliation at `/work/recon`. The other seven main
 projects also have their own pages at `/work/<id>`.
 
 Built with **Next.js 15** (App Router) and **Tailwind CSS v4**.
@@ -39,7 +39,7 @@ No environment variables, no API keys, no database. Everything is static.
 | Awards | `src/data/portfolio.ts` → `awards` |
 | The introduction video (drawings play until it is set) | `src/data/portfolio.ts` → `introVideo` |
 | How I approach a problem, and the voice note that reads it | `src/data/portfolio.ts` → `approach`, `voiceNote` |
-| The seven main projects and their order | `src/components/home/Work.tsx` → `FEATURED` |
+| The eight main projects and their order | `src/components/home/Work.tsx` → `FEATURED` |
 | The pictures next to them | `src/components/home/Pictures.tsx` |
 | The result cards | `src/components/home/Results.tsx` → `RESULTS` |
 | The three cards on the first screen | `src/components/home/Hero.tsx` → `CARDS` |
@@ -88,7 +88,7 @@ data changes.
 
 Mint, green and deep forest on white. Headings are Gabarito and text is Figtree,
 both under the SIL Open Font Licence. The header shows how far through each
-section a visitor is, and the project list shows which of the seven they are on.
+section a visitor is, and the project list shows which of the eight they are on.
 Cards drift and pictures grow as you scroll; with reduced motion nothing moves.
 
 The paper hills and grain behind the green areas are small files in

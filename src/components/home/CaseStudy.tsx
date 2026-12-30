@@ -6,6 +6,7 @@ import Numbers from "./Numbers";
 export default function CaseStudy({ project, className }: { project: Project; className?: string }) {
   const external = [
     { href: project.liveUrl, label: "Try the prototype" },
+    { href: project.deckUrl, label: "Open the slides" },
     { href: project.githubUrl, label: "See the code" },
     { href: project.caseUrl, label: "Read the client case study on BeGig's site" },
   ];

@@ -171,6 +171,8 @@ export type Project = {
   caseUrl?: string;
   githubUrl?: string;
   liveUrl?: string;
+  /** Slides for the project, e.g. a PDF in /public. */
+  deckUrl?: string;
   /** Internal route, e.g. a live console built into this site. */
   href?: string;
   /** Gives the project its own page at /work/<id>. The title is also the page's heading; both show in search results. */
@@ -625,6 +627,55 @@ export const projects: Project[] = [
     differently:
       "Test the invite screen with real groups first. The riskiest guess is that people will share their location with a group, not only with one close person.",
     liveUrl: "https://journeys-concept.vercel.app/",
+  },
+  {
+    id: "railway-linen",
+    page: {
+      title: "Railway linen: a pilot plan to stop bedsheets going missing",
+      description:
+        "Case study: a concept for Indian Railways using washable RFID tags and a small reward for returning linen, with root causes, a cost model and a 90-day pilot.",
+    },
+    title: "72 bedrolls went out, 69 came back",
+    subtitle: "Pilot plan for missing linen on Indian Railways",
+    org: "Personal project",
+    year: "2026",
+    role: "Research, root cause analysis, cost model, pilot plan",
+    tags: ["Operations", "RFID", "Incentives", "Cost model"],
+    headline:
+      "When train bedsheets go missing, coach attendants can have the cost cut from their pay. I planned a 90-day pilot that tags the linen and rewards passengers for handing it back.",
+    metrics: [
+      { value: "1.27 crore", label: "pieces reported missing, January 2022 to May 2026" },
+      { value: "₹104 crore", label: "cost reported by 54 of 69 divisions" },
+      { value: "51%", label: "cut in reported losses needed to break even, by my estimate" },
+    ],
+    caseStudy: [
+      {
+        step: "Problem",
+        text:
+          "Press reports on a right-to-information reply put missing linen at 1.27 crore pieces, worth ₹104.51 crore, in under five years. One attendant earning ₹15,800 a month described cuts of ₹1,100 for a blanket and ₹250 for a sheet.",
+      },
+      {
+        step: "Discovery",
+        text:
+          "I asked why five times. The count comes up short at the laundry, after passengers have left. Sheets look the same, so nobody can trace one, and returning a set earns a passenger nothing. The figures can't separate passenger theft from other losses.",
+      },
+      {
+        step: "Define",
+        text:
+          "Two routes together. A washable RFID tag in every sheet and blanket, read at the laundry, the coach and the exit gate. And a small IRCTC credit for passengers who hand their set back folded.",
+      },
+      {
+        step: "Deliver",
+        text:
+          "A 15-slide illustrated story about Mohan, a fictional attendant, with the root causes, the fines, a three-year cost model and the pilot: one train, 90 days, with attendants' pay cuts paused.",
+      },
+      {
+        step: "Measure",
+        text:
+          "Not tested on a train yet. For the 10 divisions with the most losses, I estimate ₹19.7 crore over three years with tags at ₹15 each. That pays back if reported losses fall by 51%. The tag price, software and reward costs are my assumptions, and the pilot would check them.",
+      },
+    ],
+    deckUrl: "/railway-linen-slides.pdf",
   },
 ];
 
