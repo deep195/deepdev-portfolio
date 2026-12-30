@@ -41,6 +41,7 @@ export default function VoiceNote({ note, approach }: { note: typeof voiceNote; 
   const [playing, setPlaying] = useState(false);
   const [at, setAt] = useState(0);
   const [offered, setOffered] = useState(false);
+  const [reading, setReading] = useState(false);
   const [cardVisible, setCardVisible] = useState(false);
 
   useEffect(() => {
@@ -72,6 +73,7 @@ export default function VoiceNote({ note, approach }: { note: typeof voiceNote; 
   }, []);
 
   const play = () => {
+    setReading(true);
     remember(false);
     audio.current?.play().catch(() => setOffered(true));
   };
@@ -168,11 +170,11 @@ export default function VoiceNote({ note, approach }: { note: typeof voiceNote; 
         </div>
       )}
 
-      <div className="spoken">
+      <div className={reading ? "spoken" : "spoken brief"}>
         {say(approach.hello)}
         <ol>
           {approach.steps.map((s, i) => (
-            <li key={s.title}>
+            <li key={s.title} aria-current={i === step || undefined}>
               <b aria-hidden>{i + 1}</b>
               <div>
                 <h3>{s.title}</h3>
@@ -187,6 +189,9 @@ export default function VoiceNote({ note, approach }: { note: typeof voiceNote; 
           ))}
         </ol>
         {say(approach.goodbye)}
+        <button type="button" className="btn btn-line" aria-expanded={reading} onClick={() => setReading(!reading)}>
+          {reading ? "Show less" : "Read all five steps"}
+        </button>
       </div>
 
       {note && (playing || offered) && !cardVisible && (
@@ -202,7 +207,7 @@ export default function VoiceNote({ note, approach }: { note: typeof voiceNote; 
             <PlayMark playing={playing} />
             <strong>{playing ? "Stop" : "Play"}</strong>
           </button>
-          <a className="btn btn-line" href="#approach">
+          <a className="btn btn-line" href="#approach" onClick={() => setReading(true)}>
             Read it
           </a>
         </div>

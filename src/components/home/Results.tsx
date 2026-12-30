@@ -1,7 +1,7 @@
 import type { IconName } from "@/data/icons";
 import Icon from "./Icon";
+import Strip from "./Strip";
 
-/** `drift` is how far the card travels as it crosses the screen, in pixels. */
 export const RESULTS: {
   value: string;
   text: string;
@@ -9,16 +9,14 @@ export const RESULTS: {
   href: string;
   icon: IconName;
   look?: string;
-  drift: number;
 }[] = [
   {
-    value: "52,000+",
-    text: "bookings linked in one place, back to 2016",
-    owner: "US travel agency, BeGig",
-    href: "#travel-ops",
-    icon: "moving-walkway-luggage-1",
-    look: "sun tall",
-    drift: -60,
+    value: "3×",
+    text: "return on investment, reported by the client after I simplified an approval journey",
+    owner: "US health insurer, Adobe",
+    href: "#career",
+    icon: "business-deal-handshake",
+    look: "sun",
   },
   {
     value: "150+",
@@ -26,34 +24,6 @@ export const RESULTS: {
     owner: "US property-tax firm, BeGig",
     href: "#property-data",
     icon: "office-building-glass-window",
-    drift: 70,
-  },
-  {
-    value: "99.9%+",
-    text: "of commissions matched, across 8,153 bookings",
-    owner: "US travel agency, BeGig",
-    href: "#travel-ops",
-    icon: "task-list-clipboard-check",
-    look: "ink",
-    drift: -110,
-  },
-  {
-    value: "3×",
-    text: "return on investment, reported by the client after I simplified an approval journey",
-    owner: "US health insurer, Adobe",
-    href: "#career",
-    icon: "business-deal-handshake",
-    look: "tall",
-    drift: 100,
-  },
-  {
-    value: "778K+",
-    text: "companies in one checked data set",
-    owner: "US property-tax firm, BeGig",
-    href: "#property-data",
-    icon: "database-check",
-    look: "ink",
-    drift: 40,
   },
   {
     value: "21 of 21",
@@ -61,8 +31,14 @@ export const RESULTS: {
     owner: "Media client, BeGig",
     href: "#podcast-pipeline",
     icon: "microphone",
-    look: "tall",
-    drift: -80,
+    look: "ink",
+  },
+  {
+    value: "52,000+",
+    text: "bookings linked in one place, back to 2016",
+    owner: "US travel agency, BeGig",
+    href: "#travel-ops",
+    icon: "moving-walkway-luggage-1",
   },
   {
     value: "7",
@@ -71,7 +47,21 @@ export const RESULTS: {
     href: "#career",
     icon: "product-launch-laptop",
     look: "sun",
-    drift: 90,
+  },
+  {
+    value: "778K+",
+    text: "companies in one checked data set",
+    owner: "US property-tax firm, BeGig",
+    href: "#property-data",
+    icon: "database-check",
+  },
+  {
+    value: "99.9%+",
+    text: "of commissions matched, across 8,153 bookings",
+    owner: "US travel agency, BeGig",
+    href: "#travel-ops",
+    icon: "task-list-clipboard-check",
+    look: "ink",
   },
   {
     value: "7%",
@@ -79,7 +69,6 @@ export const RESULTS: {
     owner: "Client work at Adobe",
     href: "#career",
     icon: "cursor-speed-1",
-    drift: -50,
   },
 ];
 
@@ -91,9 +80,9 @@ export default function Results() {
           <h2>Results in numbers</h2>
           <p>Each card takes you to the work behind it.</p>
         </div>
-        <ul className="results">
+        <Strip label="Results" className="results">
           {RESULTS.map((r) => (
-            <li key={r.value} className={r.look} data-drift={r.drift}>
+            <li key={r.value} className={r.look}>
               <a href={r.href}>
                 <Icon name={r.icon} />
                 <strong>{r.value}</strong>
@@ -102,7 +91,7 @@ export default function Results() {
               </a>
             </li>
           ))}
-        </ul>
+        </Strip>
       </div>
     </section>
   );

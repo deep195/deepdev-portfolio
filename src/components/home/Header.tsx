@@ -1,8 +1,8 @@
 import Mark from "@/components/Mark";
-import Menu from "./Menu";
+import { profile } from "@/data/portfolio";
 import { SECTIONS } from "./sections";
 
-/** Motion.tsx fills the bars and the phone label as the page scrolls. */
+/** Every section stays one tap away at every size. Motion.tsx marks the current one and fills the line. */
 export default function Header() {
   return (
     <header>
@@ -17,17 +17,16 @@ export default function Header() {
               <li key={s.id}>
                 <a href={`#${s.id}`} data-section={s.id}>
                   {s.label}
-                  <i />
                 </a>
               </li>
             ))}
           </ul>
         </nav>
-        <p className="progress" aria-hidden>
-          Start
-        </p>
-        <Menu sections={SECTIONS} />
+        <a className="btn" href={`mailto:${profile.email}`}>
+          Email me
+        </a>
       </div>
+      <i className="page-line" />
     </header>
   );
 }
