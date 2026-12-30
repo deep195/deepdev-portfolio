@@ -6,6 +6,8 @@ import Details from "./Details";
 import Icon from "./Icon";
 import Numbers from "./Numbers";
 import Pile from "./Pile";
+import Strip from "./Strip";
+import Tabs from "./Tabs";
 import Unbroken from "./Unbroken";
 
 const MORE: { id: string; icon: IconName; owner: string }[] = [
@@ -23,7 +25,7 @@ function Product({ product, tone }: { product: SideProject; tone: string }) {
   return (
     <li id={product.id}>
       <Pile name={product.title} pile={piles[product.id]} tone={tone} />
-      <h4>{product.title}</h4>
+      <h3>{product.title}</h3>
       <p>
         <Unbroken text={`${product.tagline}.`} />
       </p>
@@ -87,12 +89,33 @@ export default function MoreWork() {
           <p>Four more projects, eleven small products and ten product case studies.</p>
         </div>
 
-        <ul className="more-projects">
+        <Tabs
+          label="More work"
+          tabs={[
+            {
+              id: "products",
+              name: "Small products, 11",
+              body: (
+                <>
+        <Strip label="Small products" className="cards">
+          {sideProjects.map((p, i) => (
+            <Product key={p.id} product={p} tone={tone(i ? i + 1 : 0)} />
+          ))}
+        </Strip>
+                </>
+              ),
+            },
+            {
+              id: "projects",
+              name: "More projects, 4",
+              body: (
+                <>
+        <Strip label="More projects" className="more-projects">
           {MORE.map(({ id, icon, owner }, i) => {
             const project = projects.find((p) => p.id === id);
             return (
               project && (
-                <li key={id} id={id} data-drift={i % 2 ? 34 : -34}>
+                <li key={id} id={id}>
                   <Icon name={icon} />
                   <h3>{project.title}</h3>
                   <p>
@@ -106,22 +129,21 @@ export default function MoreWork() {
               )
             );
           })}
-        </ul>
-
-        <h3 className="subheading">Eleven small products and concepts of my own</h3>
-        <ul className="cards">
-          {sideProjects.map((p, i) => (
-            <Product key={p.id} product={p} tone={tone(i ? i + 1 : 0)} />
-          ))}
-        </ul>
-
-        <h3 className="subheading">Six product teardowns</h3>
+        </Strip>
+                </>
+              ),
+            },
+            {
+              id: "teardowns",
+              name: "Teardowns, 6",
+              body: (
+                <>
         <p className="soft">Each took one to two weeks. Tap a page to see it larger.</p>
-        <ul className="cards">
+        <Strip label="Teardowns" className="cards">
           {teardowns.map((t, i) => (
             <li key={t.id}>
               <Pile name={t.name} pile={piles[t.id]} tone={tone(i + 1)} />
-              <h4>{t.name}</h4>
+              <h3>{t.name}</h3>
               <p>{t.problem}</p>
               {t.link && (
                 <a
@@ -136,15 +158,21 @@ export default function MoreWork() {
               )}
             </li>
           ))}
-        </ul>
-
-        <h3 className="subheading">Four decks from a product course</h3>
+        </Strip>
+                </>
+              ),
+            },
+            {
+              id: "decks",
+              name: "Course decks, 4",
+              body: (
+                <>
         <p className="soft">Made in The Product Folks&apos; 2024 course. Each one opens on LinkedIn.</p>
-        <ul className="cards four">
+        <Strip label="Course decks" className="cards four">
           {courseDecks.map((d, i) => (
             <li key={d.id}>
               <Pile name={d.name} pile={piles[d.id]} tone={["pale", "sun", "ink", "sun"][i]} />
-              <h4>{d.name}</h4>
+              <h3>{d.name}</h3>
               <p>{d.problem}</p>
               <a
                 className="link"
@@ -157,7 +185,12 @@ export default function MoreWork() {
               </a>
             </li>
           ))}
-        </ul>
+        </Strip>
+                </>
+              ),
+            },
+          ]}
+        />
       </div>
     </section>
   );

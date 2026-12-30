@@ -4,6 +4,7 @@ import { projects, type Project } from "@/data/portfolio";
 import CaseStudy from "./CaseStudy";
 import Icon from "./Icon";
 import { CAPTIONS, PICTURES, type PictureId } from "./Pictures";
+import Strip from "./Strip";
 import Unbroken from "./Unbroken";
 
 export type Featured = {
@@ -20,18 +21,18 @@ export type Featured = {
 /** The projects with a picture, in order. The rest are listed in MoreWork.tsx. */
 export const FEATURED: Featured[] = [
   {
+    id: "property-data",
+    name: "Property data",
+    icon: "office-building-outdoors",
+    owner: "Client work at BeGig",
+    metric: 1,
+  },
+  {
     id: "travel-ops",
     name: "Travel bookings",
     icon: "database-hierarchy",
     owner: "Client work at BeGig",
     ground: "sun",
-    metric: 1,
-  },
-  {
-    id: "property-data",
-    name: "Property data",
-    icon: "office-building-outdoors",
-    owner: "Client work at BeGig",
     metric: 1,
   },
   {
@@ -74,7 +75,7 @@ function Job({ project, featured }: { project: Project; featured: Featured }) {
   const metric = project.metrics[featured.metric];
   const caption = CAPTIONS[featured.id];
   return (
-    <article id={project.id} className="job">
+    <li id={project.id} className="job">
       <div className="say">
         <div>
           <Icon name={featured.icon} />
@@ -127,7 +128,7 @@ function Job({ project, featured }: { project: Project; featured: Featured }) {
           {caption && <p className="caption">{caption}</p>}
         </div>
       </div>
-    </article>
+    </li>
   );
 }
 
@@ -141,9 +142,6 @@ export default function Work() {
         </div>
         <div className="jobs">
           <nav className="rail" aria-label="Projects">
-            <p>
-              <b>1</b> of {FEATURED.length}
-            </p>
             <ol>
               {FEATURED.map((f) => (
                 <li key={f.id}>
@@ -155,12 +153,12 @@ export default function Work() {
               ))}
             </ol>
           </nav>
-          <div>
+          <Strip label="Projects">
             {FEATURED.map((f) => {
               const project = projects.find((p) => p.id === f.id);
               return project && <Job key={f.id} project={project} featured={f} />;
             })}
-          </div>
+          </Strip>
         </div>
       </div>
     </section>

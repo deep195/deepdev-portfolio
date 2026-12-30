@@ -18,23 +18,23 @@ export default function Motion() {
     const calm = matchMedia("(prefers-reduced-motion: reduce)");
     const links = all("header nav [data-section]");
     const sections = all("[data-section-body]");
-    const work = sections.findIndex((el) => el.id === "work");
+    const nav = document.querySelector<HTMLElement>("header nav");
     const jobs = all(".job");
     const rail = all(".rail a");
-    const count = document.querySelector<HTMLElement>(".rail b");
-    const label = document.querySelector<HTMLElement>(".progress");
+    const pageLine = document.querySelector<HTMLElement>(".page-line");
     const line = document.querySelector<SVGPathElement>(".path path");
-    if (!count || !label || !line) return;
+    if (!nav || !pageLine || !line) return;
 
     const drifting = all("[data-drift]").map((el) => ({ el, by: Number(el.dataset.drift), at: 0 }));
     const cards = all("[data-sway]").map((el) => ({ el, by: Number(el.dataset.sway), x: 0, y: 0 }));
     const pictures = all(".picture").map((el) => ({ el, at: 1 }));
 
     type Box = { top: number; height: number };
-    let boxes: Record<"sections" | "jobs" | "drifting" | "pictures", Box[]> & { line: Box };
+    let boxes: Record<"sections" | "drifting" | "pictures", Box[]> & { line: Box };
     let pointerX = 0;
     let pointerY = 0;
     let frame = 0;
+    let shown = -1;
 
     // Measured without the motion applied, so the motion never feeds back into itself.
     const measure = (el: Element): Box => {
@@ -50,27 +50,25 @@ export default function Motion() {
       const eye = scrollY + innerHeight * 0.4;
       const pageEnd = document.documentElement.scrollHeight - innerHeight;
       let current = -1;
-      let currentPart = 0;
-      boxes.sections.forEach(({ top, height }, i) => {
-        const start = top - innerHeight * 0.4;
-        const length = i === sections.length - 1 ? Math.max(1, pageEnd - start) : height;
-        const part = clamp((scrollY - start) / length, 0, 1);
-        links[i].style.setProperty("--p", part.toFixed(3));
-        if (eye >= top) {
-          current = i;
-          currentPart = part;
-        }
+      boxes.sections.forEach(({ top }, i) => {
+        if (eye >= top) current = i;
       });
-      mark(links, current);
+      if (scrollY >= pageEnd - 2) current = sections.length - 1;
+      pageLine.style.setProperty("--p", clamp(scrollY / Math.max(1, pageEnd), 0, 1).toFixed(3));
 
-      const passed = boxes.jobs.filter((b) => scrollY + innerHeight * 0.5 >= b.top).length;
-      const job = Math.max(0, passed - 1);
-      mark(rail, job);
-      count.textContent = String(job + 1);
+      // On phones the section row is wider than the screen, so it follows the current section.
+      if (current !== shown) {
+        shown = current;
+        mark(links, current);
+        const link = links[Math.max(0, current)];
+        nav.scrollTo({ left: link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2 });
+      }
 
-      const place = current === work ? `project ${job + 1} of ${jobs.length}` : `part ${current + 1} of ${links.length}`;
-      label.textContent = current < 0 ? "Start" : `${links[current].textContent}, ${place}`;
-      label.style.setProperty("--p", currentPart.toFixed(3));
+      const row = jobs[0]?.parentElement;
+      if (row) {
+        const edge = row.scrollLeft + row.clientWidth / 2;
+        mark(rail, Math.max(0, jobs.filter((j) => j.offsetLeft - row.offsetLeft <= edge).length - 1));
+      }
     };
 
     // Everything eases towards where the scroll puts it, then the loop stops.
@@ -133,7 +131,6 @@ export default function Motion() {
       if (innerWidth <= 820) cards.forEach((c) => (c.el.style.transform = ""));
       boxes = {
         sections: sections.map(measure),
-        jobs: jobs.map(measure),
         drifting: drifting.map((d) => measure(d.el)),
         pictures: pictures.map((p) => measure(p.el)),
         line: measure(line.parentElement!),
@@ -155,13 +152,14 @@ export default function Motion() {
     remeasure();
     const resized = new ResizeObserver(remeasure);
     resized.observe(document.body);
-    addEventListener("scroll", wake, { passive: true });
+    // Captured, so moving the project row sideways counts too.
+    addEventListener("scroll", wake, { passive: true, capture: true });
     addEventListener("pointermove", onPointer, { passive: true });
     calm.addEventListener("change", onCalm);
     return () => {
       still();
       resized.disconnect();
-      removeEventListener("scroll", wake);
+      removeEventListener("scroll", wake, { capture: true });
       removeEventListener("pointermove", onPointer);
       calm.removeEventListener("change", onCalm);
     };
