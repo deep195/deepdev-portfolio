@@ -29,6 +29,14 @@ const CARDS: { value: string; text: string; link: string; href: string; icon: Ic
     icon: "creativity-idea-bulb",
     sway: -1.4,
   },
+  {
+    value: "200K+",
+    text: "views in three days for my Google Maps concept",
+    link: "See the project",
+    href: "#google-journeys",
+    icon: "worldwide-web-location-pin",
+    sway: -1.1,
+  },
 ];
 
 export default function Hero() {
