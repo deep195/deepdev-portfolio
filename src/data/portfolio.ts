@@ -181,7 +181,7 @@ export type Project = {
 export const projectPath = (p: Project) => p.href ?? (p.page && `/work/${p.id}`);
 
 /** When the content last changed. Update it with real edits: the sitemap and structured data report it. */
-export const updated = "2026-12-29";
+export const updated = "2026-12-30";
 
 export const projects: Project[] = [
   {
